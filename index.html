@@ -537,17 +537,7 @@
   </div>
 </section>
 
-<!-- DIRECTORY (tabbed: one category visible at a time) -->
-<section id="directory">
-  <div class="inner">
-    <div class="head">
-      <div class="reveal left"><p class="tag">നാടിന്റെ വിവരങ്ങൾ</p><h2>ചമ്മന്നൂർ <span class="grad">ഡയറക്ടറി</span></h2></div>
-      <span class="note reveal">വിഭാഗം തിരഞ്ഞെടുക്കൂ</span>
-    </div>
-    <div class="tabs-wrap"><div class="tabs" id="tabs" role="tablist" aria-label="ഡയറക്ടറി വിഭാഗങ്ങൾ"></div></div>
-    <div id="panels"></div>
-  </div>
-</section>
+
 <div class="marquee">
   <div class="track">
     <span>Chammaur Fest 2027 Declared JANUARY 16 2027 saturday</span><span class="out"></span><span></span><span class="out"></span>
@@ -671,9 +661,569 @@
   </div>
 </section>
 
+<section class="community-initiatives" id="community-initiatives">
 
+  <div class="initiative-heading reveal">
+    <span class="initiative-tag">TOGETHER FOR CHAMMANUR</span>
+    <h2>Our Community <span>Initiatives</span></h2>
+    <p>
+      Small actions, shared ideas and caring hearts can create
+      a stronger and happier community.
+    </p>
+  </div>
 
+  <div class="initiative-grid">
 
+    <!-- CARD 1 -->
+   <article class="initiative-card clay reveal"
+         onclick="location.href='clubs.html'"
+         style="cursor:pointer">
+      <div class="initiative-top">
+        <div class="initiative-icon">🏆</div>
+        <span class="initiative-number">01</span>
+      </div>
+
+      <h3>Clubs & Achievements</h3>
+
+      <p class="initiative-description">
+        Celebrate local talent, recognise achievements and bring
+        together clubs, youth groups and community organisations.
+      </p>
+
+      <div class="initiative-extra">
+        <p>
+          Showcase local clubs, sports teams, arts groups, cultural
+          activities, awards and inspiring achievements of
+          Chammanur residents.
+        </p>
+      </div>
+
+      <button class="initiative-btn" type="button"
+        aria-expanded="false" onclick="toggleInitiative(this)">
+        <span class="btn-label">Discover more</span>
+        <span class="btn-arrow">↗</span>
+      </button>
+
+      <div class="initiative-decoration">✦</div>
+    </article>
+
+    <!-- CARD 2 -->
+    <article class="initiative-card mustard reveal">
+      <div class="initiative-top">
+        <div class="initiative-icon">📚</div>
+        <span class="initiative-number">02</span>
+      </div>
+
+      <h3>Share Books & Resources</h3>
+
+      <p class="initiative-description">
+        Give useful things a second life. Share books, study materials,
+        clothes and unused items with people who need them.
+      </p>
+
+      <div class="initiative-extra">
+        <p>
+          Connect people who wish to donate with those looking for
+          books, educational materials, furniture, household items
+          and other reusable resources.
+        </p>
+      </div>
+
+      <button class="initiative-btn" type="button"
+        aria-expanded="false" onclick="toggleInitiative(this)">
+        <span class="btn-label">Discover more</span>
+        <span class="btn-arrow">↗</span>
+      </button>
+
+      <div class="initiative-decoration">✦</div>
+    </article>
+
+    <!-- CARD 3 -->
+    <article class="initiative-card green reveal">
+      <div class="initiative-top">
+        <div class="initiative-icon">💚</div>
+        <span class="initiative-number">03</span>
+      </div>
+
+      <h3>Pain & Palliative Care</h3>
+
+      <p class="initiative-description">
+        Support patients and families through compassion,
+        care and community participation.
+      </p>
+
+      <div class="initiative-extra">
+        <p>
+          Encourage community support for people requiring
+          palliative care, including volunteer participation,
+          caregiver support and help connecting with local services.
+        </p>
+      </div>
+
+      <button class="initiative-btn" type="button"
+        aria-expanded="false" onclick="toggleInitiative(this)">
+        <span class="btn-label">Discover more</span>
+        <span class="btn-arrow">↗</span>
+      </button>
+
+      <div class="initiative-decoration">✦</div>
+    </article>
+
+    <!-- CARD 4 -->
+    <article class="initiative-card violet reveal">
+      <div class="initiative-top">
+        <div class="initiative-icon">🌱</div>
+        <span class="initiative-number">04</span>
+      </div>
+
+      <h3>Farmer Connect</h3>
+
+      <p class="initiative-description">
+        Bring local farmers, customers and agriculture enthusiasts
+        together to support local farming.
+      </p>
+
+      <div class="initiative-extra">
+        <p>
+          Help local farmers share their produce, farming knowledge,
+          cultivation practices and seasonal updates with the community.
+        </p>
+      </div>
+
+      <button class="initiative-btn" type="button"
+        aria-expanded="false" onclick="toggleInitiative(this)">
+        <span class="btn-label">Discover more</span>
+        <span class="btn-arrow">↗</span>
+      </button>
+
+      <div class="initiative-decoration">✦</div>
+    </article>
+
+  </div>
+
+  <div class="initiative-footer reveal">
+    <span>🤝</span>
+    <p>One community. Many ways to make a difference.</p>
+  </div>
+
+</section>
+
+<style>
+/* =================================
+   COMMUNITY INITIATIVES SECTION
+================================= */
+
+.community-initiatives {
+  --ink: #201d17;
+  --muted: #6b6250;
+  --clay: #b24e2c;
+  --gold: #c28b13;
+  --green: #2f8f6b;
+  --violet: #7c5cff;
+  --cream: #fffaf1;
+  --line: #eee8d6;
+
+  position: relative;
+  overflow: hidden;
+  padding: 95px 7%;
+  background:
+    radial-gradient(circle at 5% 10%,
+      rgba(224,168,46,.10), transparent 25%),
+    radial-gradient(circle at 95% 90%,
+      rgba(47,143,107,.09), transparent 25%),
+    var(--cream);
+
+  font-family: 'Noto Sans Malayalam', sans-serif;
+}
+
+/* Heading */
+
+.initiative-heading {
+  max-width: 720px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.initiative-tag {
+  display: inline-block;
+  padding: 9px 17px;
+  border: 1px solid rgba(178,78,44,.2);
+  border-radius: 50px;
+  color: var(--clay);
+  background: rgba(178,78,44,.07);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.initiative-heading h2 {
+  margin: 18px 0 13px;
+  color: var(--ink);
+  font-family: 'Noto Serif Malayalam', serif;
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.3;
+}
+
+.initiative-heading h2 span {
+  color: var(--clay);
+}
+
+.initiative-heading > p {
+  max-width: 570px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Equal height card grid */
+
+.initiative-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  gap: 22px;
+  max-width: 1300px;
+  margin: auto;
+}
+
+/* Individual cards */
+
+.initiative-card {
+  --accent: var(--clay);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  min-height: 390px;
+  padding: 28px 24px 24px;
+
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 25px;
+  background: #fff;
+
+  box-shadow: 0 12px 35px rgba(32,29,23,.055);
+
+  transition:
+    transform .4s ease,
+    box-shadow .4s ease,
+    border-color .4s ease;
+}
+
+.initiative-card.clay {
+  --accent: var(--clay);
+}
+
+.initiative-card.mustard {
+  --accent: var(--gold);
+}
+
+.initiative-card.green {
+  --accent: var(--green);
+}
+
+.initiative-card.violet {
+  --accent: var(--violet);
+}
+
+.initiative-card:hover {
+  transform: translateY(-9px);
+  border-color: var(--accent);
+  box-shadow: 0 22px 45px rgba(32,29,23,.12);
+}
+
+/* Card top */
+
+.initiative-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.initiative-icon {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+  border-radius: 20px;
+  background: rgba(178,78,44,.10);
+  font-size: 30px;
+  transition: transform .4s ease;
+}
+
+.mustard .initiative-icon {
+  background: rgba(224,168,46,.16);
+}
+
+.green .initiative-icon {
+  background: rgba(47,143,107,.12);
+}
+
+.violet .initiative-icon {
+  background: rgba(124,92,255,.10);
+}
+
+.initiative-card:hover .initiative-icon {
+  transform: rotate(-9deg) scale(1.1);
+}
+
+.initiative-number {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* Card content */
+
+.initiative-card h3 {
+  margin: 0 0 13px;
+  color: var(--ink);
+  font-family: 'Noto Serif Malayalam', serif;
+  font-size: 19px;
+  line-height: 1.5;
+  min-height: 57px;
+}
+
+.initiative-description {
+  margin: 0;
+  min-height: 112px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+/* Expandable information */
+
+.initiative-extra {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows .4s ease,
+    opacity .3s ease;
+}
+
+.initiative-extra p {
+  overflow: hidden;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.initiative-card.expanded .initiative-extra {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.initiative-card.expanded .initiative-extra p {
+  padding-top: 14px;
+}
+
+/* Button aligned at bottom */
+
+.initiative-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+  padding: 17px 0 0;
+
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+
+.btn-arrow {
+  font-size: 21px;
+  transition: transform .3s ease;
+}
+
+.initiative-btn:hover .btn-arrow {
+  transform: translate(4px, -4px);
+}
+
+.initiative-card.expanded .btn-arrow {
+  transform: rotate(45deg);
+}
+
+/* Decorative symbol */
+
+.initiative-decoration {
+  position: absolute;
+  right: -12px;
+  bottom: -35px;
+  color: var(--accent);
+  font-size: 105px;
+  opacity: .055;
+  pointer-events: none;
+}
+
+/* Footer */
+
+.initiative-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 48px;
+  color: var(--ink);
+  font-family: 'Noto Serif Malayalam', serif;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.initiative-footer span {
+  font-size: 25px;
+}
+
+/* Scroll reveal */
+
+.community-initiatives .reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity .7s ease,
+    transform .7s ease;
+}
+
+.community-initiatives .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.initiative-grid .initiative-card:nth-child(2) {
+  transition-delay: .1s;
+}
+
+.initiative-grid .initiative-card:nth-child(3) {
+  transition-delay: .2s;
+}
+
+.initiative-grid .initiative-card:nth-child(4) {
+  transition-delay: .3s;
+}
+
+/* Tablet */
+
+@media (max-width: 1050px) {
+  .initiative-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .initiative-card {
+    min-height: 390px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .community-initiatives {
+    padding: 65px 5%;
+  }
+
+  .initiative-heading {
+    margin-bottom: 35px;
+  }
+
+  .initiative-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .initiative-card {
+    min-height: 365px;
+    padding: 25px 22px;
+  }
+
+  .initiative-card h3 {
+    min-height: auto;
+  }
+
+  .initiative-description {
+    min-height: 90px;
+  }
+
+  .initiative-footer {
+    font-size: 14px;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .community-initiatives *,
+  .community-initiatives *::before,
+  .community-initiatives *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .community-initiatives .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+
+<script>
+/* Expand and collapse card descriptions */
+
+function toggleInitiative(button) {
+  const card = button.closest('.initiative-card');
+  const expanded = card.classList.toggle('expanded');
+
+  button.setAttribute('aria-expanded', String(expanded));
+
+  button.querySelector('.btn-label').textContent =
+    expanded ? 'Show less' : 'Discover more';
+
+  button.querySelector('.btn-arrow').textContent =
+    expanded ? '×' : '↗';
+}
+
+/* Scroll reveal animation */
+
+(function () {
+  const items = document.querySelectorAll(
+    '.community-initiatives .reveal'
+  );
+
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(item => item.classList.add('visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12
+  });
+
+  items.forEach(item => observer.observe(item));
+})();
+</script>
 
 <section class="fundraising-section" id="fundraising">
 
