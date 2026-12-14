@@ -3675,6 +3675,40 @@ nav.site a { white-space: normal; }
   .reveal { opacity: 1 !important; transform: none !important; }
 }
 </style>
+<!-- SECTION POP-UP ON SCROLL -->
+<script>
+(() => {
+  if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+  const sections = document.querySelectorAll('section');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting, boundingClientRect }) => {
+      const alreadyPassed = boundingClientRect.bottom <= 0;
+      if (!isIntersecting && !alreadyPassed) return;
+
+      observer.unobserve(target);
+      target.style.opacity = '';
+
+      // Animate only when the section comes in from below
+      if (alreadyPassed || boundingClientRect.top < 0) return;
+
+      target.animate(
+        [
+          { opacity: 0, transform: 'translateY(90px) scale(.94)', transformOrigin: 'center top' },
+          { opacity: 1, transform: 'none', transformOrigin: 'center top' }
+        ],
+        { duration: 900, easing: 'cubic-bezier(.22,1.25,.36,1)' }
+      );
+    });
+  }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+
+  sections.forEach(section => {
+    section.style.opacity = '0';
+    observer.observe(section);
+  });
+})();
+</script>
 </body>
 </html>
