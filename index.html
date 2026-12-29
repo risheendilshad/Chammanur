@@ -536,7 +536,6 @@
     </div>
   </div>
 </section>
-
 <!-- ============ 80s VILLAGE STREET ============ -->
 <section id="village80s" aria-labelledby="v80-title">
   <div class="v80-head">
@@ -545,7 +544,13 @@
     <p>വഴിയിലൂടെ പോകുന്നവരെ ഒന്നു തൊട്ടുനോക്കൂ, അവർ നിന്ന് നിങ്ങളെ നോക്കി ചിരിക്കും.</p>
   </div>
   <div class="v80-stage" id="v80Stage">
-    <svg class="v80-bg" id="v80Bg" aria-hidden="true"></svg>
+    <div class="v80-scroll" id="v80Scroll">
+      <div class="v80-world" id="v80World">
+        <svg class="v80-bg" id="v80Bg" aria-hidden="true"></svg>
+      </div>
+    </div>
+    <button type="button" class="v80-sound" id="v80Sound" aria-pressed="false">🔈 സംഗീതം</button>
+    <span class="v80-swipe" id="v80Swipe" hidden>◀ വശത്തേക്ക് നീക്കൂ ▶</span>
   </div>
 </section>
 
@@ -557,6 +562,11 @@
 #village80s h2 span{color:#b24e2c}
 #village80s .v80-head p:last-child{color:#6b6250;font-size:.95rem}
 .v80-stage{position:relative;max-width:1200px;margin:0 auto;height:clamp(400px,48vw,540px);overflow:hidden;border-radius:24px;border:6px solid #6b4a2b;background:#f6d9a0;box-shadow:0 18px 44px rgba(80,55,20,.25);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.v80-scroll{width:100%;height:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.v80-world{position:relative;height:100%;overflow:hidden}
+.v80-swipe{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:5;white-space:nowrap;font-size:.85rem;font-weight:800;color:#4a2e16;pointer-events:none}
+.v80-swipe[hidden]{display:none}
+.v80-sound{position:absolute;top:40px;right:10px;z-index:6;border:0;border-radius:99px;padding:5px 12px;background:rgba(60,38,18,.75);color:#fff;font:700 .8rem/1.5 'Noto Sans Malayalam',sans-serif;cursor:pointer}
 .v80-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .v80-walker{position:absolute;left:0;top:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;will-change:transform}
 .v80-walker svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -566,9 +576,15 @@
 .v80-walker.stare .v80-side{display:none}
 .v80-walker.stare .v80-bubble{display:block}
 .v80-bubble{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#201d17;border:2px solid #6b4a2b;border-radius:14px;padding:3px 12px;font:600 .8rem/1.6 'Noto Sans Malayalam',sans-serif;pointer-events:none}
-@media(max-width:640px){
-  #village80s{padding:50px 10px}
-  .v80-stage{height:430px;border-width:4px;border-radius:18px}
+/* phones and tablets held upright: tall portrait scene */
+@media (max-width:640px), (max-width:1100px) and (orientation:portrait){
+  #village80s{padding:44px 8px}
+  .v80-stage{height:160vw;max-height:86vh;max-height:86svh;min-height:480px;border-width:4px;border-radius:18px}
+  .v80-bubble{font-size:1rem}
+}
+/* phones turned sideways */
+@media (orientation:landscape) and (max-height:520px){
+  .v80-stage{height:88svh;min-height:0}
 }
 </style>
 
@@ -576,9 +592,12 @@
 (() => {
   const stage = document.getElementById('v80Stage');
   const bg = document.getElementById('v80Bg');
+  const scroller = document.getElementById('v80Scroll');
+  const world = document.getElementById('v80World');
+  const swipe = document.getElementById('v80Swipe');
   if (!stage) return;
-  const H = 400;                       // scene height in drawing units
-  let W = 1000, scale = 1;
+  let H = 400, W = 1000, V = 1000, scale = 1;   // V = width visible on screen    // scene size in drawing units
+  let tall = false, drop = 0;          // portrait layout, and how far the ground moves down
 
   /* ---------- background ---------- */
   const palm = (x, y, s, flip) => `
@@ -615,11 +634,14 @@
     ${windowBars(30,-46)}
     <path d="M104 -12q-6 -16 6 -18q12 2 6 18z" fill="#8a4a2a"/>`;
 
-  const shop = (name, wall, board) => `
-    <rect x="12" y="-90" width="136" height="90" fill="${wall}"/>
-    <path d="M2 -88 L22 -118 H138 L158 -88Z" fill="#9c5434"/>
-    <rect x="22" y="-86" width="116" height="22" rx="2" fill="${board}" stroke="#3b2313" stroke-width="2"/>
-    <text x="80" y="-70" text-anchor="middle" font-size="13" font-weight="700" fill="#fff6dc" font-family="Noto Sans Malayalam,sans-serif">${name}</text>
+  const shop = (name, wall, board, size = 13) => {
+    const two = Array.isArray(name), up = two ? 14 : 0;
+    const text = (t, y, f) => `<text x="80" y="${y}" text-anchor="middle" font-size="${f}" font-weight="800" fill="#fff6dc" stroke="#fff6dc" stroke-width=".35" font-family="Noto Sans Malayalam,sans-serif">${t}</text>`;
+    return `
+    <rect x="12" y="${-90 - up}" width="136" height="${90 + up}" fill="${wall}"/>
+    <path transform="translate(0 ${-up})" d="M2 -88 L22 -118 H138 L158 -88Z" fill="#9c5434"/>
+    <rect x="14" y="${-86 - up}" width="132" height="${two ? 40 : 22}" rx="2" fill="${board}" stroke="#3b2313" stroke-width="2"/>
+    ${two ? text(name[0], -83, 15) + text(name[1], -65, 15) : text(name, -70, size)}
     <rect x="26" y="-58" width="108" height="46" fill="#4a3020"/>
     <path d="M30 -42H130" stroke="#8a6238" stroke-width="3"/>
     <g fill="#e8c46a" stroke="#fff" stroke-width="1"><rect x="36" y="-56" width="12" height="14" rx="3"/><rect x="54" y="-56" width="12" height="14" rx="3"/><rect x="72" y="-56" width="12" height="14" rx="3"/></g>
@@ -627,28 +649,59 @@
     <rect x="20" y="-24" width="120" height="8" fill="#7b4b2a"/>
     <path d="M28 -16V0M132 -16V0" stroke="#7b4b2a" stroke-width="5"/>
     <rect x="6" y="-3" width="148" height="6" fill="#a9653f"/>`;
+  };
+
+  const SLOT = 170, LANE = 200, SIGN = 100, STREET = SIGN + 6 * SLOT + LANE;
 
   function drawBackground() {
-    const builds = [tiledHouse, shop('ചായക്കട','#d9e3c5','#2f6b52'), thatchHouse, shop('പലചരക്ക്','#cfe0e3','#8a321b'), tiledHouse, shop('തയ്യൽക്കട','#f0d3c0','#3d4f8a'), thatchHouse];
-    const slot = 185;
-    const n = Math.max(2, Math.floor(W / slot));
-    const gap = W / n;
+    const row = [
+      shop(['അബുക്കാന്റെ','ചായക്കട'],'#d9e3c5','#2f6b52'),
+      shop('പലചരക്ക്','#cfe0e3','#8a321b'),
+      shop('തയ്യൽക്കട','#f0d3c0','#3d4f8a'),
+      null,                                   // pocket road
+      shop('ബാർബർ ഷാപ്പ്','#e6dcef','#6b3d78'),
+      tiledHouse, thatchHouse
+    ];
+    let x0 = SIGN;
+    const plots = [];
+    for (let i = 0; i < row.length || x0 + SLOT <= W; i++) {
+      const b = i < row.length ? row[i] : (i % 2 ? tiledHouse : thatchHouse);
+      plots.push({ x: x0, b });
+      x0 += b === null ? LANE : SLOT;
+    }
+    const road = plots.find(p => p.b === null).x;
     let out = `
       <defs><linearGradient id="v80Sky" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#9fcfd6"/><stop offset="1" stop-color="#fbe2ac"/></linearGradient></defs>
-      <rect width="${W}" height="400" fill="url(#v80Sky)"/>
-      <circle cx="${W*.82}" cy="54" r="26" fill="#ffd76a"/>
+      <rect width="${W}" height="${H}" fill="url(#v80Sky)"/>
+      <circle cx="${V*.82}" cy="54" r="26" fill="#ffd76a"/>
+      <g transform="translate(0 ${drop})">
       <path d="M0 210 Q${W*.18} 130 ${W*.4} 196 Q${W*.62} 120 ${W*.8} 188 Q${W*.92} 150 ${W} 180 V260 H0Z" fill="#8fae78"/>
       <rect y="222" width="${W}" height="60" fill="#a9c25c"/>
       <path d="M0 232H${W}M0 244H${W}" stroke="#8ea843" stroke-width="3" stroke-dasharray="3 7"/>`;
     for (let x = 40; x < W; x += 130) out += palm(x, 232, .5, (x / 130) % 2 > 1);
-    out += `<rect y="268" width="${W}" height="132" fill="#c99455"/>`;
-    for (let i = 0; i <= n; i++) out += palm(i * gap - 8, 282, .95, i % 2);
-    for (let i = 0; i < n; i++) out += `<g transform="translate(${i * gap + (gap - 160) / 2} 280)">${builds[i % builds.length]}</g>`;
-    out += `<path d="M0 296H${W}V392H0Z" fill="#b97a45"/>
-      <path d="M0 296H${W}M0 392H${W}" stroke="#8d5a30" stroke-width="3"/>
-      <path d="M0 326H${W}M0 368H${W}" stroke="#a96d3b" stroke-width="5" stroke-dasharray="40 14"/>`;
-    for (let x = 14; x < W; x += 47) out += `<path d="M${x} 398l3-9l3 9l4-7l1 7z" fill="#5f8a35"/>`;
+    out += `<rect y="268" width="${W}" height="212" fill="#c99455"/>`;
+    plots.forEach((p, i) => { if (p.b && i) out += palm(p.x - 2, 282, .95, i % 2); });
+    // pocket road leading away between the shops, with homes on both sides
+    const c = road + LANE / 2;
+    const home = (b, x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})">${b}</g>`;
+    out += `<path d="M${c - 36} 298L${c - 7} 214H${c + 7}L${c + 36} 298Z" fill="#b97a45" stroke="#8d5a30" stroke-width="3"/>
+      <path d="M${c} 222V292" stroke="#a96d3b" stroke-width="4" stroke-dasharray="9 8"/>`;
+    out += home(thatchHouse, road + 36, 238, .3) + home(tiledHouse, road + 116, 238, .3)
+         + home(tiledHouse, road + 4, 280, .42) + home(thatchHouse, road + 132, 280, .42);
+    plots.forEach(p => { if (p.b) out += `<g transform="translate(${p.x + 5} 280)">${p.b}</g>`; });
+    // village name board
+    out += `<g transform="translate(50 294)">
+      <path d="M-30 0V-70M30 0V-70" stroke="#5b5b5b" stroke-width="6"/>
+      <rect x="-46" y="-108" width="92" height="46" rx="5" fill="#f4c21f" stroke="#1f1a10" stroke-width="3"/>
+      <text y="-79" text-anchor="middle" font-size="17" font-weight="800" fill="#1f1a10" stroke="#1f1a10" stroke-width=".3" font-family="Noto Sans Malayalam,sans-serif">ചമ്മന്നൂർ</text></g>`;
+    const end = tall ? 480 : 400;           // bottom edge of the scene
+    const mid = tall ? [340, 390, 440] : [326, 368];
+    out += `<path d="M0 296H${W}V${end - 8}H0Z" fill="#b97a45"/>
+      <path d="M0 296H${W}M0 ${end - 8}H${W}" stroke="#8d5a30" stroke-width="3"/>`;
+    mid.forEach(y => out += `<path d="M0 ${y}H${W}" stroke="#a96d3b" stroke-width="5" stroke-dasharray="40 14"/>`);
+    for (let x = 14; x < W; x += 47) out += `<path d="M${x} ${end - 2}l3-9l3 9l4-7l1 7z" fill="#5f8a35"/>`;
+    out += '</g>';
     bg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     bg.innerHTML = out;
   }
@@ -760,7 +813,7 @@
     el.setAttribute('aria-pressed', 'false');
     el.innerHTML = `<svg viewBox="${-p.w/2} ${-p.h} ${p.w} ${p.h+4}" aria-hidden="true"><ellipse cx="0" cy="0" rx="${p.w*.36}" ry="4" fill="#000" opacity=".18"/><g class="flip">${p.svg()}</g></svg><span class="v80-bubble">${p.hi}</span>`;
     el.hidden = true;
-    stage.appendChild(el);
+    world.appendChild(el);
     const w = { ...p, el, dir: p.lane ? -1 : 1, x: 0, dist: 0, on: false, stare: false, timer: 0,
       flip: el.querySelector('.flip'),
       parts: [...el.querySelectorAll('.legA,.legB,.armA,.armB,.wheel')],
@@ -790,12 +843,12 @@
     if (w.load) w.load.setAttribute('transform', `translate(0 ${Math.abs(s) * -2})`);
   }
 
-  // size factor: a little smaller on narrow phones so two or three fit together
-  const fit = () => W < 500 ? .85 : 1;
+  // drawing size of each lane: much bigger in the portrait layout
+  const size = lane => tall ? (lane ? 1.15 : 1.45) : (W < 500 ? .85 : 1) * (lane ? .9 : 1);
 
   function place(w) {
-    const k = fit() * (w.lane ? .9 : 1) * scale;
-    const ground = w.lane ? 340 : 386;
+    const k = size(w.lane) * scale;
+    const ground = drop + (tall ? (w.lane ? 355 : 465) : (w.lane ? 340 : 386));
     const wpx = w.w * k, hpx = (w.h + 4) * k;
     w.el.style.width = wpx + 'px';
     w.el.style.height = hpx + 'px';
@@ -807,7 +860,7 @@
 
   /* ---------- one by one ---------- */
   const queue = [[], []];
-  const span = w => w.w * fit() * (w.lane ? .9 : 1);
+  const span = w => w.w * size(w.lane);
 
   function enter(w, x) {
     w.on = true; w.el.hidden = false;
@@ -818,8 +871,10 @@
   function reset() {
     queue[0] = []; queue[1] = [];
     walkers.forEach(w => { setStare(w, false); w.on = false; w.el.hidden = true; queue[w.lane].push(w); });
-    enter(queue[0].shift(), W * .3);
-    enter(queue[1].shift(), W * .68);
+    [0, 1].forEach(lane => {
+      const first = V * (lane ? .75 : .3), step = W / 3;
+      for (let i = 0; i < 3; i++) enter(queue[lane].shift(), (first + i * step) % W);
+    });
   }
 
   const SPEED = 26, GAP = 60;
@@ -856,14 +911,21 @@
   function resize() {
     const h = stage.clientHeight, w = stage.clientWidth;
     if (!h || !w) return;
-    scale = h / H;
-    const newW = Math.round(w / scale);
-    if (newW === W && bg.childElementCount) return;
-    W = newW;
+    const isTall = h > w * 1.05;
+    const newScale = isTall ? Math.min(w / 300, h / 480) : h / 400;
+    const newV = Math.round(w / newScale), newH = Math.round(h / newScale);
+    const newW = Math.max(newV, STREET);
+    if (newV === V && newH === H && isTall === tall && bg.childElementCount) return;
+    tall = isTall; scale = newScale; V = newV; W = newW; H = newH;
+    world.style.width = W * scale + 'px';
+    scroller.scrollLeft = 0;
+    swipe.hidden = W <= V + 5;
+    drop = tall ? H - 480 : 0;
     drawBackground();
     reset();
   }
 
+  scroller.addEventListener('scroll', () => { if (scroller.scrollLeft > 30) swipe.hidden = true; }, { passive: true });
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   resize();
   addEventListener('resize', resize);
@@ -873,6 +935,113 @@
     if (e.isIntersecting && !running) { running = true; last = performance.now(); requestAnimationFrame(tick); }
     else if (!e.isIntersecting) running = false;
   }).observe(stage);
+})();
+</script>
+<script>
+/* Village background music: plays only while the village section is on screen. */
+(() => {
+  // To use your own recording, put its file name here, e.g. 'village.mp3'. Empty = built-in tune.
+  const MUSIC_FILE = '';
+  const stage = document.getElementById('v80Stage');
+  const btn = document.getElementById('v80Sound');
+  if (!stage || !btn) return;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!MUSIC_FILE && !AC) { btn.hidden = true; return; }
+
+  const file = MUSIC_FILE ? Object.assign(new Audio(MUSIC_FILE), { loop: true, volume: .5 }) : null;
+  let ctx, master, timer = 0, stopTimer = 0, inView = false, wanted = true, playing = false;
+  let nextNote = 0, nextBird = 0, nextBell = 0, step = 0;
+
+  function tone(freq, at, len, vol, type = 'sine', vibrato = 0, slideTo) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, at);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, at + len);
+    if (vibrato) {
+      const l = ctx.createOscillator(), d = ctx.createGain();
+      l.frequency.value = 5.2; d.gain.value = vibrato;
+      l.connect(d).connect(o.frequency); l.start(at); l.stop(at + len);
+    }
+    g.gain.setValueAtTime(0, at);
+    g.gain.linearRampToValueAtTime(vol, at + Math.min(.12, len / 3));
+    g.gain.exponentialRampToValueAtTime(.0001, at + len);
+    o.connect(g).connect(master);
+    o.start(at); o.stop(at + len + .05);
+  }
+
+  // original flute phrase on a five-note scale (Mohanam); 0 = breathing space
+  const S = 392, R = 440, G = 494, P = 587, D = 659, S2 = 784;
+  const TUNE = [G,P,D,P,G,R,G,0, R,G,P,D,S2,D,P,0, D,S2,D,P,G,P,D,0, P,G,R,S,R,G,S,0];
+
+  function schedule() {
+    const until = ctx.currentTime + .6;
+    while (nextNote < until) {
+      const f = TUNE[step % TUNE.length];
+      if (f) tone(f, nextNote, .75, .13, 'sine', 5);
+      if (step % 8 === 0) { tone(S / 2, nextNote, 5, .05, 'triangle'); tone(P / 2, nextNote, 5, .03, 'triangle'); }
+      nextNote += .55; step++;
+    }
+    if (nextBird < until) {
+      const base = 2200 + Math.random() * 1200;
+      for (let i = 0; i < 3; i++) tone(base, nextBird + i * .14, .1, .035, 'sine', 0, base * 1.4);
+      nextBird += 2.5 + Math.random() * 4;
+    }
+    if (nextBell < until) {                       // distant temple bell
+      [880, 1318, 1975].forEach((f, i) => tone(f, nextBell, 3, .04 / (i + 1)));
+      nextBell += 17;
+    }
+  }
+
+  function label() {
+    btn.textContent = playing ? '🔊 സംഗീതം' : '🔈 സംഗീതം';
+    btn.setAttribute('aria-pressed', String(playing));
+  }
+
+  async function start() {
+    if (playing || !inView || !wanted || document.hidden) return;
+    try {
+      if (file) await file.play();
+      else {
+        if (!ctx) { ctx = new AC(); master = ctx.createGain(); master.connect(ctx.destination); }
+        clearTimeout(stopTimer);
+        await Promise.race([ctx.resume(), new Promise(r => setTimeout(r, 300))]);
+        if (ctx.state !== 'running' || playing || !inView || !wanted) return;   // browser is waiting for a tap
+        const t = ctx.currentTime;
+        master.gain.cancelScheduledValues(t);
+        master.gain.setValueAtTime(0, t);
+        master.gain.linearRampToValueAtTime(.8, t + 1.2);
+        nextNote = t + .1; nextBird = t + .6; nextBell = t + 3;
+        timer = setInterval(schedule, 200);
+        schedule();
+      }
+      playing = true; label();
+    } catch (e) { /* blocked until the visitor taps */ }
+  }
+
+  function stop() {
+    if (!playing) return;
+    playing = false; label();
+    if (file) return file.pause();
+    clearInterval(timer);
+    const t = ctx.currentTime;
+    master.gain.cancelScheduledValues(t);
+    master.gain.setValueAtTime(master.gain.value, t);
+    master.gain.linearRampToValueAtTime(0, t + .4);
+    stopTimer = setTimeout(() => { if (!playing) ctx.suspend(); }, 450);
+  }
+
+  btn.addEventListener('click', () => {
+    if (playing) { wanted = false; stop(); }
+    else { wanted = true; inView = true; start(); }
+  });
+  // browsers only allow sound after a tap or key press
+  ['click', 'touchend', 'keydown'].forEach(type =>
+    addEventListener(type, e => { if (!btn.contains(e.target)) start(); }, { passive: true }));
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  new IntersectionObserver(([e]) => {
+    inView = e.isIntersecting && e.intersectionRatio >= .25;
+    inView ? start() : stop();
+  }, { threshold: [0, .25] }).observe(stage);
 })();
 </script>
 <!-- ============ END 80s VILLAGE STREET ============ -->
