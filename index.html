@@ -537,7 +537,345 @@
   </div>
 </section>
 
+<!-- ============ 80s VILLAGE STREET ============ -->
+<section id="village80s" aria-labelledby="v80-title">
+  <div class="v80-head">
+    <p class="v80-tag">ഓർമ്മയിലെ നാട്ടുവഴി</p>
+    <h2 id="v80-title">എൺപതുകളിലെ <span>ചമ്മന്നൂർ</span></h2>
+    <p>വഴിയിലൂടെ പോകുന്നവരെ ഒന്നു തൊട്ടുനോക്കൂ, അവർ നിന്ന് നിങ്ങളെ നോക്കി ചിരിക്കും.</p>
+  </div>
+  <div class="v80-stage" id="v80Stage">
+    <svg class="v80-bg" id="v80Bg" aria-hidden="true"></svg>
+  </div>
+</section>
 
+<style>
+#village80s{padding:70px 4vw;background:#fbf3df;text-align:center}
+#village80s .v80-head{max-width:640px;margin:0 auto 24px}
+#village80s .v80-tag{color:#b24e2c;font-weight:700;font-size:.9rem}
+#village80s h2{margin:0 auto 6px;font-size:clamp(1.7rem,5vw,3rem)}
+#village80s h2 span{color:#b24e2c}
+#village80s .v80-head p:last-child{color:#6b6250;font-size:.95rem}
+.v80-stage{position:relative;max-width:1200px;margin:0 auto;height:clamp(400px,48vw,540px);overflow:hidden;border-radius:24px;border:6px solid #6b4a2b;background:#f6d9a0;box-shadow:0 18px 44px rgba(80,55,20,.25);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.v80-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.v80-walker{position:absolute;left:0;top:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;will-change:transform}
+.v80-walker svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.v80-walker:focus-visible{outline:3px dashed #b24e2c;border-radius:12px}
+.v80-walker .v80-front,.v80-walker .v80-bubble{display:none}
+.v80-walker.stare .v80-front{display:inline}
+.v80-walker.stare .v80-side{display:none}
+.v80-walker.stare .v80-bubble{display:block}
+.v80-bubble{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#201d17;border:2px solid #6b4a2b;border-radius:14px;padding:3px 12px;font:600 .8rem/1.6 'Noto Sans Malayalam',sans-serif;pointer-events:none}
+@media(max-width:640px){
+  #village80s{padding:50px 10px}
+  .v80-stage{height:430px;border-width:4px;border-radius:18px}
+}
+</style>
+
+<script>
+(() => {
+  const stage = document.getElementById('v80Stage');
+  const bg = document.getElementById('v80Bg');
+  if (!stage) return;
+  const H = 400;                       // scene height in drawing units
+  let W = 1000, scale = 1;
+
+  /* ---------- background ---------- */
+  const palm = (x, y, s, flip) => `
+    <g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})">
+      <path d="M-5 0 Q4 -90 26 -170 L34 -168 Q16 -88 7 0Z" fill="#8a6238"/>
+      <path d="M-2 -30h10M2 -60h10M8 -90h10M14 -120h9M21 -148h9" stroke="#6b4a2b" stroke-width="2"/>
+      <g fill="#3f7d3a">
+        <path d="M30 -170 Q-5 -205 -48 -160 Q-5 -180 30 -164Z"/>
+        <path d="M30 -170 Q65 -212 108 -162 Q65 -184 30 -164Z"/>
+        <path d="M30 -170 Q0 -232 -35 -212 Q5 -205 26 -164Z"/>
+        <path d="M30 -170 Q60 -235 96 -215 Q52 -208 34 -164Z"/>
+        <path d="M30 -170 Q18 -225 36 -240 Q40 -205 36 -168Z"/>
+      </g>
+      <g fill="#7a5a1e"><circle cx="24" cy="-160" r="7"/><circle cx="36" cy="-158" r="7"/><circle cx="31" cy="-150" r="6"/></g>
+    </g>`;
+
+  const windowBars = (x, y) => `<rect x="${x}" y="${y}" width="24" height="28" fill="#4a3020"/><path d="M${x+8} ${y}v28M${x+16} ${y}v28M${x} ${y+14}h24" stroke="#c9a36a" stroke-width="1.5"/>`;
+
+  const tiledHouse = `
+    <rect x="12" y="-78" width="136" height="70" fill="#f3e6c8"/>
+    <path d="M-4 -74 L34 -132 H126 L164 -74Z" fill="#b0492a"/>
+    <path d="M8 -88H152M18 -102H142M27 -117H133" stroke="#8a321b" stroke-width="2"/>
+    <path d="M34 -132H126" stroke="#6e2815" stroke-width="5"/>
+    <rect x="68" y="-56" width="26" height="48" fill="#5b3720"/><path d="M81 -56v48" stroke="#3b2313" stroke-width="2"/>
+    ${windowBars(28,-54)}${windowBars(108,-54)}
+    <path d="M22 -74V-8M58 -74V-8M104 -74V-8M138 -74V-8" stroke="#7b4b2a" stroke-width="4"/>
+    <rect x="6" y="-10" width="148" height="12" fill="#a9653f"/>`;
+
+  const thatchHouse = `
+    <rect x="22" y="-64" width="108" height="64" fill="#c98f5a"/>
+    <path d="M0 -56 L76 -126 L152 -56 Q76 -70 0 -56Z" fill="#b9973f"/>
+    <path d="M20 -65L70 -112M45 -68L76 -100M132 -65L82 -112M107 -68L76 -100M76 -120V-68" stroke="#8c6f26" stroke-width="2"/>
+    <rect x="62" y="-46" width="28" height="46" fill="#4a2e1a"/>
+    ${windowBars(30,-46)}
+    <path d="M104 -12q-6 -16 6 -18q12 2 6 18z" fill="#8a4a2a"/>`;
+
+  const shop = (name, wall, board) => `
+    <rect x="12" y="-90" width="136" height="90" fill="${wall}"/>
+    <path d="M2 -88 L22 -118 H138 L158 -88Z" fill="#9c5434"/>
+    <rect x="22" y="-86" width="116" height="22" rx="2" fill="${board}" stroke="#3b2313" stroke-width="2"/>
+    <text x="80" y="-70" text-anchor="middle" font-size="13" font-weight="700" fill="#fff6dc" font-family="Noto Sans Malayalam,sans-serif">${name}</text>
+    <rect x="26" y="-58" width="108" height="46" fill="#4a3020"/>
+    <path d="M30 -42H130" stroke="#8a6238" stroke-width="3"/>
+    <g fill="#e8c46a" stroke="#fff" stroke-width="1"><rect x="36" y="-56" width="12" height="14" rx="3"/><rect x="54" y="-56" width="12" height="14" rx="3"/><rect x="72" y="-56" width="12" height="14" rx="3"/></g>
+    <g fill="#e2b93b"><ellipse cx="108" cy="-49" rx="5" ry="9"/><ellipse cx="118" cy="-48" rx="5" ry="9"/></g>
+    <rect x="20" y="-24" width="120" height="8" fill="#7b4b2a"/>
+    <path d="M28 -16V0M132 -16V0" stroke="#7b4b2a" stroke-width="5"/>
+    <rect x="6" y="-3" width="148" height="6" fill="#a9653f"/>`;
+
+  function drawBackground() {
+    const builds = [tiledHouse, shop('ചായക്കട','#d9e3c5','#2f6b52'), thatchHouse, shop('പലചരക്ക്','#cfe0e3','#8a321b'), tiledHouse, shop('തയ്യൽക്കട','#f0d3c0','#3d4f8a'), thatchHouse];
+    const slot = 185;
+    const n = Math.max(2, Math.floor(W / slot));
+    const gap = W / n;
+    let out = `
+      <defs><linearGradient id="v80Sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#9fcfd6"/><stop offset="1" stop-color="#fbe2ac"/></linearGradient></defs>
+      <rect width="${W}" height="400" fill="url(#v80Sky)"/>
+      <circle cx="${W*.82}" cy="54" r="26" fill="#ffd76a"/>
+      <path d="M0 210 Q${W*.18} 130 ${W*.4} 196 Q${W*.62} 120 ${W*.8} 188 Q${W*.92} 150 ${W} 180 V260 H0Z" fill="#8fae78"/>
+      <rect y="222" width="${W}" height="60" fill="#a9c25c"/>
+      <path d="M0 232H${W}M0 244H${W}" stroke="#8ea843" stroke-width="3" stroke-dasharray="3 7"/>`;
+    for (let x = 40; x < W; x += 130) out += palm(x, 232, .5, (x / 130) % 2 > 1);
+    out += `<rect y="268" width="${W}" height="132" fill="#c99455"/>`;
+    for (let i = 0; i <= n; i++) out += palm(i * gap - 8, 282, .95, i % 2);
+    for (let i = 0; i < n; i++) out += `<g transform="translate(${i * gap + (gap - 160) / 2} 280)">${builds[i % builds.length]}</g>`;
+    out += `<path d="M0 296H${W}V392H0Z" fill="#b97a45"/>
+      <path d="M0 296H${W}M0 392H${W}" stroke="#8d5a30" stroke-width="3"/>
+      <path d="M0 326H${W}M0 368H${W}" stroke="#a96d3b" stroke-width="5" stroke-dasharray="40 14"/>`;
+    for (let x = 14; x < W; x += 47) out += `<path d="M${x} 398l3-9l3 9l4-7l1 7z" fill="#5f8a35"/>`;
+    bg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    bg.innerHTML = out;
+  }
+
+  /* ---------- people ---------- */
+  const SKIN = '#b5774a', INK = '#2a1a10';
+  const eye = x => `<circle cx="${x}" cy="-1" r="1.7" fill="${INK}"/>`;
+
+  // head drawn twice: side view while walking, front view when tapped
+  function head(y, o = {}) {
+    const hair = o.hair || '#1f150e';
+    const bun = o.bun ? `<circle cx="-12" cy="3" r="7" fill="${hair}"/><circle cx="-13" cy="-3" r="3.5" fill="#fff"/>` : '';
+    const must = o.must ? `<path d="M-6 6q6-4 12 0" stroke="${o.must}" stroke-width="2.6" fill="none"/>` : '';
+    return `<g transform="translate(0 ${y})">
+      <g class="v80-side">${bun}<circle r="12" fill="${SKIN}"/><path d="M11 -2l5 4l-5 2z" fill="${SKIN}"/>
+        <path d="M-12 3Q-15 -15 1 -14Q11 -13 11 -6Q0 -9 -3 -2Q-5 6 -12 3Z" fill="${hair}"/>${eye(6)}
+        <path d="M5 6q3 1 6 0" stroke="${o.must || '#6e3420'}" stroke-width="1.8" fill="none"/></g>
+      <g class="v80-front">${o.bun ? `<circle cx="11" cy="4" r="6" fill="${hair}"/><circle cx="13" cy="1" r="3" fill="#fff"/>` : ''}
+        <circle r="13" fill="${SKIN}"/><path d="M-13 0Q-15 -16 0 -15Q15 -16 13 0Q9 -9 0 -8Q-9 -9 -13 0Z" fill="${hair}"/>
+        ${eye(-5)}${eye(5)}<circle cx="-8" cy="4" r="2.6" fill="#e0705a" opacity=".55"/><circle cx="8" cy="4" r="2.6" fill="#e0705a" opacity=".55"/>
+        ${must}<path d="M-6 ${o.must ? 8 : 5}Q0 ${o.must ? 13 : 11} 6 ${o.must ? 8 : 5}Z" fill="#fff" stroke="#6e2a1a" stroke-width="1.4" stroke-linejoin="round"/></g>
+    </g>`;
+  }
+  const leg = (cls, col, hip, len) => `<g class="${cls}" data-x="0" data-y="${hip}"><path d="M0 ${hip}V-3" stroke="${col}" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M-3 -2h11" stroke="${INK}" stroke-width="4" stroke-linecap="round"/></g>`;
+  const legs = hip => `<g transform="translate(-4 0)">${leg('legA','#9c623a',hip)}</g><g transform="translate(4 0)">${leg('legB',SKIN,hip)}</g>`;
+  const arm = (cls, sh, d, col) => `<g class="${cls}" data-x="0" data-y="${sh}"><path d="${d}" stroke="${col || SKIN}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>`;
+  const mundu = (top, bottom, col, border) => `<path d="M-12 ${top}H12L15 ${bottom}H-15Z" fill="${col}"/><path d="M-14.6 ${bottom-4}H14.6" stroke="${border}" stroke-width="3.5"/>`;
+
+  const basket = x => `
+    <path d="M${x} -112L${x-13} -74M${x} -112L${x+13} -74M${x} -112V-74" stroke="#5b3b1c" stroke-width="1.5"/>
+    <path d="M${x-13} -76q3-9 8-3q4-9 9-1q5-7 9 4z" fill="#b9c6cc" stroke="#64767f"/>
+    <path d="M${x-17} -74H${x+17}Q${x+14} -54 ${x} -54Q${x-14} -54 ${x-17} -74Z" fill="#c59147" stroke="#7a5524" stroke-width="2"/>
+    <path d="M${x-15} -68H${x+15}M${x-12} -61H${x+12}M${x-7} -73V-56M${x+7} -73V-56" stroke="#7a5524"/>`;
+
+  const PEOPLE = [
+    { id:'fish', lane:0, w:150, h:140, hi:'മീൻ വേണോ? 😊', label:'മീൻകാരൻ', svg: () => `
+      ${legs(-46)}${mundu(-66,-30,'#3f6f8f','#e8e0c8')}
+      <rect x="-11" y="-93" width="22" height="30" rx="8" fill="${SKIN}"/>
+      <path d="M-11 -90L11 -68" stroke="#efe6d0" stroke-width="6"/>
+      ${head(-105,{must:INK})}
+      <path d="M-13 -115Q0 -127 13 -115Z" fill="#d94f3a"/>
+      <g class="load"><path d="M-62 -110Q0 -128 62 -110" stroke="#7a5524" stroke-width="5" fill="none" stroke-linecap="round"/>${basket(-58)}${basket(58)}</g>
+      ${arm('still',-86,'M-9 -86L-24 -94L-28 -115')}${arm('still',-86,'M9 -86L24 -94L28 -115')}` },
+
+    { id:'cart', lane:1, w:240, h:140, hi:'ഹായ്! 😄', label:'കാളവണ്ടി', svg: () => `
+      <path d="M-30 -48L58 -56" stroke="#6b4a2b" stroke-width="5"/>
+      <g transform="translate(-58 0)">
+        <g transform="translate(-6 -76)">${head(0,{must:'#ddd',hair:'#777'})}<path d="M-13 -9Q0 -23 13 -9Z" fill="#fff"/></g>
+        <rect x="-18" y="-66" width="24" height="24" rx="7" fill="#f4efe0"/>
+        <path d="M2 -58L24 -52" stroke="${SKIN}" stroke-width="6" stroke-linecap="round"/><path d="M24 -52L52 -92" stroke="#6b4a2b" stroke-width="2"/>
+        <g fill="#e0b64d" stroke="#a9802a"><ellipse cx="-36" cy="-58" rx="17" ry="14"/></g>
+        <path d="M-58 -46H36L32 -32H-54Z" fill="#9a6a38" stroke="#5b3b1c" stroke-width="2"/>
+        <g class="wheel" data-x="-12" data-y="-27" fill="none" stroke="#4a2e16"><circle cx="-12" cy="-27" r="27" stroke-width="5"/><path d="M-39 -27H15M-12 -54V0M-31 -46L7 -8M-31 -8L7 -46" stroke-width="2.5"/><circle cx="-12" cy="-27" r="5" fill="#4a2e16"/></g>
+      </g>
+      <g transform="translate(62 0)">
+        ${['-30','-18','16','28'].map((x,i)=>`<g class="${i%2?'legA':'legB'}" data-x="${x}" data-y="-36"><path d="M${x} -36V-2" stroke="#c9bda8" stroke-width="7" stroke-linecap="round"/><path d="M${x} -3v1" stroke="${INK}" stroke-width="7" stroke-linecap="round"/></g>`).join('')}
+        <path d="M-37 -55q-12 8-9 28" stroke="#8d8371" stroke-width="3" fill="none"/>
+        <ellipse cx="0" cy="-48" rx="39" ry="21" fill="#e8dfcd"/><circle cx="16" cy="-64" r="11" fill="#e8dfcd"/>
+        <g class="v80-side"><path d="M24 -60L46 -70L62 -54L56 -44L38 -48L28 -40Z" fill="#e8dfcd"/><path d="M43 -69q-2-17 12-18" stroke="#6b4a2b" stroke-width="4" fill="none"/><circle cx="48" cy="-60" r="2" fill="${INK}"/></g>
+        <g class="v80-front" transform="translate(40 -62)"><path d="M-10 -9Q-26 -16 -20 -30M10 -9Q26 -16 20 -30" stroke="#6b4a2b" stroke-width="4" fill="none"/>
+          <path d="M-12 -12H12L9 14Q0 22 -9 14Z" fill="#efe7d6" stroke="#b7ab93"/><ellipse cx="0" cy="12" rx="9" ry="7" fill="#c9a693"/>
+          <circle cx="-6" cy="-2" r="2.2" fill="${INK}"/><circle cx="6" cy="-2" r="2.2" fill="${INK}"/><path d="M-5 14q5 4 10 0" stroke="${INK}" stroke-width="1.5" fill="none"/></g>
+        <circle cx="30" cy="-40" r="4" fill="#e0a82e"/>
+      </g>` },
+
+    { id:'woman', lane:0, w:76, h:150, hi:'സുഖാണോ? 😊', label:'വെള്ളമെടുത്തു വരുന്ന ചേച്ചി', svg: () => `
+      ${legs(-40)}
+      <path d="M-11 -66H11L17 -10H-17Z" fill="#f7f0dc"/><path d="M-16.4 -16H16.4" stroke="#d6a32f" stroke-width="5"/>
+      <rect x="-11" y="-93" width="22" height="30" rx="8" fill="#2f8f6b"/>
+      <path d="M-10 -90L12 -62L9 -30" stroke="#f7f0dc" stroke-width="8" fill="none"/>
+      ${head(-105,{bun:true})}
+      <g class="load"><path d="M-7 -120Q-20 -124 -15 -135Q-10 -141 -6 -139L-9 -146H9L6 -139Q10 -141 15 -135Q20 -124 7 -120Q0 -116 -7 -120Z" fill="#d9a441" stroke="#8a5a14" stroke-width="2"/></g>
+      ${arm('still',-86,'M-9 -86L-24 -99L-14 -130','#b5774a')}${arm('armA',-86,'M7 -86L14 -66L17 -52')}` },
+
+    { id:'grandpa', lane:1, w:76, h:150, hi:'എവിടുന്നാ? 🙂', label:'കുടയും പിടിച്ച അപ്പൂപ്പൻ', svg: () => `
+      ${legs(-46)}${mundu(-66,-12,'#f7f3e6','#b9a15a')}
+      <rect x="-11" y="-93" width="22" height="30" rx="8" fill="${SKIN}"/>
+      <path d="M-9 -91Q4 -78 -6 -62" stroke="#f7f3e6" stroke-width="7" fill="none"/>
+      ${head(-105,{hair:'#d8d8d8',must:'#eee'})}
+      <path d="M14 -76V-132" stroke="#3b2313" stroke-width="3"/>
+      <path d="M-26 -130Q-18 -160 14 -158Q44 -154 46 -128Q28 -138 14 -130Q-6 -140 -26 -130Z" fill="#23201d"/>
+      ${arm('still',-86,'M7 -86L18 -72L14 -84')}${arm('armB',-86,'M-7 -86L-12 -66L-12 -52')}` },
+
+    { id:'post', lane:0, w:70, h:128, hi:'കത്തുണ്ടേ! ✉️', label:'പോസ്റ്റ്‌മാൻ', svg: () => `
+      <g transform="translate(-4 0)">${leg('legA','#8d7a45',-48)}</g><g transform="translate(4 0)">${leg('legB','#a8925a',-48)}</g>
+      <path d="M-12 -66H12L11 -44H-11Z" fill="#a8925a"/>
+      <rect x="-12" y="-93" width="24" height="31" rx="7" fill="#b9a46a"/>
+      ${head(-105,{must:INK})}
+      <path d="M-13 -112Q0 -128 13 -112Z M-15 -112H16" fill="#8d7a45" stroke="#8d7a45" stroke-width="3"/>
+      <path d="M-10 -91L14 -60" stroke="#5b3b1c" stroke-width="3"/>
+      <rect x="4" y="-66" width="20" height="17" rx="3" fill="#7b4b2a"/><path d="M7 -66l3-7h10l-1 7z" fill="#fff" stroke="#999"/>
+      ${arm('armA',-86,'M5 -86L10 -68L13 -56','#b9a46a')}` },
+
+    { id:'kid', lane:1, w:60, h:102, hi:'ടാറ്റാ! 👋', label:'സ്കൂളിൽ പോകുന്ന കുട്ടി', svg: () => `
+      <g transform="scale(.75)">${legs(-42)}
+      <path d="M-12 -60H12L15 -34H-15Z" fill="#2f5aa0"/>
+      <rect x="-12" y="-93" width="24" height="36" rx="8" fill="#fff" stroke="#cfd6e0"/>
+      <rect x="-23" y="-86" width="13" height="24" rx="4" fill="#8a321b"/>
+      ${head(-107)}
+      ${arm('armB',-86,'M3 -84L12 -68L20 -66')}
+      <rect x="14" y="-76" width="17" height="21" fill="#2f2f33" stroke="#a9773f" stroke-width="3"/></g>` }
+  ];
+
+  const walkers = PEOPLE.map(p => {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'v80-walker';
+    el.setAttribute('aria-label', p.label);
+    el.setAttribute('aria-pressed', 'false');
+    el.innerHTML = `<svg viewBox="${-p.w/2} ${-p.h} ${p.w} ${p.h+4}" aria-hidden="true"><ellipse cx="0" cy="0" rx="${p.w*.36}" ry="4" fill="#000" opacity=".18"/><g class="flip">${p.svg()}</g></svg><span class="v80-bubble">${p.hi}</span>`;
+    el.hidden = true;
+    stage.appendChild(el);
+    const w = { ...p, el, dir: p.lane ? -1 : 1, x: 0, dist: 0, on: false, stare: false, timer: 0,
+      flip: el.querySelector('.flip'),
+      parts: [...el.querySelectorAll('.legA,.legB,.armA,.armB,.wheel')],
+      load: el.querySelector('.load') };
+    el.addEventListener('click', () => setStare(w, !w.stare));
+    return w;
+  });
+
+  function setStare(w, on) {
+    clearTimeout(w.timer);
+    w.stare = on;
+    w.el.classList.toggle('stare', on);
+    w.el.setAttribute('aria-pressed', String(on));
+    if (on) w.timer = setTimeout(() => setStare(w, false), 6000);   // walks on after 6 seconds
+    pose(w, !on);
+    place(w);
+  }
+
+  function pose(w, moving) {
+    const s = moving ? Math.sin(w.dist / 9) : 0;
+    w.parts.forEach(g => {
+      const c = g.classList;
+      const a = c.contains('wheel') ? (w.dist / 27 * 57.3) % 360
+              : (c.contains('legA') || c.contains('armB') ? s : -s) * (w.id === 'cart' ? 16 : 22);
+      g.setAttribute('transform', `rotate(${a} ${g.dataset.x} ${g.dataset.y})`);
+    });
+    if (w.load) w.load.setAttribute('transform', `translate(0 ${Math.abs(s) * -2})`);
+  }
+
+  // size factor: a little smaller on narrow phones so two or three fit together
+  const fit = () => W < 500 ? .85 : 1;
+
+  function place(w) {
+    const k = fit() * (w.lane ? .9 : 1) * scale;
+    const ground = w.lane ? 340 : 386;
+    const wpx = w.w * k, hpx = (w.h + 4) * k;
+    w.el.style.width = wpx + 'px';
+    w.el.style.height = hpx + 'px';
+    w.el.style.zIndex = w.lane ? 2 : 3;
+    w.el.style.transform = `translate(${w.x * scale - wpx / 2}px, ${ground * scale - hpx}px)`;
+    // turn the drawing to face the walking direction; face straight when staring
+    w.flip.setAttribute('transform', !w.stare && w.dir < 0 ? 'scale(-1 1)' : '');
+  }
+
+  /* ---------- one by one ---------- */
+  const queue = [[], []];
+  const span = w => w.w * fit() * (w.lane ? .9 : 1);
+
+  function enter(w, x) {
+    w.on = true; w.el.hidden = false;
+    w.x = x !== undefined ? x : (w.dir > 0 ? -span(w) / 2 : W + span(w) / 2);
+    pose(w, true); place(w);
+  }
+
+  function reset() {
+    queue[0] = []; queue[1] = [];
+    walkers.forEach(w => { setStare(w, false); w.on = false; w.el.hidden = true; queue[w.lane].push(w); });
+    enter(queue[0].shift(), W * .3);
+    enter(queue[1].shift(), W * .68);
+  }
+
+  const SPEED = 26, GAP = 60;
+  let last = 0, running = false;
+
+  function tick(now) {
+    if (!running) return;
+    const dt = Math.min((now - last) / 1000, .05); last = now;
+    [0, 1].forEach(lane => {
+      const dir = lane ? -1 : 1;
+      const active = walkers.filter(w => w.on && w.lane === lane).sort((a, b) => (b.x - a.x) * dir);
+      active.forEach((w, i) => {
+        if (w.stare) return;
+        const ahead = active[i - 1];
+        // wait politely if the one in front has stopped
+        if (ahead && Math.abs(ahead.x - w.x) < (span(ahead) + span(w)) / 2 + 8) { pose(w, false); return; }
+        w.x += SPEED * dir * dt;
+        w.dist += SPEED * dt;
+        pose(w, true); place(w);
+        if (dir > 0 ? w.x > W + span(w) / 2 : w.x < -span(w) / 2) {
+          w.on = false; w.el.hidden = true; queue[lane].push(w);
+        }
+      });
+      const next = queue[lane][0];
+      if (next) {
+        const clear = walkers.every(w => !w.on || w.lane !== lane ||
+          (dir > 0 ? w.x : W - w.x) > span(w) / 2 + GAP);
+        if (clear) enter(queue[lane].shift());
+      }
+    });
+    requestAnimationFrame(tick);
+  }
+
+  function resize() {
+    const h = stage.clientHeight, w = stage.clientWidth;
+    if (!h || !w) return;
+    scale = h / H;
+    const newW = Math.round(w / scale);
+    if (newW === W && bg.childElementCount) return;
+    W = newW;
+    drawBackground();
+    reset();
+  }
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  resize();
+  addEventListener('resize', resize);
+
+  // animate only while the section is on screen
+  if (!still) new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !running) { running = true; last = performance.now(); requestAnimationFrame(tick); }
+    else if (!e.isIntersecting) running = false;
+  }).observe(stage);
+})();
+</script>
+<!-- ============ END 80s VILLAGE STREET ============ -->
 <div class="marquee">
   <div class="track">
     <span>Chammaur Fest 2027 Declared JANUARY 16 2027 saturday</span><span class="out"></span><span></span><span class="out"></span>
