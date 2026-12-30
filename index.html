@@ -582,6 +582,11 @@
   .v80-stage{height:160vw;max-height:86vh;max-height:86svh;min-height:480px;border-width:4px;border-radius:18px}
   .v80-bubble{font-size:1rem}
 }
+/* desktop: edge to edge, whole street visible */
+@media (min-width:900px) and (orientation:landscape) and (min-height:521px){
+  #village80s{padding-left:10px;padding-right:10px}
+  .v80-stage{max-width:none;height:40vw;min-height:420px;max-height:82vh}
+}
 /* phones turned sideways */
 @media (orientation:landscape) and (max-height:520px){
   .v80-stage{height:88svh;min-height:0}
@@ -597,7 +602,7 @@
   const swipe = document.getElementById('v80Swipe');
   if (!stage) return;
   let H = 400, W = 1000, V = 1000, scale = 1;   // V = width visible on screen    // scene size in drawing units
-  let tall = false, drop = 0;          // portrait layout, and how far the ground moves down
+  let tall = false, wide = false, drop = 0;          // portrait layout, and how far the ground moves down
 
   /* ---------- background ---------- */
   const palm = (x, y, s, flip) => `
@@ -844,7 +849,7 @@
   }
 
   // drawing size of each lane: much bigger in the portrait layout
-  const size = lane => tall ? (lane ? 1.15 : 1.45) : (W < 500 ? .85 : 1) * (lane ? .9 : 1);
+  const size = lane => tall ? (lane ? 1.15 : 1.45) : (wide ? 1.15 : W < 500 ? .85 : 1) * (lane ? .9 : 1);
 
   function place(w) {
     const k = size(w.lane) * scale;
@@ -912,15 +917,16 @@
     const h = stage.clientHeight, w = stage.clientWidth;
     if (!h || !w) return;
     const isTall = h > w * 1.05;
-    const newScale = isTall ? Math.min(w / 300, h / 480) : h / 400;
+    wide = matchMedia('(min-width:900px) and (orientation:landscape) and (min-height:521px)').matches;
+    const newScale = isTall ? Math.min(w / 300, h / 480) : wide ? Math.min(w / STREET, h / 400) : h / 400;
     const newV = Math.round(w / newScale), newH = Math.round(h / newScale);
     const newW = Math.max(newV, STREET);
     if (newV === V && newH === H && isTall === tall && bg.childElementCount) return;
     tall = isTall; scale = newScale; V = newV; W = newW; H = newH;
-    world.style.width = W * scale + 'px';
+    world.style.width = W <= V + 5 ? '100%' : W * scale + 'px';
     scroller.scrollLeft = 0;
     swipe.hidden = W <= V + 5;
-    drop = tall ? H - 480 : 0;
+    drop = H - (tall ? 480 : 400);
     drawBackground();
     reset();
   }
