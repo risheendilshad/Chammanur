@@ -211,7 +211,7 @@
   .cta .btn{background:#fff;color:var(--ink)}.cta .btn:hover{background:var(--gold)}
   footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:0 6vw 46px;color:var(--muted);font-size:.9rem}
 
-  /* ============ NEW: spotlight + tabbed directory ============ */
+  /* spotlight */
   .spot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
   .spot-card{padding:30px;border-radius:28px;background:#fff;border:2px solid var(--line);position:relative;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
   .spot-card:first-child{grid-column:span 3;background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -228,50 +228,8 @@
   .dir-add{margin-top:30px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:20px 24px;border-radius:24px;background:var(--ink);color:#fff}
   .dir-add p{flex:1;min-width:200px;opacity:.9;font-size:.95rem}
   .dir-add .wa-btn{align-self:auto}
-
-  #directory .head{margin-bottom:28px}
-  .tabs-wrap{margin-bottom:26px}
-  .tabs{display:flex;flex-wrap:wrap;gap:10px}
-  .tab{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:18px;border:2px solid var(--line);background:#fff;font:inherit;font-size:.92rem;font-weight:600;line-height:1.35;cursor:pointer;color:var(--ink);text-align:center;transition:background .2s,color .2s,border-color .2s,transform .2s}
-  .tab .te{font-size:1.15rem;line-height:1}
-  .tab:hover{border-color:var(--ink)}
-  .tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .panel{animation:panelIn .35s var(--ease) both}
-  @keyframes panelIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  .panel-head{margin-bottom:18px}
-  .panel-head h3{font-family:var(--serif);font-size:clamp(1.4rem,3vw,2rem);line-height:1.4;font-weight:800}
-  .panel-head p{color:var(--muted);font-size:.95rem;max-width:62ch}
-
-  .dir-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .dir-card{padding:24px;border-radius:24px;border:2px solid var(--line);background:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:5px;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
-  .dir-card::before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:var(--c);top:-85px;right:-85px;opacity:.18;transition:transform .6s}
-  .dir-card:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 26px 50px rgba(0,0,0,.1);border-color:var(--c)}
-  .dir-card:hover::before{transform:scale(3)}
   .dir-icon{width:50px;height:50px;border-radius:16px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:1.4rem;position:relative;margin-bottom:6px}
-  .dir-cat{font-size:.78rem;font-weight:700;color:var(--c);position:relative}
-  .dir-card h3{font-family:var(--serif);font-size:1.2rem;line-height:1.5;font-weight:600;position:relative}
-  .dir-card p{color:var(--muted);font-size:.92rem;line-height:1.65;position:relative}
   .dir-sample{align-self:flex-start;font-size:.7rem;font-weight:700;padding:2px 10px;border-radius:99px;background:#fff3d1;color:#8a6410;position:relative}
-  .dir-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:12px;position:relative}
-  .dir-actions a{padding:7px 16px;border-radius:99px;font-size:.85rem;font-weight:700;border:2px solid var(--c);color:var(--c);transition:background .2s,color .2s}
-  .dir-actions a:hover{background:var(--c);color:#fff}
-
-  .emerg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
-  .emerg-card{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;border:2px solid var(--line);background:#fff;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
-  .emerg-card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(0,0,0,.1);border-color:var(--c)}
-  .emerg-num{min-width:78px;text-align:center;padding:9px 8px;border-radius:16px;background:var(--c);color:#fff;font-weight:800;font-size:1.3rem;font-family:var(--serif)}
-  .emerg-card h3{font-size:1rem;font-weight:700;line-height:1.45}
-  .emerg-card p{font-size:.83rem;color:var(--muted);line-height:1.45}
-
-  .tile-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px 14px;border-radius:26px;border:2px solid var(--line);background:#fff;text-align:center;position:relative;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
-  .tile::before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:var(--c);top:-85px;right:-85px;opacity:.18;transition:transform .6s}
-  .tile:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 26px 50px rgba(0,0,0,.1);border-color:var(--c)}
-  .tile:hover::before{transform:scale(3)}
-  .tile .dir-icon{width:62px;height:62px;font-size:1.8rem;border-radius:20px;margin:0}
-  .tile h3{font-family:var(--serif);font-size:1.05rem;font-weight:600;line-height:1.5;position:relative}
-
-  button.tile{font:inherit;color:inherit;cursor:pointer;width:100%}
   button.business-card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;align-items:start}
 
   .sheet-bg{position:fixed;inset:0;z-index:110;background:rgba(14,20,18,.6);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
@@ -284,18 +242,11 @@
   .sheet-list{display:grid;gap:10px}
   .sheet-empty{color:var(--muted);font-size:.95rem}
   @media(min-width:641px){.sheet-bg{align-items:center}.sheet{border-radius:28px}}
-
-  .call-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .call-card{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;border:2px solid var(--line);background:#fff;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
   a.call-card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(0,0,0,.1);border-color:var(--c)}
   .call-card .dir-icon{margin:0;flex:none}
   .call-card h3{font-family:var(--serif);font-size:1.08rem;font-weight:600;line-height:1.4}
   .call-num{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.93rem;color:var(--c)}
-
-  @media(max-width:1000px){
-    .dir-grid,.emerg-grid,.call-grid{grid-template-columns:repeat(2,1fr)}
-    .tile-grid{grid-template-columns:repeat(3,1fr)}
-  }
 
   @media(max-width:860px){
     section{padding:60px 6vw}
@@ -313,30 +264,13 @@
   /* ---- phones: swipe carousels instead of long vertical lists ---- */
   @media(max-width:640px){
     #spotlight .head{margin-bottom:20px}
-    .tabs-wrap{margin-bottom:18px}
-    .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-    .tab{flex-direction:column;gap:4px;padding:10px 4px;border-radius:16px;font-size:.8rem;min-height:66px}
-    .tab .te{font-size:1.3rem}
-    .dir-grid,.spot-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -6vw;padding:2px 6vw 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-    .dir-grid::-webkit-scrollbar,.spot-grid::-webkit-scrollbar{display:none}
-    .dir-card{flex:0 0 78%;scroll-snap-align:center;padding:20px}
+    .spot-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -6vw;padding:2px 6vw 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .spot-grid::-webkit-scrollbar{display:none}
     .spot-card{flex:0 0 86%;scroll-snap-align:center;padding:22px}
     .spot-card:first-child{grid-column:auto}
-    .tile-grid{grid-template-columns:repeat(2,1fr);gap:12px}
-    .tile{padding:20px 10px;gap:10px;border-radius:22px}
-    .tile .dir-icon{width:52px;height:52px;font-size:1.5rem}
-    .tile h3{font-size:.95rem}
-    .emerg-grid{grid-template-columns:repeat(2,1fr);gap:10px}
-    .emerg-card{flex-direction:column;align-items:flex-start;gap:8px;padding:14px;border-radius:18px}
-    .emerg-card p{display:none}
-    .emerg-card h3{font-size:.88rem}
-    .emerg-num{min-width:0;width:100%;font-size:1.15rem}
-    .call-grid{grid-template-columns:1fr;gap:10px}
     .call-card{padding:12px 14px}
     .dir-add{padding:16px 18px;margin-top:20px;gap:12px}
-    .panel-head p{font-size:.9rem}
   }
-  @media(max-width:360px){.tabs{grid-template-columns:repeat(2,1fr)}}
 
   @keyframes float1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(8vw,6vh) scale(1.15)}66%{transform:translate(-4vw,10vh) scale(.92)}}
   @keyframes float2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-10vw,-8vh) scale(1.2)}}
@@ -366,7 +300,6 @@
 <div id="progress"></div>
 <div class="cursor" id="cursor"></div>
 
-
 <header class="site" id="siteHeader">
   <a class="mark" href="#top">
     <i></i> ചമ്മന്നൂർ
@@ -383,13 +316,20 @@
     <ul>
      
       <li><a href="#businesses"> സംരംഭങ്ങൾ</a></li>
+      <li><a href="#community-initiatives">സമൂഹസേവനങ്ങൾ</a></li>
+      <li><a href="#fundraising">സഹായനിധി</a></li>
+      <li><a href="#village80s">പഴയ ഗ്രാമം</a></li>
       <li><a href="#gallery">ചിത്രങ്ങൾ</a></li>
-     
+      <li><a href="#location">സ്ഥലം</a></li>
+      <li><a href="#volleyball">ഓർമ്മകൾ</a></li>
+      <li><a href="#mec7">mec7</a></li>
+      <li><a href="#writing">നാട്ടുകഥകൾ</a></li>
+      <li><a href="#voices">നാട്ടുശബ്ദങ്ങൾ</a></li>
+      <li><a href="#submit">പങ്കുവെക്കാം</a></li>
       <li><a href="about.html">ഞങ്ങളെക്കുറിച്ച്</a></li>
     </ul>
   </nav>
 </header>
-
 
 <!-- HERO -->
 <div class="hero" id="top">
@@ -403,11 +343,11 @@
   <div class="shape leaf l3" data-depth="25">🍃</div>
 
   <div class="hero-inner">
-    <div class="pill"><b></b>പുന്നയൂർക്കുളം,ചമ്മന്നൂരിന്റ ഹൃദയത്തിൽ നിന്നുള്ള കഥകൾ.</div>
+    <div class="pill"><b></b> പുന്നയൂർക്കുളം, ചമ്മന്നൂരിലെ ജീവിതത്തിലേക്കൊരു ജാലകം</div>
     <h1>
-      <span class="line"><span></span></span>
-      <span class="line"><span></span>ചമ്മന്നൂരിലെ ജീവിതത്തിലേക്കൊരു</span>
-      <span class="line"><span class="grad">ജാലകം</span></span>
+      <span class="line"><span>ചമ്മന്നൂരിന്റെ</span></span>
+      <span class="line"><span>ഹൃദയത്തിൽ നിന്നുള്ള</span></span>
+      <span class="line"><span class="grad">കഥകൾ.</span></span>
     </h1>
     <p class="sub">തൃശ്ശൂർ ജില്ലയുടെ തീരത്തുള്ള പുന്നയൂർക്കുളത്തെ ഒരു കൊച്ചു ഗ്രാമമാണ് ചമ്മന്നൂർ . നെൽപ്പാടങ്ങൾക്കും ക്ഷേത്രോത്സവങ്ങൾക്കും, തലമുറകളായി ഇവിടെ ജീവിക്കുന്ന മനുഷ്യർക്കും പേരുകേട്ട നാട്.</p>
     <p class="sub2">ഇന്ന് ഇവിടത്തെ ഒട്ടേറെ യുവാക്കൾ കൊച്ചിയിലും ബെംഗളൂരുവിലും ഗൾഫിലും ജോലി ചെയ്യുന്നു. ഗ്രാമത്തെ ഒന്നിപ്പിച്ചു നിർത്തുക എന്നതാണ് ഈ സൈറ്റിന്റെ ലക്ഷ്യം . ഇവിടത്തെ കഥകൾ, മുതിർന്നവരുടെ ഓർമ്മകൾ, ഉത്സവങ്ങൾ, എഴുതിവെക്കപ്പെടാതെ പോകുന്ന ദൈനംദിന നിമിഷങ്ങൾ. പറയാൻ ഒരു കഥയുണ്ടോ? <a href="#submit">നിങ്ങളുടെ കഥ പങ്കിടൂ</a>.</p>
@@ -424,8 +364,6 @@
   <div class="badge-core">✦</div>
   <div class="scroll">താഴേക്ക്<i></i></div>
 </div>
-
-
 
 <div class="marquee rev">
   <div class="track">
@@ -446,362 +384,6 @@
   </div>
 </section>
 
-<!-- GALLERY -->
-<section id="gallery">
-  <div class="inner">
-    <div class="head">
-      <div class="reveal right"><p class="tag">കണ്ടുനോക്കൂ</p><h2> <span class="grad">ഗാലറി</span></h2></div>
-      <span class="note reveal">വലുതായി കാണാൻ ചിത്രത്തിൽ തൊടൂ</span>
-    </div>
-    <div class="gallery-grid">
-      <article class="gallery-card reveal" data-full="pond.jpg" style="--bg:linear-gradient(135deg,#00a6b8,#2f8f6b)">
-        <img src="pond.jpg" alt="ക്ഷേത്ര റോഡിനരികിലെ കുളം" loading="lazy" onerror="this.style.display='none'">
-        <div class="shade"></div>
-        <div class="cap"><span>01</span><h3>കുളം</h3><p>ജുമാ മസ്ജിദ് റോഡിനരികെ, ചമ്മന്നൂർ.</p></div>
-      </article>
-      <article class="gallery-card reveal" data-full="pooram.jpg" style="--bg:linear-gradient(135deg,#ff4d6d,#e0a82e)">
-        <img src="pooram.jpg" alt="ചമ്മന്നൂരിലെ പൂരാഘോഷം" loading="lazy" onerror="this.style.display='none'">
-        <div class="shade"></div>
-        <div class="cap"><span>02</span><h3>പൂരം</h3><p>പാരമ്പര്യത്തിന്റെ ആഘോഷം.</p></div>
-      </article>
-      <article class="gallery-card reveal" data-full="kunn.jpg" style="--bg:linear-gradient(135deg,#7c5cff,#00a6b8)">
-        <img src="kunn.jpg" alt="പണ്ടത്തെ ഗ്രാമദൃശ്യം" loading="lazy" onerror="this.style.display='none'">
-        <div class="shade"></div>
-        <div class="cap"><span>03</span><h3>ഗ്രാമത്തിലെ കുന്നുകൾ</h3><p>പണ്ടൊരു കാലത്ത്.</p></div>
-      </article>
-      <article class="gallery-card reveal" data-full="rain.jpg" style="--bg:linear-gradient(135deg,#2f8f6b,#b24e2c)">
-        <img src="rain.jpg" alt="മഴ പെയ്യുന്ന ഗ്രാമദൃശ്യം" loading="lazy" onerror="this.style.display='none'">
-        <div class="shade"></div>
-        <div class="cap"><span>04</span><h3>മഴക്കാലം</h3><p>ഗ്രാമം പച്ചപ്പണിയുമ്പോൾ.</p></div>
-      </article>
-    </div>
-  </div>
-</section>
-<!-- ============ OLD MEMORIES: 5 STORIES ============ -->
-<!-- Thumbnails: story1.jpg to story5.jpg beside this page (upright photos, about 5:6). A drawing shows until the photo is there. -->
-<section id="volleyball" aria-labelledby="vb-title">
-  <div class="vb-inner">
-    <p class="vb-kicker">നാട്ടോർമ്മകൾ</p>
-    <h2 id="vb-title">ഓർമ്മകളിലൂടെ <span>നാടിന്റെ പഴയകാലത്തേക്ക്…</span></h2>
-    <div class="vb-grid" id="vbGrid">
-    <!-- ===== STORY 1: ചമ്മന്നൂർ സ്റ്റുഡന്റ്സ് ക്ലബ് ===== -->
-    <article class="vb-card">
-      <div class="vb-pic">
-        <svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="vb5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d57a"/><stop offset="1" stop-color="#fff3d6"/></linearGradient></defs><rect width="200" height="240" fill="url(#vb5)"/><g opacity=".35" stroke="#fff" stroke-width="6"><path transform="rotate(0 100 100)" d="M100 40V8"/><path transform="rotate(30 100 100)" d="M100 40V8"/><path transform="rotate(60 100 100)" d="M100 40V8"/><path transform="rotate(90 100 100)" d="M100 40V8"/><path transform="rotate(120 100 100)" d="M100 40V8"/><path transform="rotate(150 100 100)" d="M100 40V8"/><path transform="rotate(180 100 100)" d="M100 40V8"/><path transform="rotate(210 100 100)" d="M100 40V8"/><path transform="rotate(240 100 100)" d="M100 40V8"/><path transform="rotate(270 100 100)" d="M100 40V8"/><path transform="rotate(300 100 100)" d="M100 40V8"/><path transform="rotate(330 100 100)" d="M100 40V8"/></g><rect y="178" width="200" height="62" fill="#b5532f"/><path d="M0 206H200" stroke="#e8c9a0" stroke-width="2"/><g transform="translate(100 196)" fill="#d99b1c" stroke="#8a5a0c" stroke-width="3"><path d="M-34 -118H34Q32 -62 0 -54Q-32 -62 -34 -118Z"/><path d="M-34 -108Q-58 -108 -50 -88Q-44 -76 -26 -76M34 -108Q58 -108 50 -88Q44 -76 26 -76" fill="none" stroke-width="6"/><path d="M-7 -55H7L10 -26H-10Z"/><rect x="-28" y="-26" width="56" height="12" rx="3"/><rect x="-36" y="-14" width="72" height="16" rx="3" fill="#6b3a1e"/></g><g transform="translate(38 210)" stroke="#6b4a1e" stroke-width="1.5" fill="none"><circle r="20" fill="#fff4d6"/><path d="M-20 0Q0 -10.0 20 0M0 -20Q10.0 0 0 20M-14.0 14.0Q-4.0 0 -14.0 -14.0"/></g></svg>
-        <!-- THUMBNAIL 1: put your photo's file name in src -->
-        <img src="story1.jpg" alt="ചമ്മന്നൂർ സ്റ്റുഡന്റ്സ് ക്ലബ്" loading="lazy" onerror="this.remove()">
-      </div>
-      <div class="vb-info">
-        <span class="vb-tag">ക്ലബ്ബ്</span>
-        <h3>ചമ്മന്നൂർ സ്റ്റുഡന്റ്സ് ക്ലബ്</h3>
-        <button type="button" class="vb-more" aria-expanded="false">കൂടുതൽ വായിക്കൂ</button>
-      </div>
-      <!-- STORY 1 TEXT: one <p>...</p> for each paragraph -->
-      <template>
-<p>ഈ കഥ ഉടൻ ഇവിടെ ചേർക്കും.</p>
-      </template>
-    </article>
-
-    <!-- ===== STORY 2: ചമ്മന്നൂരിന്റെ വോളിബോൾ ഓർമ്മകൾ ===== -->
-    <article class="vb-card">
-      <div class="vb-pic">
-        <svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="vb1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7b267"/><stop offset="1" stop-color="#fde8c4"/></linearGradient></defs><rect width="200" height="240" fill="url(#vb1)"/><circle cx="150" cy="54" r="24" fill="#fff1b8"/><rect y="178" width="200" height="62" fill="#b5532f"/><path d="M0 206H200" stroke="#e8c9a0" stroke-width="2"/><path d="M14 92V190M186 92V190" stroke="#4a2e1a" stroke-width="5"/><path d="M14 98H186M14 110H186M14 122H186M14 134H186" stroke="#fff" stroke-width="1"/><path d="M28 98V134" stroke="#fff" stroke-width=".8"/><path d="M42 98V134" stroke="#fff" stroke-width=".8"/><path d="M56 98V134" stroke="#fff" stroke-width=".8"/><path d="M70 98V134" stroke="#fff" stroke-width=".8"/><path d="M84 98V134" stroke="#fff" stroke-width=".8"/><path d="M98 98V134" stroke="#fff" stroke-width=".8"/><path d="M112 98V134" stroke="#fff" stroke-width=".8"/><path d="M126 98V134" stroke="#fff" stroke-width=".8"/><path d="M140 98V134" stroke="#fff" stroke-width=".8"/><path d="M154 98V134" stroke="#fff" stroke-width=".8"/><path d="M168 98V134" stroke="#fff" stroke-width=".8"/><path d="M182 98V134" stroke="#fff" stroke-width=".8"/><path d="M14 98H186" stroke="#fff" stroke-width="4"/><g transform="translate(58 214) scale(1 1)" stroke-linecap="round" fill="none"><path d="M-4 -30L-12 0M4 -30L13 -2" stroke="#8a5534" stroke-width="7"/><path d="M0 -58V-30" stroke="#f4f1e6" stroke-width="17"/><path d="M-6 -56L-18 -76L-14 -92M6 -56L19 -74L17 -92" stroke="#a86d47" stroke-width="6"/><circle cy="-72" r="10" fill="#a86d47"/><path d="M-10 -74Q-8 -86 4 -83Q12 -80 10 -72Q2 -80 -10 -74Z" fill="#d9d9d9"/></g><g transform="translate(146 222) scale(-1 1)" stroke-linecap="round" fill="none"><path d="M-4 -30L-12 0M4 -30L13 -2" stroke="#8a5534" stroke-width="7"/><path d="M0 -58V-30" stroke="#2f6b8f" stroke-width="17"/><path d="M-6 -56L-18 -76L-14 -92M6 -56L19 -74L17 -92" stroke="#a86d47" stroke-width="6"/><circle cy="-72" r="10" fill="#a86d47"/><path d="M-10 -74Q-8 -86 4 -83Q12 -80 10 -72Q2 -80 -10 -74Z" fill="#cfcfcf"/></g><g transform="translate(108 66)" stroke="#6b4a1e" stroke-width="1.5" fill="none"><circle r="13" fill="#fff4d6"/><path d="M-13 0Q0 -6.5 13 0M0 -13Q6.5 0 0 13M-9.1 9.1Q-2.6 0 -9.1 -9.1"/></g></svg>
-        <!-- THUMBNAIL 2: put your photo's file name in src -->
-        <img src="story2.jpg" alt="ചമ്മന്നൂരിന്റെ വോളിബോൾ ഓർമ്മകൾ" loading="lazy" onerror="this.remove()">
-      </div>
-      <div class="vb-info">
-        <span class="vb-tag">കളിക്കളം</span>
-        <h3>ചമ്മന്നൂരിന്റെ വോളിബോൾ ഓർമ്മകൾ</h3>
-        <button type="button" class="vb-more" aria-expanded="false">കൂടുതൽ വായിക്കൂ</button>
-      </div>
-      <!-- STORY 2 TEXT: one <p>...</p> for each paragraph -->
-      <template>
-<p>ചമ്മന്നൂരിന്റെ വോളിബോൾ ചരിത്രത്തിന് അഞ്ചു പതിറ്റാണ്ടുകളിലേറെ പഴക്കമുണ്ട്.</p>
-<p>ആ ചരിത്രത്തിന് തുടക്കം കുറിച്ച പലരും ഇന്നും , നമ്മുടെ കോർട്ടിന്റെ മണ്ണിൽ സജീവ സാന്നിധ്യമായി നിലകൊള്ളുന്നു. കാലം അവരുടെ മുടിയിൽ നരപടർത്തുകയും ശരീരത്തിൽ പ്രായത്തിന്റെ രേഖകൾ വരയ്ക്കുകയും ചെയ്തിട്ടുണ്ടാകാം. പക്ഷേ അവരുടെ മനസ്സ് ഇന്നും യുവത്വത്തിന്റെ ആവേശം കാത്തുസൂക്ഷിച്ചിരിക്കുന്നു.</p>
-<p>അതുകൊണ്ടുതന്നെയാണ് അവരുടെ ഓർമ്മകളിലെ ആ കോർട്ടും, ആ കളിക്കളവും, ആ വോളിബോൾ കാലവും ഇന്നും മായാതെ നിലനിൽക്കുന്നത്.</p>
-<p>വൈകുന്നേരങ്ങളിൽ കോർട്ടിലേക്ക് കടന്നുവരുന്ന ആ പഴയ മുഖങ്ങളെ കാണുമ്പോൾ ഒരു കാര്യം മനസ്സിലാകും — അവർ വെറും ഒരു കളി കളിക്കാനല്ല അവിടെ എത്തുന്നത്. അവരുടെ യുവത്വത്തെയും, പഴയ സൗഹൃദങ്ങളെയും, ഒരുമിച്ച് കണ്ട സ്വപ്നങ്ങളെയും വീണ്ടും വീണ്ടും ജീവിപ്പിക്കാനാണ്.</p>
-<p>പന്ത് ആകാശത്തേക്ക് ഉയരുമ്പോൾ അവരുടെ ഓർമ്മകളും കൂടെ ഉയരുന്നു. ഓരോ സർവീസിലും, ഓരോ പാസിലും, ഓരോ സ്മാഷിലും ഒരു കാലഘട്ടത്തിന്റെ കഥകൾ ഒളിഞ്ഞിരിക്കുന്നു. ജീവിതത്തിന്റെ സായാഹ്നത്തിലും അവർ കളിക്കുന്നത് വിജയത്തിനുവേണ്ടിയല്ല; ഒരിക്കലും നഷ്ടപ്പെടരുതെന്ന് ആഗ്രഹിക്കുന്ന ആ മനോഹരമായ കാലത്തെ ഹൃദയത്തോട് ചേർത്തുപിടിക്കാനാണ്.</p>
-<p>അതുകൊണ്ടാണ് ചമ്മന്നൂരിന്റെ വോളിബോൾ കോർട്ട് ഒരു കളിസ്ഥലം മാത്രമല്ലാത്തത്; തലമുറകളെ ബന്ധിപ്പിക്കുന്ന ഓർമ്മകളുടെ ഒരിക്കലും വറ്റാത്ത ഉറവിടം കൂടിയായത്.</p>
-<hr>
-<p>അന്ന് ഞാൻ ചമ്മന്നൂർ സ്കൂളിൽ മൂന്നാം ക്ലാസിൽ പഠിക്കുന്ന ഒരു ചെറിയ കുട്ടിയായിരുന്നു.</p>
-<p>സ്കൂൾ വിട്ട് വീട്ടിലേക്ക് മടങ്ങുന്ന ആ വഴികളായിരുന്നു എന്റെ ലോകം. കൈയിൽ അലുമിനിയം പുസ്തകപ്പെട്ടി, മനസ്സിൽ വീട്ടിലെത്താനുള്ള ചിന്ത. പക്ഷേ സ്റ്റുഡന്റ്സ് ക്ലബ്ബിന്റെ വോളിബോൾ കോർട്ടിനടുത്തെത്തിയാൽ എല്ലാ തീരുമാനങ്ങളും മാറിപ്പോകും. വീട്ടിലേക്കുള്ള യാത്ര അവിടെ ഒരു താൽക്കാലിക വിരാമമിടും.</p>
-<p>പുസ്തകപ്പെട്ടിയുമായി ഞാനും കൂട്ടുകാരും കോർട്ടിനരികിലേക്ക് ഓടിച്ചെല്ലും. അവിടെ നാട്ടിലെ യുവാക്കളും ചേട്ടന്മാരും വിയർപ്പൊഴുക്കി കളിച്ചുകൊണ്ടിരിക്കും.</p>
-<p>പൊടിപാറുന്ന ചുവന്ന മണ്ണിൽ അവരുടെ ഓരോ ചാട്ടവും ഓരോ സ്മാഷും ഞങ്ങൾക്ക് അത്ഭുതക്കാഴ്ചകളായിരുന്നു.</p>
-<p>പന്ത് ആകാശത്തേക്ക് ഉയരുമ്പോൾ ഞങ്ങളുടെ കണ്ണുകളും അതിനൊപ്പം ഉയരും.</p>
-<p>സർവീസ് വരുമ്പോൾ ശ്വാസമടക്കി നോക്കും.</p>
-<p>ഒരു ശക്തമായ സ്മാഷ് മണ്ണിൽ പതിക്കുമ്പോൾ ഞങ്ങളുടെ ഹൃദയവും ഒന്ന് പിടയും.</p>
-<p>കളിക്കാരെക്കാൾ ആവേശം ചിലപ്പോൾ കോർട്ടിന് പുറത്തുനിന്ന് കളി കണ്ടിരുന്ന ഞങ്ങൾക്കായിരുന്നു. പന്തിനൊപ്പം മനസ്സും പറന്നുയരും. കോർട്ടിലെ കളിക്കനുസരിച്ച് അറിയാതെ ഞങ്ങളുടെ കൈകാലുകളും ചലിക്കും.</p>
-<p>അങ്ങനെ കളിയിൽ ലയിച്ചുനിൽക്കുമ്പോഴായിരിക്കും പന്ത് കോർട്ടിന് പുറത്തേക്ക് തെറിച്ചുവരിക.</p>
-<p>അതായിരുന്നു ഞങ്ങളുടെ സമയം.</p>
-<p>കോർട്ടിൽ കളിക്കാനുള്ള പ്രായമോ കഴിവോ ഞങ്ങൾക്കുണ്ടായിരുന്നില്ല.</p>
-<p>പക്ഷേ പുറത്തേക്ക് പോയ പന്ത് ആദ്യം പിടിച്ചുകൊണ്ടുവരുന്നതിൽ ഞങ്ങൾക്കിടയിൽ വലിയ മത്സരം ഉണ്ടായിരുന്നു.</p>
-<p>ആരാണ് ആദ്യം പന്ത് പിടിക്കുക?</p>
-<p>ആരാണ് അത് വേഗത്തിൽ കോർട്ടിലേക്ക് എറിഞ്ഞുകൊടുക്കുക?</p>
-<p>ആ ചെറിയ കാര്യത്തിനുപോലും ഹൃദയം ആവേശംകൊണ്ട് നിറയും.</p>
-<p>ഒരിക്കൽ പന്ത് കൈയിൽ കിട്ടി കോർട്ടിലേക്ക് എറിഞ്ഞുകൊടുത്താൽ അന്ന് എന്തോ വലിയൊരു കാര്യം ചെയ്തെന്ന അഭിമാനമായിരുന്നു. പന്ത് വീണ്ടും കളിക്കാരുടെ കൈകളിലെത്തുമ്പോൾ മുഖത്ത് വിരിയുന്ന ആ ചെറിയ വിജയച്ചിരി ഇന്നും മനസ്സിൽ തെളിഞ്ഞുനിൽക്കുന്നു.</p>
-<p>അന്ന് വോളിബോളിന്റെ നിയമങ്ങൾ പോലും ഞങ്ങൾക്ക് അറിയില്ലായിരുന്നു. പോയിന്റ് എങ്ങനെ കിട്ടുന്നു എന്നറിയേണ്ടതില്ലായിരുന്നു.</p>
-<p>ആരാണ് ജയിച്ചതെന്നോ തോറ്റതെന്നോ അറിയാൻ താൽപര്യവുമുണ്ടായിരുന്നില്ല.</p>
-<p>പ്രധാനമായിരുന്നത് ആ കോർട്ടിനരികിൽ നിൽക്കുക,</p>
-<p>പന്ത് വായുവിലൂടെ പായുന്നത് നോക്കുക,</p>
-<p>അതിന്റെ ശബ്ദം കേൾക്കുക,</p>
-<p>പിന്നെ പുറത്തേക്ക് തെറിച്ചുവരുന്ന പന്തിന്റെ പിന്നാലെ ഓടുക എന്നതായിരുന്നു.</p>
-<p>ഇന്ന് വർഷങ്ങൾക്കിപ്പുറം ആ ദിവസങ്ങളെ ഓർക്കുമ്പോൾ മനസ്സിലാകുന്നു —</p>
-<p>എന്റെ ബാല്യത്തിലെ ഏറ്റവും മനോഹരമായ സന്തോഷങ്ങളിൽ ഒന്നായിരുന്നു ആ കോർട്ടിനരികിൽ ചെലവഴിച്ച ആ സായാഹ്നങ്ങൾ.</p>
-<hr>
-<p>ചമ്മന്നൂർ സ്റ്റുഡന്റ്സ് ആർട്സ് ആൻഡ് സ്പോർട്സ് ക്ലബ്ബിന്റെ നാൾവഴികൾ പറയുമ്പോൾ വോളിബോളിനെ ഒഴിവാക്കാനാവില്ല.</p>
-<p>ആദ്യകാലം മുതൽ തന്നെ വോളിബോൾ ക്ലബ്ബിന്റെ ഹൃദയമിടിപ്പായിരുന്നു. ഫുട്ബോളിനൊപ്പമോ അതിനേക്കാൾ കൂടുതലോ ജനഹൃദയങ്ങളിൽ ഇടം നേടിയ കളിയായിരുന്നു വോളിബോൾ.</p>
-<p>ക്രിക്കറ്റ് നമ്മുടെ നാട്ടിൽ എത്തുന്നതിന് വളരെ മുമ്പേ തന്നെ വോളിബോൾ ചമ്മന്നൂരിന്റെ സായാഹ്നങ്ങളെ സ്വന്തമാക്കിയിരുന്നു.</p>
-<p>എന്റെ ഓർമ്മയിലെ ആദ്യത്തെ കോർട്ട് ബിക്കിരിക്കയുടെ വീടിന്റെയും എ.പി. അബു മാസ്റ്ററുടെ വീടിന്റെയും പിൻവശത്തായിരുന്നു.</p>
-<p>ഇന്ന് കാണുന്ന പല വീടുകളും അന്ന് അവിടെയുണ്ടായിരുന്നില്ല. ഒരു ചെറിയ ഡിസ്പെൻസറി കെട്ടിടം പോലെയുള്ള എന്തോ ഒന്നായിരുന്നു ആ പ്രദേശത്തിന്റെ അടയാളമായി ഓർമ്മയിൽ ബാക്കിയുള്ളത്.</p>
-<p>വൈകുന്നേരമാകുമ്പോൾ ആ സ്ഥലം പതിയെ ഉണരും</p>
-<p>കളിക്കാർ എത്തും. കുട്ടികൾ ഓടിയെത്തും.</p>
-<p>നാട്ടുകാർ ചുറ്റും കൂടും. സംസാരങ്ങളും ചിരികളും ആരവങ്ങളും നിറയും.</p>
-<p>അങ്ങനെ ഒരു സാധാരണ മണ്ണിൻതുണ്ട് കുറച്ചുസമയത്തിനുള്ളിൽ ഒരു ഉത്സവവേദിയായി മാറും.</p>
-<p>അവിടെ ഒരു നാടിന്റെ കൂട്ടായ്മയുണ്ടായിരുന്നു. പ്രായഭേദമില്ലാതെ ആളുകളെ ഒരുമിച്ചുകൂട്ടുന്ന ഒരു ശക്തിയുണ്ടായിരുന്നു.</p>
-<p>സായാഹ്നങ്ങളുടെ സന്തോഷം ആ കോർട്ടിലും ആ കളിയിലും ആ കൂട്ടായ്മയിലുമായിരുന്നു.</p>
-<p>വർഷങ്ങൾ പിന്നിട്ടിട്ടും ആ മണ്ണിന്റെ മണവും,</p>
-<p>പന്ത് കൈയിൽ തട്ടുന്ന ശബ്ദവും,</p>
-<p>വിജയത്തിന്റെ ആവേശത്തിൽ ഉയർന്ന ആരവങ്ങളും മനസ്സിൽ മായാതെ നിൽക്കുന്നു.</p>
-<p>കാലങ്ങൾക്ക് ശേഷം കോർട്ട് പള്ളിക്കു സമീപത്തേക്ക് മാറി. ഇന്ന് അസീസ് മാസ്റ്ററുടെ വീട് നിൽക്കുന്ന പ്രദേശം അന്ന് ചമ്മന്നൂരിന്റെ കായികഹൃദയമായിരുന്നു.</p>
-<p>അവിടെ നടന്ന ടൂർണമെന്റുകൾ ഇന്നും മനസ്സിൽ തെളിഞ്ഞുനിൽക്കുന്നു.</p>
-<p>അറക്കൽ കുഞ്ഞുമൊയ്തുക്ക റഫറിയായി കളി നിയന്ത്രിക്കും.</p>
-<p>പുന്നയൂർക്കുളം യൂത്ത്‌സ്, കാട്ടകാമ്പാൽ ചലഞ്ചേഴ്‌സ്, സ്റ്റുഡന്റ്സ് ക്ലബ് തുടങ്ങിയ ടീമുകൾ തങ്ങളുടെ ജേഴ്സി അണിഞ്ഞ് കളിക്കളത്തിലിറങ്ങും.</p>
-<p>മത്സരം തുടങ്ങുന്നതിന് മണിക്കൂറുകൾ മുമ്പേ ആളുകൾ എത്തിത്തുടങ്ങും.</p>
-<p>മൈക്ക് സെറ്റ് മാധവേട്ടൻ തന്റെ റെക്കോർഡ് പ്ലെയറിൽ വലിയ കറുത്ത ഡിസ്ക് വെച്ച് പാട്ടുകൾ കേൾപ്പിക്കും.</p>
-<p>സമീപത്തെ തെങ്ങിൽ കെട്ടിയ കോളാമ്പിയിലൂടെ ഒഴുകിയെത്തുന്ന ആ ഗാനങ്ങൾ സായാഹ്നക്കാറ്റിനൊപ്പം ഗ്രാമമാകെ പടരും.</p>
-<p>കളി തുടങ്ങുന്നതിന് മുമ്പുള്ള ആ സംഗീതം ഇന്നും ചെവികളിൽ മുഴങ്ങുന്നതുപോലെ തോന്നുന്നു. ആ റെക്കോർഡ് പ്ലെയറിന്റെ അത്ഭുതം നോക്കി നിന്നിരുന്ന കുട്ടികളായിരുന്നു ഞങ്ങൾ.</p>
-<p>കളി തുടങ്ങിയാൽ പാട്ട് നിലക്കും. പിന്നെ കേൾക്കുക റഫറിയുടെ വിസിലും, കളിക്കളത്തിലെ ആരവവും, അനൗൺസ്മെന്റുകളും മാത്രം.</p>
-<p>ഇതേ സ്ഥലത്തായിരുന്നു സ്റ്റുഡന്റ്സ് ക്ലബ്ബ് "സമന്വയം" എന്ന നാടകം അരങ്ങിലെത്തിച്ചത്.</p>
-<p>ബീവി അസൂറയുടെ കഥാപ്രസംഗവും ചൈതന്യ ക്ലബ്ബിന്റെ "അപശ്രുതി" എന്ന നാടകവും ഈ മണ്ണ് കണ്ടിട്ടുണ്ട്.</p>
-<p>അത് ഒരു കോർട്ട് മാത്രമായിരുന്നില്ല. ഒരു തലമുറയുടെ സാംസ്കാരിക വേദിയായിരുന്നു.</p>
-<p>സ്റ്റുഡന്റ്സ് ക്ലബ്ബിന്റെ ആദ്യകാല ടീമിനെ ഓർക്കുമ്പോൾ മനസ്സിലേക്ക് ആദ്യം കടന്നുവരുന്നത് ചില മുഖങ്ങളാണ്.</p>
-<p>ഊക്കയിൽ ഫാറൂക്ക്ക്ക, കാദർക്ക, സൈനുദ്ധീൻക്ക, മൊട്ടിക്ക, ഉമ്മർക്ക, ടി.കെ. സലീമിക്ക, വലിയകത്ത് ജമാൽക്ക, ഹക്കീമിക്ക, നാസർക്ക, മാലിക്ക, പോലീസ് ജമാൽക്ക, പ്രതാപൻ, മനോജ്, ഹമ്മദ്ക്ക, മുഹമ്മദാലിക്ക, ഹുസൈനിക്ക, ലിയാക്കത്തലിക്ക, മുസ്തഫ, റഷീദ്, വാപൂസ്, ലത്തീഫ്ക്ക, അഷ്റഫ്ക്ക...ബഷീർ</p>
-<p>ക്ലബ്ബിന്റെ ജേഴ്സി അണിഞ്ഞ് ചമ്മന്നൂരിനുവേണ്ടി വിയർപ്പൊഴുക്കിയ അനേകം കളിക്കാർ വേറെയുമുണ്ടായിരുന്നു.</p>
-<p>അവർ ദൂരദേശങ്ങളിൽ ക്ലബ്ബിനുവേണ്ടി മൈമറന്ന് കളിച്ചു. സ്റ്റുഡന്റ്സ് ക്ലബ്ബിന്റെ അകത്തളങ്ങൾ ട്രോഫികൾ കൊണ്ട് നിറച്ചു.</p>
-<p>എല്ലാവരുടെയും പേരുകൾ ഓർമ്മയിൽ ഇല്ലെങ്കിലും അവർ നേടിയ വിജയങ്ങളും അവർ പകർന്ന ആത്മവിശ്വാസവും ഇന്നും ചമ്മന്നൂരിന്റെ ഓർമ്മകളിൽ ജീവിക്കുന്നു.</p>
-<p>കാലം മുന്നോട്ടുപോയി. കളിക്കാരും മാറി. മദ്റസയുടെ പിന്നിലേക്കും പിന്നീട് ചമ്മന്നൂർ സെന്ററിലേക്കും കോർട്ടുകൾ സ്ഥലംമാറി. എന്നാൽ ചമ്മന്നൂരിന്റെ വോളിബോളിനോടുള്ള സ്നേഹം മാത്രം ഒരിക്കലും മാറിയില്ല.</p>
-<p>അര നൂറ്റാണ്ടിനു മുമ്പ് വിതച്ച ആ വിത്ത് ഇന്നും പച്ചപിടിച്ചു നിൽക്കുന്നു.</p>
-<p>അമൽ സ്കൂളിന്റെ ഗ്രൗണ്ടിൽ ഇന്നും അതിന്റെ തുടർച്ചയുടെ ഹൃദയമിടിപ്പ് കേൾക്കാം.</p>
-<p>കാലം നമ്മോടും കളിച്ചു.</p>
-<p>കളിക്കളത്തിലെ പലരും നമ്മോടു വിടപറഞ്ഞു. ഇന്ന് പലരും നമ്മോടൊപ്പമില്ല.</p>
-<p>എന്നാൽ അവർ കളിച്ച മണ്ണ് ഇന്നുമുണ്ട്.</p>
-<p>അവർ ഉയർത്തിയ പന്തുകളുടെ ഓർമ്മ ഇന്നുമുണ്ട്.</p>
-<p>അവർ പങ്കുവെച്ച സൗഹൃദം ഇന്നുമുണ്ട്.</p>
-<p>അതുകൊണ്ടുതന്നെ വോളിബോൾ ഇന്നും ചമ്മന്നൂരിൽ ഒരു കളി മാത്രമല്ല.</p>
-<p>ഒരു വികാരമാണ്.</p>
-<p>ഒരു പാരമ്പര്യമാണ്.</p>
-<p>ഒരു തലമുറ മറ്റൊരു തലമുറയ്ക്ക് കൈമാറിയ സ്നേഹത്തിന്റെ അടയാളമാണ്.</p>
-<p>പ്രിയപ്പെട്ട "പോലീസ് ജമാൽക്ക"യുടെ സ്മരണ നിലനിർത്തി വർഷംതോറും നമ്മുടെ നാട് സംഘടിപ്പിക്കുന്ന ടൂർണമെന്റ്, നമ്മുടെ പാരമ്പര്യത്തിന്റെയും സൗഹൃദത്തിന്റെയും കൂട്ടായ്മയുടെയും തുടർച്ചയാണ്.</p>
-<p>കളിക്കാർ മാറാം...</p>
-<p>കാലം മാറാം...</p>
-<p>പക്ഷേ നമ്മുടെ നാടിന്റെ ഹൃദയത്തിൽ ഇടം നേടിയ വോളിബോൾ ഒരിക്കലും അവസാനിക്കില്ല.</p>
-<p>ചമ്മന്നൂരിന്റെ മണ്ണിൽ ഇന്നും അതിന്റെ ഹൃദയമിടിപ്പ് കേൾക്കാം.</p>
-<p>നമ്മുടെ എല്ലാവരുടെയും സ്നേഹവും ആദരവും നേടിയ, ക്ലബ്ബിന്റെയും നാടിന്റെയും അഭിമാനവും ആവേശവുമായിരുന്ന</p>
-<p>പ്രിയപ്പെട്ട "പോലീസ് ജമാൽക്ക"യുടെ സ്മരണയ്ക്കു മുന്നിൽ</p>
-<p>ഈ ഓർമ്മക്കുറിപ്പ് വിനയപൂർവ്വം സമർപ്പിക്കുന്നു</p>
-      </template>
-    </article>
-
-    <!-- ===== STORY 3: മണ്ടൻ പട്ടവുമായി തുടങ്ങിയ നഴ്സറി കാലം ===== -->
-    <article class="vb-card">
-      <div class="vb-pic">
-        <svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="st3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd0dd"/><stop offset="1" stop-color="#fdf0c8"/></linearGradient></defs><rect width="200" height="240" fill="url(#st3)"/><rect y="180" width="200" height="60" fill="#c99455"/><path d="M22 96L100 48L178 96Z" fill="#a4472d"/><rect x="36" y="94" width="128" height="88" fill="#f3e6c8"/><rect x="84" y="124" width="32" height="58" fill="#5b3720"/><path d="M48 116h24v26H48zM128 116h24v26h-24z" fill="#4a3020"/><g transform="translate(52 188)"><rect width="62" height="42" rx="4" fill="#2f2f33" stroke="#a9773f" stroke-width="6"/><text x="31" y="29" text-anchor="middle" font-size="22" fill="#fff">അ ആ</text></g><circle cx="150" cy="190" r="12" fill="#a86d47"/><path d="M138 187Q140 173 154 176Q164 180 162 188Q150 180 138 187Z" fill="#1d130c"/><path d="M136 230L140 204Q150 198 160 204L164 230Z" fill="#2f5aa0"/></svg>
-        <!-- THUMBNAIL 3: put your photo's file name in src -->
-        <img src="story3.jpg" alt="മണ്ടൻ പട്ടവുമായി തുടങ്ങിയ നഴ്സറി കാലം" loading="lazy" onerror="this.remove()">
-      </div>
-      <div class="vb-info">
-        <span class="vb-tag">ബാല്യം</span>
-        <h3>മണ്ടൻ പട്ടവുമായി തുടങ്ങിയ നഴ്സറി കാലം</h3>
-        <button type="button" class="vb-more" aria-expanded="false">കൂടുതൽ വായിക്കൂ</button>
-      </div>
-      <!-- STORY 3 TEXT: one <p>...</p> for each paragraph -->
-      <template>
-<p>ഈ കഥ ഉടൻ ഇവിടെ ചേർക്കും.</p>
-      </template>
-    </article>
-
-    <!-- ===== STORY 4: ജയ സൈക്കിൾ വർക്സ് ===== -->
-    <article class="vb-card">
-      <div class="vb-pic">
-        <svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="st4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c98b"/><stop offset="1" stop-color="#fdeccc"/></linearGradient></defs><rect width="200" height="240" fill="url(#st4)"/><rect y="184" width="200" height="56" fill="#b97a45"/><rect x="18" y="70" width="164" height="114" fill="#cfe0e3"/><path d="M8 72L30 40H170L192 72Z" fill="#9c5434"/><rect x="28" y="78" width="144" height="28" rx="3" fill="#2f6b52"/><text x="100" y="97" text-anchor="middle" font-size="14" font-weight="800" fill="#fff6dc">ജയ സൈക്കിൾ വർക്സ്</text><rect x="38" y="116" width="124" height="68" fill="#4a3020"/><g fill="none" stroke="#1f1a16" stroke-width="5"><circle cx="58" cy="196" r="28"/><circle cx="142" cy="196" r="28"/></g><path d="M58 196L88 160H130L142 196M88 160L104 196H58M104 196L130 160L124 146H138M88 160L84 150H96" fill="none" stroke="#b3271c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg>
-        <!-- THUMBNAIL 4: put your photo's file name in src -->
-        <img src="story4.jpg" alt="ജയ സൈക്കിൾ വർക്സ്" loading="lazy" onerror="this.remove()">
-      </div>
-      <div class="vb-info">
-        <span class="vb-tag">നാട്ടുകട</span>
-        <h3>ജയ സൈക്കിൾ വർക്സ്</h3>
-        <button type="button" class="vb-more" aria-expanded="false">കൂടുതൽ വായിക്കൂ</button>
-      </div>
-      <!-- STORY 4 TEXT: one <p>...</p> for each paragraph -->
-      <template>
-<p>ഈ കഥ ഉടൻ ഇവിടെ ചേർക്കും.</p>
-      </template>
-    </article>
-
-    <!-- ===== STORY 5: ചമ്മന്നൂർ അങ്ങാടിയുടെ പഴയ മുഖം ===== -->
-    <article class="vb-card">
-      <div class="vb-pic">
-        <svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="st5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9cfe0"/><stop offset="1" stop-color="#f7e5bd"/></linearGradient></defs><rect width="200" height="240" fill="url(#st5)"/><circle cx="160" cy="40" r="18" fill="#ffd76a"/><rect y="184" width="200" height="56" fill="#b97a45"/><g transform="translate(4 0)"><rect y="112" width="60" height="72" fill="#f3e6c8"/><path d="M-4 114L8 86H52L64 114Z" fill="#a4472d"/><rect x="8" y="132" width="44" height="34" fill="#4a3020"/><rect x="4" y="164" width="52" height="7" fill="#7b4b2a"/><g fill="#e2b93b"><circle cx="18" cy="158" r="5"/><circle cx="30" cy="158" r="5"/><circle cx="42" cy="158" r="5"/></g></g><g transform="translate(70 0)"><rect y="112" width="60" height="72" fill="#d9e3c5"/><path d="M-4 114L8 86H52L64 114Z" fill="#8a5a2a"/><rect x="8" y="132" width="44" height="34" fill="#4a3020"/><rect x="4" y="164" width="52" height="7" fill="#7b4b2a"/><g fill="#e2b93b"><circle cx="18" cy="158" r="5"/><circle cx="30" cy="158" r="5"/><circle cx="42" cy="158" r="5"/></g></g><g transform="translate(136 0)"><rect y="112" width="60" height="72" fill="#f0d3c0"/><path d="M-4 114L8 86H52L64 114Z" fill="#9c3f28"/><rect x="8" y="132" width="44" height="34" fill="#4a3020"/><rect x="4" y="164" width="52" height="7" fill="#7b4b2a"/><g fill="#e2b93b"><circle cx="18" cy="158" r="5"/><circle cx="30" cy="158" r="5"/><circle cx="42" cy="158" r="5"/></g></g><g fill="#6b4a2b"><circle cx="66" cy="196" r="9"/><path d="M55 232L58 210Q66 204 74 210L77 232Z"/><circle cx="130" cy="202" r="8"/><path d="M120 234L123 214Q130 209 137 214L140 234Z"/></g></svg>
-        <!-- THUMBNAIL 5: put your photo's file name in src -->
-        <img src="story5.jpg" alt="ചമ്മന്നൂർ അങ്ങാടിയുടെ പഴയ മുഖം" loading="lazy" onerror="this.remove()">
-      </div>
-      <div class="vb-info">
-        <span class="vb-tag">അങ്ങാടി</span>
-        <h3>ചമ്മന്നൂർ അങ്ങാടിയുടെ പഴയ മുഖം</h3>
-        <button type="button" class="vb-more" aria-expanded="false">കൂടുതൽ വായിക്കൂ</button>
-      </div>
-      <!-- STORY 5 TEXT: one <p>...</p> for each paragraph -->
-      <template>
-<p>ഈ കഥ ഉടൻ ഇവിടെ ചേർക്കും.</p>
-      </template>
-    </article>
-
-      <div class="vb-panel" id="vbPanel" hidden>
-        <div class="vb-panel-head"><h3 id="vbPanelTitle" tabindex="-1"></h3><button type="button" id="vbClose" aria-label="അടയ്ക്കുക">×</button></div>
-        <div class="vb-text" id="vbText"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
-#volleyball{padding:80px 3vw;background:linear-gradient(180deg,#fff,#fbf5ea)}
-.vb-inner{max-width:1240px;margin:0 auto;text-align:center}
-.vb-kicker{color:#b24e2c;font-weight:700;font-size:.9rem}
-#volleyball h2{margin:0 auto 34px;font-size:clamp(1.6rem,4vw,2.8rem)}
-#volleyball h2 span{color:#b24e2c}
-.vb-grid{--gap:18px;--cols:5;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap);text-align:left}
-.vb-card{flex:0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));min-width:0;display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;cursor:pointer;box-shadow:0 8px 28px rgba(60,40,20,.1);border:2px solid transparent;transition:transform .3s,box-shadow .3s,border-color .3s}
-.vb-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(60,40,20,.18)}
-.vb-card.open{border-color:#b24e2c}
-.vb-pic{position:relative;aspect-ratio:5/6;overflow:hidden}
-.vb-pic svg,.vb-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.vb-card:hover .vb-pic svg,.vb-card:hover .vb-pic img{transform:scale(1.06)}
-.vb-info{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px}
-.vb-tag{font-size:.72rem;font-weight:700;color:#2f8f6b}
-.vb-card h3{font-family:'Noto Serif Malayalam',serif;font-size:1.05rem;line-height:1.5;font-weight:700;overflow-wrap:anywhere}
-.vb-more{margin-top:auto;border:0;border-radius:99px;padding:6px 14px;background:#201d17;color:#fff;font:700 .78rem/1.5 'Noto Sans Malayalam',sans-serif;cursor:pointer}
-.vb-card.open .vb-more{background:#b24e2c}
-.vb-panel{flex:0 0 100%;min-width:0;background:#fff;border-radius:22px;border-top:5px solid #b24e2c;box-shadow:0 14px 40px rgba(60,40,20,.14);padding:26px clamp(18px,4vw,48px) 34px;scroll-margin-top:90px;animation:vbIn .35s ease both}
-.vb-panel[hidden]{display:none}
-.vb-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
-.vb-panel h3{font-family:'Noto Serif Malayalam',serif;font-size:clamp(1.25rem,3vw,1.7rem);line-height:1.5;outline:none}
-#vbClose{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid #eee8d6;background:#fff;font-size:1.3rem;line-height:1;cursor:pointer;color:#201d17}
-.vb-text{max-width:68ch;color:#3f3a2e;font-size:1rem;line-height:1.95}
-.vb-text p+p{margin-top:10px}
-.vb-text hr{border:0;border-top:2px solid #eee8d6;margin:22px 0}
-@keyframes vbIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
-@media (max-width:1100px){.vb-grid{--gap:12px}.vb-info{padding:10px}.vb-card h3{font-size:.9rem}}
-/* phones: 3 in a row */
-@media (max-width:768px){
-  #volleyball{padding:54px 10px}
-  .vb-grid{--gap:8px;--cols:3}
-  .vb-card{border-radius:14px}
-  .vb-info{padding:8px 7px 10px;gap:3px;align-items:stretch}
-  .vb-tag{font-size:.62rem}
-  .vb-card h3{font-size:.75rem;line-height:1.55}
-  .vb-more{padding:5px 2px;font-size:.62rem}
-}
-</style>
-
-<script>
-(() => {
-  const grid = document.getElementById('vbGrid');
-  if (!grid) return;
-  const cards = [...grid.querySelectorAll('.vb-card')];
-  const panel = document.getElementById('vbPanel');
-  const title = document.getElementById('vbPanelTitle');
-  const text = document.getElementById('vbText');
-  let current = -1;
-
-  // put the story panel under the row that holds the chosen card
-  function place() {
-    if (current < 0) return;
-    const cols = parseInt(getComputedStyle(grid).getPropertyValue('--cols'), 10) || 5;
-    const end = Math.min(cards.length, (Math.floor(current / cols) + 1) * cols) - 1;
-    if (cards[end].nextElementSibling !== panel) cards[end].after(panel);
-  }
-  function mark() {
-    cards.forEach((c, i) => {
-      const open = i === current, b = c.querySelector('.vb-more');
-      c.classList.toggle('open', open);
-      b.setAttribute('aria-expanded', open);
-      b.textContent = open ? 'അടയ്ക്കൂ' : 'കൂടുതൽ വായിക്കൂ';
-    });
-  }
-  function close() {
-    const card = cards[current];
-    current = -1; panel.hidden = true; mark();
-    if (card) card.querySelector('.vb-more').focus({ preventScroll: true });
-  }
-  cards.forEach((card, i) => card.addEventListener('click', () => {
-    if (current === i) return close();
-    current = i;
-    title.textContent = card.querySelector('h3').textContent;
-    text.replaceChildren(card.querySelector('template').content.cloneNode(true));
-    panel.hidden = false;
-    place(); mark();
-    title.focus({ preventScroll: true });
-    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }));
-  document.getElementById('vbClose').addEventListener('click', close);
-  addEventListener('resize', place);
-})();
-</script>
-<!-- ============ END OLD MEMORIES ============ -->
-<!-- BUSINESSES -->
-<section id="businesses">
-  <div class="inner">
-    <div class="head">
-      <div class="reveal left"><p class="tag">നാടിനെ പിന്തുണയ്ക്കൂ</p><h2>ചമ്മന്നൂരിൽ <span class="grad">നിർമ്മിച്ചത്</span></h2></div>
-      <span class="note reveal">ചെറുകിട സംരംഭങ്ങൾ · നാട്ടിലെ കഴിവുകൾ</span>
-    </div>
-    <p class="business-intro reveal">ചമ്മന്നൂരിനെ സവിശേഷമാക്കുന്ന മനുഷ്യരെയും ചെറുകിട സംരംഭങ്ങളെയും പരിചയപ്പെടൂ — മൈലാഞ്ചി കലാകാരന്മാർ, ഹോം ബേക്കർമാർ, തയ്യൽക്കാർ, അധ്യാപകർ, കർഷകർ, സ്വതന്ത്ര സേവനദാതാക്കൾ എന്നിങ്ങനെ.</p>
-
-    <div class="business-grid">
-      <button type="button" data-biz="fashion" class="business-card reveal" style="--c:#ff4d6d">
-        <span class="business-icon">✦</span>
-        <div><span class="business-category">ഡിസൈനർമാർ</span><h3>ഫാഷൻ ഡിസൈനർമാർ</h3><p>ഏത് അവസരത്തിനും ഇണങ്ങുന്ന കസ്റ്റം വസ്ത്രരൂപകൽപ്പനകൾ.</p></div>
-      </button>
-      <button type="button" data-biz="cake" class="business-card reveal" style="--c:#e0a82e">
-        <span class="business-icon">◇</span>
-        <div><span class="business-category">ഭക്ഷണം &amp; ബേക്കിംഗ്</span><h3>ഹോം ബേക്കർമാർ</h3><p>ചമ്മന്നൂരിൽ ഉണ്ടാക്കിയ പുതുമയുള്ള കേക്കുകൾ, കപ്പ്കേക്കുകൾ, മധുരപലഹാരങ്ങൾ.</p></div>
-      </button>
-      <button type="button" data-biz="makeup" class="business-card reveal" style="--c:#7c5cff">
-        <span class="business-icon">⌂</span>
-        <div><span class="business-category">സേവനങ്ങൾ</span><h3>മേക്കപ്പ് ആർട്ടിസ്റ്റുകൾ</h3><p>വിവാഹത്തിനും വിശേഷാവസരങ്ങൾക്കും പ്രൊഫഷണൽ മേക്കപ്പിന് ബ്യൂട്ടീഷ്യൻമാർ.</p></div>
-      </button>
-      <button type="button" data-biz="gift" class="business-card reveal" style="--c:#2f8f6b">
-        <span class="business-icon">❋</span>
-        <div><span class="business-category">കൈത്തൊഴിൽ &amp; സമ്മാനങ്ങൾ</span><h3>സംരംഭകർ</h3><p>സമ്മാനങ്ങൾ, കൈകൊണ്ടുണ്ടാക്കിയ ഉൽപ്പന്നങ്ങൾ, വസ്ത്രങ്ങൾ, കരകൗശലം, പരമ്പരാഗത ഇനങ്ങൾ.</p></div>
-      </button>
-    </div>
-
-    <div class="business-cta dark reveal">
-      <div class="orb o1"></div><div class="orb o2"></div>
-      <p class="tag"></p>
-      <h3>നിങ്ങൾ ഒരു സംരംഭകനാണോ?</h3>
-      <p>നിങ്ങളുടെ ചെറുകിട സംരംഭം ഈ കമ്മ്യൂണിറ്റി ഡയറക്ടറിയിൽ ചേർക്കൂ. പേര്, സേവനം, സ്ഥലം, ബന്ധപ്പെടേണ്ട വിവരങ്ങൾ എന്നിവ പങ്കിടൂ.</p>
-
-      <form class="form" id="businessForm">
-        <div class="form-row">
-          <div class="field"><label for="businessName">സംരംഭത്തിന്റെ / ഉടമയുടെ പേര്</label><input type="text" id="businessName" placeholder="ഉദാ. അമീനയുടെ മൈലാഞ്ചി" required></div>
-          <div class="field"><label for="businessType">സംരംഭത്തിന്റെ തരം</label><input type="text" id="businessType" placeholder="ഉദാ. മൈലാഞ്ചി കലാകാരി" required></div>
-        </div>
-        <div class="form-row">
-          <div class="field"><label for="businessLocation">സ്ഥലം</label><input type="text" id="businessLocation" placeholder="ഉദാ. ചമ്മന്നൂർ ക്ഷേത്രത്തിനടുത്ത്" required></div>
-          <div class="field"><label for="businessPhone">ഫോൺ / വാട്സാപ്പ്</label><input type="tel" id="businessPhone" placeholder="നിങ്ങളുടെ നമ്പർ" required></div>
-        </div>
-        <div class="field"><label for="businessDescription">നിങ്ങളുടെ സംരംഭത്തെക്കുറിച്ച് പറയൂ</label><textarea id="businessDescription" placeholder="നിങ്ങൾ എന്തെല്ലാം നൽകുന്നു?" required></textarea></div>
-        <button type="submit" class="wa-btn">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2z"/></svg>
-          എന്റെ സംരംഭം ചേർക്കൂ
-        </button>
-        <span class="form-note">ചേർക്കുന്നതിനു മുമ്പ് പരിശോധിക്കാനായി നിങ്ങളുടെ വിവരങ്ങൾ വാട്സാപ്പിൽ തുറക്കും.</span>
-      </form>
-    </div>
-  </div>
-</section>
 <!-- ============ 80s VILLAGE STREET ============ -->
 <section id="village80s" aria-labelledby="v80-title">
   <div class="v80-head">
@@ -1317,6 +899,321 @@
 })();
 </script>
 <!-- ============ END 80s VILLAGE STREET ============ -->
+
+<!-- ============ ARRIVAL: car and man ============ -->
+<section id="arrival" aria-labelledby="ar-title">
+  <h2 id="ar-title">നാട്ടിലേക്ക് ഒരു <span>വരവ്</span></h2>
+  <div class="ar-stage" id="arStage">
+    <svg id="arSvg" role="img" aria-label="ഒരു കാർ വന്നു നിൽക്കുന്നു, ഒരാൾ ഇറങ്ങി കൈ വീശി ചിരിക്കുന്നു"></svg>
+    <span class="ar-hi" id="arHi" hidden>ഹായ്! 👋</span>
+    <button type="button" class="ar-replay" id="arReplay">↻ വീണ്ടും</button>
+  </div>
+</section>
+
+<style>
+#arrival{padding:70px 10px;background:#fff;text-align:center}
+#arrival h2{margin:0 auto 22px;font-size:clamp(1.7rem,5vw,3rem)}
+#arrival h2 span{color:#b24e2c}
+.ar-stage{position:relative;height:40vw;min-height:440px;max-height:82vh;overflow:hidden;border-radius:22px;background:#cfe3ea;box-shadow:0 18px 44px rgba(40,40,30,.2)}
+.ar-stage svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}
+.ar-man{cursor:pointer}
+.ar-hi{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#201d17;border-radius:16px;padding:4px 14px;font-weight:700;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.18);pointer-events:none}
+.ar-hi[hidden]{display:none}
+.ar-replay{position:absolute;top:12px;right:12px;border:0;border-radius:99px;padding:6px 14px;background:rgba(30,30,25,.65);color:#fff;font:700 .8rem/1.5 'Noto Sans Malayalam',sans-serif;cursor:pointer}
+@media (max-width:640px), (max-width:1100px) and (orientation:portrait){
+  #arrival{padding:44px 8px}
+  .ar-stage{height:150vw;max-height:82vh;max-height:82svh;min-height:470px}
+}
+@media (orientation:landscape) and (max-height:520px){.ar-stage{height:88svh;min-height:0}}
+</style>
+
+<script>
+(() => {
+  const stage = document.getElementById('arStage');
+  const svg = document.getElementById('arSvg');
+  const hi = document.getElementById('arHi');
+  if (!stage) return;
+  const $ = id => document.getElementById(id);
+  let W = 800, H = 500, G = 370, K = 1, carEnd = 400, t = 0, last = 0, raf = 0, started = false, visible = false, waveAt = -99;
+
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const ramp = (a, b) => { const x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x); };
+  const mix = (a, b, p) => a + (b - a) * p;
+
+  /* ---------- scenery ---------- */
+  const palm = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">
+    <path d="M-6 0Q2 -100 24 -190L33 -188Q16 -96 8 0Z" fill="url(#arTrunk)"/>
+    <g fill="url(#arLeaf)">${[-165,-125,-80,-35,15,55,100].map(a => `<path transform="translate(29 -190) rotate(${a})" d="M0 0Q45 -26 108 14Q52 -4 0 7Z"/>`).join('')}</g>
+    <circle cx="23" cy="-180" r="7" fill="#7d5c22"/><circle cx="36" cy="-179" r="7" fill="#8d6b2a"/></g>`;
+
+  function scenery() {
+    let trees = '';
+    for (let x = -20; x < W + 40; x += 46) trees += `<ellipse cx="${x}" cy="${G - 62 - (x * 7 % 23)}" rx="38" ry="${30 + (x * 13 % 17)}"/>`;
+    return `<defs>
+      <linearGradient id="arSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fbbd6"/><stop offset=".75" stop-color="#f3e3c4"/></linearGradient>
+      <linearGradient id="arRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b8780"/><stop offset="1" stop-color="#55524d"/></linearGradient>
+      <linearGradient id="arTrunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b5138"/><stop offset=".5" stop-color="#a98a66"/><stop offset="1" stop-color="#5a432e"/></linearGradient>
+      <linearGradient id="arLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f9a45"/><stop offset="1" stop-color="#28572b"/></linearGradient>
+      <linearGradient id="arPaint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e4e1d8"/><stop offset=".75" stop-color="#c3c0b8"/><stop offset="1" stop-color="#8f8c85"/></linearGradient>
+      <linearGradient id="arGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe6ee"/><stop offset=".5" stop-color="#597681"/><stop offset="1" stop-color="#2b3d45"/></linearGradient>
+      <radialGradient id="arHub"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#bfc3c6"/><stop offset="1" stop-color="#666b70"/></radialGradient>
+      <linearGradient id="arShirt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fa6c9"/><stop offset=".45" stop-color="#b9d4ea"/><stop offset="1" stop-color="#6c91b4"/></linearGradient>
+      <linearGradient id="arPant" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#23262d"/><stop offset=".45" stop-color="#474c57"/><stop offset="1" stop-color="#1d2026"/></linearGradient>
+      <radialGradient id="arSkin" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#d39a70"/><stop offset="1" stop-color="#a86d47"/></radialGradient>
+    </defs>
+    <rect width="${W}" height="${H}" fill="url(#arSky)"/>
+    <g fill="#6f9268" opacity=".75">${trees}</g>
+    <rect y="${G - 60}" width="${W}" height="${H}" fill="#8da456"/>
+    <g transform="translate(${W * .72} ${G - 46})"><rect x="-70" y="-58" width="140" height="58" fill="#efe4cc"/><path d="M-92 -54L-52 -98H52L92 -54Z" fill="#a4472d"/><path d="M-80 -67H80M-66 -81H66" stroke="#82331f" stroke-width="2"/><rect x="-12" y="-42" width="24" height="42" fill="#5a3a24"/><path d="M-52 -40h24v22h-24zM28 -40h24v22h-24z" fill="#4a3428"/></g>
+    ${palm(W * .07, G - 28, 1.15)}${palm(W * .9, G - 34, 1)}${palm(W * .55, G - 58, .65)}
+    <rect y="${G - 26}" width="${W}" height="16" fill="#c2a06c"/>
+    <rect y="${G - 12}" width="${W}" height="${H - G + 12}" fill="url(#arRoad)"/>
+    <path d="M0 ${G + 26}H${W}" stroke="#e8e2c8" stroke-width="4" stroke-dasharray="34 26" opacity=".7"/>`;
+  }
+
+  /* ---------- car (faces right, wheels touch y = 0) ---------- */
+  const wheel = (x, id) => `<g transform="translate(${x} -34)"><circle r="34" fill="#17181a"/><circle r="24" fill="#2c2e31"/><g id="${id}"><circle r="20" fill="url(#arHub)"/>${[0,60,120,180,240,300].map(a => `<circle transform="rotate(${a})" cx="12" r="3" fill="#4d5156"/>`).join('')}</g><circle r="6" fill="#e9ecee"/></g>`;
+  const DOOR = 'M-14 -134H42Q58 -130 72 -92L76 -40H-14Z';
+
+  const car = () => `
+    <ellipse cx="0" cy="0" rx="215" ry="12" fill="#000" opacity=".3"/>
+    <g id="arBody">
+      <path d="M-196 -40Q-204 -84 -160 -92L-126 -96Q-106 -146 -62 -150H34Q66 -148 94 -94L164 -86Q200 -76 198 -42Q198 -30 184 -30H-182Q-194 -30 -196 -40Z" fill="url(#arPaint)" stroke="#77736b" stroke-width="1.5"/>
+      <path d="M-112 -96Q-96 -134 -62 -136H-22V-96Z" fill="url(#arGlass)" stroke="#d7d9da" stroke-width="3"/>
+      <path d="M-10 -96V-134H38Q54 -130 72 -96Z" fill="#20282d"/>
+      <g id="arDriver"><circle cx="24" cy="-112" r="12" fill="#3b2b22"/><path d="M6 -96Q10 -104 24 -101Q40 -104 44 -96Z" fill="#7fa6c9"/></g>
+      <path d="M-192 -68H194" stroke="#b9bdc0" stroke-width="4"/>
+      <path d="M-164 -76Q-126 -100 -88 -72M92 -72Q130 -98 170 -74" stroke="#a9a69e" stroke-width="2" fill="none"/>
+      <rect x="-206" y="-46" width="24" height="14" rx="7" fill="url(#arHub)"/><rect x="182" y="-46" width="24" height="14" rx="7" fill="url(#arHub)"/>
+      <ellipse cx="192" cy="-64" rx="8" ry="11" fill="#fff4bd" stroke="#8d9194" stroke-width="3"/><rect x="-198" y="-72" width="7" height="16" rx="3" fill="#b3271c"/>
+      <path d="${DOOR}" fill="#1a1a1a" id="arHole" opacity="0"/>
+    </g>
+    ${wheel(-124, 'arW1')}${wheel(132, 'arW2')}`;
+
+  const door = () => `<g id="arDoor">
+      <path d="${DOOR}" fill="url(#arPaint)" stroke="#77736b" stroke-width="1.5"/>
+      <path d="M-7 -96V-127H38Q52 -124 64 -96Z" fill="url(#arGlass)" opacity=".75" stroke="#d7d9da" stroke-width="3"/>
+      <path d="M-14 -68H74" stroke="#b9bdc0" stroke-width="4"/><rect x="-6" y="-84" width="16" height="5" rx="2" fill="#777c80"/></g>`;
+
+  /* ---------- man (front view, feet at 0,0, about 180 tall) ---------- */
+  const leg = (id, s) => `<g id="${id}"><path d="M${s*1} -86L${s*20} -86L${s*17} -6L${s*5} -6Z" fill="url(#arPant)"/><path d="M${s*11} -74L${s*11} -10" stroke="#15171b" stroke-width="1" opacity=".6"/><path d="M${s*4} -7H${s*18}Q${s*23} 2 ${s*14} 2H${s*4}Z" fill="#1b1310"/></g>`;
+  const arm = (id, x) => `<g transform="translate(${x} -133)"><g id="${id}U">
+      <path d="M-7 -1Q0 -8 7 -1L5.5 33H-5.5Z" fill="url(#arShirt)"/>
+      <g transform="translate(0 32)"><g id="${id}F"><circle r="5.5" fill="#8fb1d0"/><path d="M-5 0H5L3.6 27H-3.6Z" fill="url(#arSkin)"/><path d="M-5.6 -2H5.6L5.3 7H-5.3Z" fill="#9dbcd8"/>
+        <g id="${id}H" transform="translate(0 27)"><path d="M-4 0Q-7 6 -5 11L-4 17Q-2.5 19 -2 15L-1.5 19Q0 21 .8 18L1.2 19Q3 20 3.2 17L4 16Q5.6 17 5.5 13L5 4L4 0Z" fill="url(#arSkin)"/><path d="M-4 4Q-10 7 -9 12Q-7 14 -4 9Z" fill="#b87c54"/></g></g></g></g></g>`;
+
+  const man = () => `<g id="arMan" class="ar-man" opacity="0">
+    <ellipse cx="0" cy="1" rx="34" ry="5" fill="#000" opacity=".32"/>
+    ${leg('arLegL', -1)}${leg('arLegR', 1)}
+    <g id="arTorso">
+      <path d="M-19 -92H19L20 -76L3 -74L0 -80L-3 -74L-20 -76Z" fill="url(#arPant)"/>
+      <path d="M-9 -144Q-24 -141 -29 -132L-19 -116L-18 -86H18L19 -116L29 -132Q24 -141 9 -144Z" fill="url(#arShirt)"/>
+      <rect x="-19" y="-89" width="38" height="6" fill="#2a1c14"/><rect x="-4" y="-89.5" width="8" height="7" rx="1" fill="#c9a54a"/>
+      <path d="M0 -133V-90" stroke="#5f82a5" stroke-width="1.2"/>${[-126,-114,-102].map(y => `<circle cx="0" cy="${y}" r="1.3" fill="#f4f8fb"/>`).join('')}
+      <path d="M5 -122H15V-110Q10 -107 5 -110Z" fill="none" stroke="#6c91b4"/>
+      <path d="M-6 -152H6L7 -140L0 -132L-7 -140Z" fill="#a86d47"/>
+      <path d="M-7 -146L0 -134L-6 -130L-12 -142ZM7 -146L0 -134L6 -130L12 -142Z" fill="#d3e4f2" stroke="#7a9cbc" stroke-width=".8"/>
+      <g id="arHead">
+        <ellipse cx="-13.5" cy="-163" rx="2.8" ry="4.6" fill="#a86d47"/><ellipse cx="13.5" cy="-163" rx="2.8" ry="4.6" fill="#a86d47"/>
+        <path d="M-13 -169Q-13 -181 0 -181Q13 -181 13 -169L12 -158Q10 -148 0 -146Q-10 -148 -12 -158Z" fill="url(#arSkin)"/>
+        <path d="M-14 -164Q-19 -185 -2 -185Q11 -188 15 -178Q17 -172 14 -163Q13 -173 8 -175Q0 -171 -10 -174Q-13 -171 -14 -164Z" fill="#17100c"/>
+        <path d="M-10 -168Q-6.5 -170.5 -2.5 -168.5M2.5 -168.5Q6.5 -170.5 10 -168" stroke="#2a1a10" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+        <g id="arEyes"><ellipse cx="-5.8" cy="-164" rx="2.8" ry="1.6" fill="#f7efe6"/><ellipse cx="5.8" cy="-164" rx="2.8" ry="1.6" fill="#f7efe6"/><circle cx="-5.8" cy="-164" r="1.4" fill="#24150c"/><circle cx="5.8" cy="-164" r="1.4" fill="#24150c"/></g>
+        <path d="M0 -163L-2 -157Q0 -155.6 2 -157" stroke="#8a5434" stroke-width="1.1" fill="none"/>
+        <path d="M-7.5 -152.5Q-3 -156 0 -154.4Q3 -156 7.5 -152.5Q3 -153.5 0 -152.8Q-3 -153.5 -7.5 -152.5Z" fill="#1d130d"/>
+        <path id="arLips" d="M-4.5 -150.5Q0 -149.5 4.5 -150.5" stroke="#7c3b2c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path id="arSmile" d="M-6.5 -152Q0 -150.5 6.5 -152Q4 -146.5 0 -146.8Q-4 -146.5 -6.5 -152Z" fill="#fff" stroke="#7c3b2c" stroke-width="1" opacity="0"/>
+      </g>
+    </g>
+    ${arm('arL', -24)}${arm('arR', 24)}
+    <path id="arPocket" d="M-19 -74Q-13 -72 -11 -82L-19 -83Z" fill="#353a44" stroke="#14161a" opacity="0"/>
+  </g>`;
+
+  function build() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    const tall = h > w;
+    W = tall ? 460 : Math.max(800, Math.round(500 * w / h));
+    H = tall ? Math.round(460 * h / w) : Math.round(W * h / w);
+    G = H - (tall ? 160 : 120);
+    K = tall ? 1.5 : 1.35;                    // how big the man is once he steps forward
+    carEnd = tall ? W * .5 : W * .45;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.innerHTML = `${scenery()}<g id="arCar">${car()}</g><g id="arDust" fill="#d8c7a0"></g><g id="arDoorWrap">${door()}</g>${man()}`;
+    $('arMan').addEventListener('click', () => { if (t > 12) { waveAt = t; play(); } });
+    draw();
+  }
+
+  /* ---------- timeline (seconds) ---------- */
+  function draw() {
+    const drive = clamp(t / 3.4), eased = 1 - Math.pow(1 - drive, 3);
+    const cx = mix(-240, carEnd, eased);
+    const dip = t > 3 && t < 4.2 ? Math.sin((t - 3) / 1.2 * Math.PI * 2) * 1.4 * (1 - (t - 3) / 1.2) : 0;
+    $('arCar').setAttribute('transform', `translate(${cx} ${G})`);
+    $('arBody').setAttribute('transform', `rotate(${dip})`);
+    const roll = (cx / 34 * 57.3) % 360;
+    $('arW1').setAttribute('transform', `rotate(${roll})`);
+    $('arW2').setAttribute('transform', `rotate(${roll})`);
+    $('arDust').innerHTML = drive < 1 ? [0,1,2,3].map(i => {
+      const p = (t * 2 + i / 4) % 1;
+      return `<circle cx="${cx - 160 - p * 80}" cy="${G - 8 - p * 24}" r="${5 + p * 16}" opacity="${(1 - p) * .55 * (1 - drive)}"/>`;
+    }).join('') : '';
+
+    // door swings out on its front hinge, then shuts
+    const open = ramp(3.9, 4.7) - ramp(6.6, 7.3);
+    $('arDoorWrap').setAttribute('transform', `translate(${cx} ${G}) rotate(${dip}) translate(76 0) skewY(${open * 9}) scale(${1 - open * .68} 1) translate(-76 0)`);
+    $('arHole').setAttribute('opacity', t > 3.9 && t < 7.3 ? 1 : 0);
+    $('arDriver').setAttribute('opacity', t < 4.7 ? 1 : 0);
+
+    // man: rises out of the doorway, then walks towards us
+    const out = ramp(4.7, 5.6), walk = ramp(5.6, 7.6);
+    const step = walk > 0 && walk < 1 ? Math.sin((t - 5.6) * 7) : 0;
+    const mx = cx + mix(20, 62, walk), my = G + mix(-14, 58, walk) - Math.abs(step) * 3, s = mix(1, K, walk);
+    const breathe = t > 12 ? Math.sin(t * 1.8) * .6 : 0;
+    $('arMan').setAttribute('opacity', ramp(4.7, 5));
+    $('arMan').setAttribute('transform', `translate(${mx} ${my}) scale(${s} ${s * mix(.8, 1, out)})`);
+    $('arLegL').setAttribute('transform', `translate(0 ${-Math.max(0, step) * 6})`);
+    $('arLegR').setAttribute('transform', `translate(0 ${-Math.max(0, -step) * 6})`);
+    $('arTorso').setAttribute('transform', `translate(0 ${breathe})`);
+    $('arHead').setAttribute('transform', `rotate(${ramp(7.6, 8.4) * -3 + ramp(12, 13) * 3} 0 -150)`);
+
+    // wave with one hand, later the other goes into the pocket
+    const again = t - waveAt;
+    const wave = Math.max(ramp(7.8, 8.4) - ramp(10.8, 11.5), again >= 0 && again < 2.6 ? Math.min(1, again * 2.5, (2.6 - again) * 2.5) : 0);
+    const pocket = ramp(11.4, 12.4);
+    const swing = step * 8;
+    const bend = (id, a, b) => { $(id + 'U').setAttribute('transform', `rotate(${a})`); $(id + 'F').setAttribute('transform', `rotate(${b})`); };
+    bend('arR', mix(-5 + swing, -62, wave), mix(2, -112 + Math.sin(t * 9) * 20, wave));
+    bend('arL', mix(5 + swing, 21, pocket), mix(-2, -50, pocket));
+    $('arLH').setAttribute('opacity', 1 - ramp(12, 12.4));
+    $('arPocket').setAttribute('opacity', ramp(12, 12.4));
+
+    const smiling = t > 7.7;
+    $('arSmile').setAttribute('opacity', smiling ? 1 : 0);
+    $('arLips').setAttribute('opacity', smiling ? 0 : 1);
+    const blink = t > 6 && t % 3.4 < .13;
+    $('arEyes').setAttribute('transform', blink ? 'translate(0 -147.6) scale(1 .1)' : '');
+
+    // greeting bubble, placed above his head
+    hi.hidden = wave < .6;
+    if (!hi.hidden) {
+      const fit = stage.clientWidth / W;
+      hi.style.left = mx * fit + 'px';
+      hi.style.top = (my - 196 * s) * fit + 'px';
+    }
+  }
+
+  function loop(now) {
+    t += Math.min((now - last) / 1000, .05); last = now;
+    draw();
+    raf = visible ? requestAnimationFrame(loop) : 0;
+  }
+  function play() { if (!raf && visible) { last = performance.now(); raf = requestAnimationFrame(loop); } }
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) t = 13;
+  build();
+  let size = stage.clientWidth + 'x' + stage.clientHeight;
+  addEventListener('resize', () => {
+    const next = stage.clientWidth + 'x' + stage.clientHeight;
+    if (next !== size) { size = next; build(); }
+  });
+  $('arReplay').hidden = still;
+  $('arReplay').addEventListener('click', () => { t = 0; waveAt = -99; visible = true; play(); });
+  new IntersectionObserver(([e]) => {
+    visible = !still && e.isIntersecting;
+    if (visible) play();
+  }, { threshold: .4 }).observe(stage);
+})();
+</script>
+<!-- ============ END ARRIVAL ============ -->
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="inner">
+    <div class="head">
+      <div class="reveal right"><p class="tag">കണ്ടുനോക്കൂ</p><h2> <span class="grad">ഗാലറി</span></h2></div>
+      <span class="note reveal">വലുതായി കാണാൻ ചിത്രത്തിൽ തൊടൂ</span>
+    </div>
+    <div class="gallery-grid">
+      <article class="gallery-card reveal" data-full="pond.jpg" style="--bg:linear-gradient(135deg,#00a6b8,#2f8f6b)">
+        <img src="pond.jpg" alt="ക്ഷേത്ര റോഡിനരികിലെ കുളം" loading="lazy" onerror="this.style.display='none'">
+        <div class="shade"></div>
+        <div class="cap"><span>01</span><h3>കുളം</h3><p>ജുമാ മസ്ജിദ് റോഡിനരികെ, ചമ്മന്നൂർ.</p></div>
+      </article>
+      <article class="gallery-card reveal" data-full="pooram.jpg" style="--bg:linear-gradient(135deg,#ff4d6d,#e0a82e)">
+        <img src="pooram.jpg" alt="ചമ്മന്നൂരിലെ പൂരാഘോഷം" loading="lazy" onerror="this.style.display='none'">
+        <div class="shade"></div>
+        <div class="cap"><span>02</span><h3>പൂരം</h3><p>പാരമ്പര്യത്തിന്റെ ആഘോഷം.</p></div>
+      </article>
+      <article class="gallery-card reveal" data-full="kunn.jpg" style="--bg:linear-gradient(135deg,#7c5cff,#00a6b8)">
+        <img src="kunn.jpg" alt="പണ്ടത്തെ ഗ്രാമദൃശ്യം" loading="lazy" onerror="this.style.display='none'">
+        <div class="shade"></div>
+        <div class="cap"><span>03</span><h3>ഗ്രാമത്തിലെ കുന്നുകൾ</h3><p>പണ്ടൊരു കാലത്ത്.</p></div>
+      </article>
+      <article class="gallery-card reveal" data-full="rain.jpg" style="--bg:linear-gradient(135deg,#2f8f6b,#b24e2c)">
+        <img src="rain.jpg" alt="മഴ പെയ്യുന്ന ഗ്രാമദൃശ്യം" loading="lazy" onerror="this.style.display='none'">
+        <div class="shade"></div>
+        <div class="cap"><span>04</span><h3>മഴക്കാലം</h3><p>ഗ്രാമം പച്ചപ്പണിയുമ്പോൾ.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESSES -->
+<section id="businesses">
+  <div class="inner">
+    <div class="head">
+      <div class="reveal left"><p class="tag">നാടിനെ പിന്തുണയ്ക്കൂ</p><h2>ചമ്മന്നൂരിൽ <span class="grad">നിർമ്മിച്ചത്</span></h2></div>
+      <span class="note reveal">ചെറുകിട സംരംഭങ്ങൾ · നാട്ടിലെ കഴിവുകൾ</span>
+    </div>
+    <p class="business-intro reveal">ചമ്മന്നൂരിനെ സവിശേഷമാക്കുന്ന മനുഷ്യരെയും ചെറുകിട സംരംഭങ്ങളെയും പരിചയപ്പെടൂ — മൈലാഞ്ചി കലാകാരന്മാർ, ഹോം ബേക്കർമാർ, തയ്യൽക്കാർ, അധ്യാപകർ, കർഷകർ, സ്വതന്ത്ര സേവനദാതാക്കൾ എന്നിങ്ങനെ.</p>
+
+    <div class="business-grid">
+      <button type="button" data-biz="fashion" class="business-card reveal" style="--c:#ff4d6d">
+        <span class="business-icon">✦</span>
+        <div><span class="business-category">ഡിസൈനർമാർ</span><h3>ഫാഷൻ ഡിസൈനർമാർ</h3><p>ഏത് അവസരത്തിനും ഇണങ്ങുന്ന കസ്റ്റം വസ്ത്രരൂപകൽപ്പനകൾ.</p></div>
+      </button>
+      <button type="button" data-biz="cake" class="business-card reveal" style="--c:#e0a82e">
+        <span class="business-icon">◇</span>
+        <div><span class="business-category">ഭക്ഷണം &amp; ബേക്കിംഗ്</span><h3>ഹോം ബേക്കർമാർ</h3><p>ചമ്മന്നൂരിൽ ഉണ്ടാക്കിയ പുതുമയുള്ള കേക്കുകൾ, കപ്പ്കേക്കുകൾ, മധുരപലഹാരങ്ങൾ.</p></div>
+      </button>
+      <button type="button" data-biz="makeup" class="business-card reveal" style="--c:#7c5cff">
+        <span class="business-icon">⌂</span>
+        <div><span class="business-category">സേവനങ്ങൾ</span><h3>മേക്കപ്പ് ആർട്ടിസ്റ്റുകൾ</h3><p>വിവാഹത്തിനും വിശേഷാവസരങ്ങൾക്കും പ്രൊഫഷണൽ മേക്കപ്പിന് ബ്യൂട്ടീഷ്യൻമാർ.</p></div>
+      </button>
+      <button type="button" data-biz="gift" class="business-card reveal" style="--c:#2f8f6b">
+        <span class="business-icon">❋</span>
+        <div><span class="business-category">കൈത്തൊഴിൽ &amp; സമ്മാനങ്ങൾ</span><h3>സംരംഭകർ</h3><p>സമ്മാനങ്ങൾ, കൈകൊണ്ടുണ്ടാക്കിയ ഉൽപ്പന്നങ്ങൾ, വസ്ത്രങ്ങൾ, കരകൗശലം, പരമ്പരാഗത ഇനങ്ങൾ.</p></div>
+      </button>
+    </div>
+
+    <div class="business-cta dark reveal">
+      <div class="orb o1"></div><div class="orb o2"></div>
+      <p class="tag"></p>
+      <h3>നിങ്ങൾ ഒരു സംരംഭകനാണോ?</h3>
+      <p>നിങ്ങളുടെ ചെറുകിട സംരംഭം ഈ കമ്മ്യൂണിറ്റി ഡയറക്ടറിയിൽ ചേർക്കൂ. പേര്, സേവനം, സ്ഥലം, ബന്ധപ്പെടേണ്ട വിവരങ്ങൾ എന്നിവ പങ്കിടൂ.</p>
+
+      <form class="form" id="businessForm">
+        <div class="form-row">
+          <div class="field"><label for="businessName">സംരംഭത്തിന്റെ / ഉടമയുടെ പേര്</label><input type="text" id="businessName" placeholder="ഉദാ. അമീനയുടെ മൈലാഞ്ചി" required></div>
+          <div class="field"><label for="businessType">സംരംഭത്തിന്റെ തരം</label><input type="text" id="businessType" placeholder="ഉദാ. മൈലാഞ്ചി കലാകാരി" required></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="businessLocation">സ്ഥലം</label><input type="text" id="businessLocation" placeholder="ഉദാ. ചമ്മന്നൂർ ക്ഷേത്രത്തിനടുത്ത്" required></div>
+          <div class="field"><label for="businessPhone">ഫോൺ / വാട്സാപ്പ്</label><input type="tel" id="businessPhone" placeholder="നിങ്ങളുടെ നമ്പർ" required></div>
+        </div>
+        <div class="field"><label for="businessDescription">നിങ്ങളുടെ സംരംഭത്തെക്കുറിച്ച് പറയൂ</label><textarea id="businessDescription" placeholder="നിങ്ങൾ എന്തെല്ലാം നൽകുന്നു?" required></textarea></div>
+        <button type="submit" class="wa-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2z"/></svg>
+          എന്റെ സംരംഭം ചേർക്കൂ
+        </button>
+        <span class="form-note">ചേർക്കുന്നതിനു മുമ്പ് പരിശോധിക്കാനായി നിങ്ങളുടെ വിവരങ്ങൾ വാട്സാപ്പിൽ തുറക്കും.</span>
+      </form>
+    </div>
+  </div>
+</section>
+
 <div class="marquee">
   <div class="track">
     <span>Chammaur Fest 2027 Declared JANUARY 16 2027 saturday</span><span class="out"></span><span></span><span class="out"></span>
@@ -1324,8 +1221,280 @@
   </div>
 </div>
 
+<!-- ============ OLD MEMORIES: 5 STORIES ============ -->
+<!-- Thumbnails: story1.jpg to story5.jpg beside this page (upright photos, about 5:6). A drawing shows until the photo is there. -->
+<section id="volleyball" aria-labelledby="vb-title">
+  <div class="vb-inner">
+    <p class="vb-kicker">നാട്ടോർമ്മകൾ</p>
+    <h2 id="vb-title">ഓർമ്മകളിലൂടെ <span>നാടിന്റെ പഴയകാലത്തേക്ക്…</span></h2>
+    <div class="vb-grid" id="vbGrid">
+    <!-- ===== STORY 1: ചമ്മന്നൂർ സ്റ്റുഡന്റ്സ് ക്ലബ് ===== -->
+    <article class="vb-card">
+      <div class="vb-pic">
+        <svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="vb5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d57a"/><stop offset="1" stop-color="#fff3d6"/></linearGradient></defs><rect width="200" height="240" fill="url(#vb5)"/><g opacity=".35" stroke="#fff" stroke-width="6"><path transform="rotate(0 100 100)" d="M100 40V8"/><path transform="rotate(30 100 100)" d="M100 40V8"/><path transform="rotate(60 100 100)" d="M100 40V8"/><path transform="rotate(90 100 100)" d="M100 40V8"/><path transform="rotate(120 100 100)" d="M100 40V8"/><path transform="rotate(150 100 100)" d="M100 40V8"/><path transform="rotate(180 100 100)" d="M100 40V8"/><path transform="rotate(210 100 100)" d="M100 40V8"/><path transform="rotate(240 100 100)" d="M100 40V8"/><path transform="rotate(270 100 100)" d="M100 40V8"/><path transform="rotate(300 100 100)" d="M100 40V8"/><path transform="rotate(330 100 100)" d="M100 40V8"/></g><rect y="178" width="200" height="62" fill="#b5532f"/><path d="M0 206H200" stroke="#e8c9a0" stroke-width="2"/><g transform="translate(100 196)" fill="#d99b1c" stroke="#8a5a0c" stroke-width="3"><path d="M-34 -118H34Q32 -62 0 -54Q-32 -62 -34 -118Z"/><path d="M-34 -108Q-58 -108 -50 -88Q-44 -76 -26 -76M34 -108Q58 -108 50 -88Q44 -76 26 -76" fill="none" stroke-width="6"/><path d="M-7 -55H7L10 -26H-10Z"/><rect x="-28" y="-26" width="56" height="12" rx="3"/><rect x="-36" y="-14" width="72" height="16" rx="3" fill="#6b3a1e"/></g><g transform="translate(38 210)" stroke="#6b4a1e" stroke-width="1.5" fill="none"><circle r="20" fill="#fff4d6"/><path d="M-20 0Q0 -10.0 20 0M0 -20Q10.0 0 0 20M-14.0 14.0Q-4.0 0 -14.0 -14.0"/></g></svg>
+        <!-- THUMBNAIL 1: put your photo's file name in src -->
+        <img src="story1.jpg" alt="ചമ്മന്നൂർ സ്റ്റുഡന്റ്സ് ക്ലബ്" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="vb-info">
+        <span class="vb-tag">ക്ലബ്ബ്</span>
+        <h3>ചമ്മന്നൂർ സ്റ്റുഡന്റ്സ് ക്ലബ്</h3>
+        <button type="button" class="vb-more" aria-expanded="false">കൂടുതൽ വായിക്കൂ</button>
+      </div>
+      <!-- STORY 1 TEXT: one <p>...</p> for each paragraph -->
+      <template>
+<p>ഈ കഥ ഉടൻ ഇവിടെ ചേർക്കും.</p>
+      </template>
+    </article>
 
-  <!-- ============ MEC7 ============ -->
+    <!-- ===== STORY 2: ചമ്മന്നൂരിന്റെ വോളിബോൾ ഓർമ്മകൾ ===== -->
+    <article class="vb-card">
+      <div class="vb-pic">
+        <svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="vb1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7b267"/><stop offset="1" stop-color="#fde8c4"/></linearGradient></defs><rect width="200" height="240" fill="url(#vb1)"/><circle cx="150" cy="54" r="24" fill="#fff1b8"/><rect y="178" width="200" height="62" fill="#b5532f"/><path d="M0 206H200" stroke="#e8c9a0" stroke-width="2"/><path d="M14 92V190M186 92V190" stroke="#4a2e1a" stroke-width="5"/><path d="M14 98H186M14 110H186M14 122H186M14 134H186" stroke="#fff" stroke-width="1"/><path d="M28 98V134" stroke="#fff" stroke-width=".8"/><path d="M42 98V134" stroke="#fff" stroke-width=".8"/><path d="M56 98V134" stroke="#fff" stroke-width=".8"/><path d="M70 98V134" stroke="#fff" stroke-width=".8"/><path d="M84 98V134" stroke="#fff" stroke-width=".8"/><path d="M98 98V134" stroke="#fff" stroke-width=".8"/><path d="M112 98V134" stroke="#fff" stroke-width=".8"/><path d="M126 98V134" stroke="#fff" stroke-width=".8"/><path d="M140 98V134" stroke="#fff" stroke-width=".8"/><path d="M154 98V134" stroke="#fff" stroke-width=".8"/><path d="M168 98V134" stroke="#fff" stroke-width=".8"/><path d="M182 98V134" stroke="#fff" stroke-width=".8"/><path d="M14 98H186" stroke="#fff" stroke-width="4"/><g transform="translate(58 214) scale(1 1)" stroke-linecap="round" fill="none"><path d="M-4 -30L-12 0M4 -30L13 -2" stroke="#8a5534" stroke-width="7"/><path d="M0 -58V-30" stroke="#f4f1e6" stroke-width="17"/><path d="M-6 -56L-18 -76L-14 -92M6 -56L19 -74L17 -92" stroke="#a86d47" stroke-width="6"/><circle cy="-72" r="10" fill="#a86d47"/><path d="M-10 -74Q-8 -86 4 -83Q12 -80 10 -72Q2 -80 -10 -74Z" fill="#d9d9d9"/></g><g transform="translate(146 222) scale(-1 1)" stroke-linecap="round" fill="none"><path d="M-4 -30L-12 0M4 -30L13 -2" stroke="#8a5534" stroke-width="7"/><path d="M0 -58V-30" stroke="#2f6b8f" stroke-width="17"/><path d="M-6 -56L-18 -76L-14 -92M6 -56L19 -74L17 -92" stroke="#a86d47" stroke-width="6"/><circle cy="-72" r="10" fill="#a86d47"/><path d="M-10 -74Q-8 -86 4 -83Q12 -80 10 -72Q2 -80 -10 -74Z" fill="#cfcfcf"/></g><g transform="translate(108 66)" stroke="#6b4a1e" stroke-width="1.5" fill="none"><circle r="13" fill="#fff4d6"/><path d="M-13 0Q0 -6.5 13 0M0 -13Q6.5 0 0 13M-9.1 9.1Q-2.6 0 -9.1 -9.1"/></g></svg>
+        <!-- THUMBNAIL 2: put your photo's file name in src -->
+        <img src="story2.jpg" alt="ചമ്മന്നൂരിന്റെ വോളിബോൾ ഓർമ്മകൾ" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="vb-info">
+        <span class="vb-tag">കളിക്കളം</span>
+        <h3>ചമ്മന്നൂരിന്റെ വോളിബോൾ ഓർമ്മകൾ</h3>
+        <button type="button" class="vb-more" aria-expanded="false">കൂടുതൽ വായിക്കൂ</button>
+      </div>
+      <!-- STORY 2 TEXT: one <p>...</p> for each paragraph -->
+      <template>
+<p>ചമ്മന്നൂരിന്റെ വോളിബോൾ ചരിത്രത്തിന് അഞ്ചു പതിറ്റാണ്ടുകളിലേറെ പഴക്കമുണ്ട്.</p>
+<p>ആ ചരിത്രത്തിന് തുടക്കം കുറിച്ച പലരും ഇന്നും , നമ്മുടെ കോർട്ടിന്റെ മണ്ണിൽ സജീവ സാന്നിധ്യമായി നിലകൊള്ളുന്നു. കാലം അവരുടെ മുടിയിൽ നരപടർത്തുകയും ശരീരത്തിൽ പ്രായത്തിന്റെ രേഖകൾ വരയ്ക്കുകയും ചെയ്തിട്ടുണ്ടാകാം. പക്ഷേ അവരുടെ മനസ്സ് ഇന്നും യുവത്വത്തിന്റെ ആവേശം കാത്തുസൂക്ഷിച്ചിരിക്കുന്നു.</p>
+<p>അതുകൊണ്ടുതന്നെയാണ് അവരുടെ ഓർമ്മകളിലെ ആ കോർട്ടും, ആ കളിക്കളവും, ആ വോളിബോൾ കാലവും ഇന്നും മായാതെ നിലനിൽക്കുന്നത്.</p>
+<p>വൈകുന്നേരങ്ങളിൽ കോർട്ടിലേക്ക് കടന്നുവരുന്ന ആ പഴയ മുഖങ്ങളെ കാണുമ്പോൾ ഒരു കാര്യം മനസ്സിലാകും — അവർ വെറും ഒരു കളി കളിക്കാനല്ല അവിടെ എത്തുന്നത്. അവരുടെ യുവത്വത്തെയും, പഴയ സൗഹൃദങ്ങളെയും, ഒരുമിച്ച് കണ്ട സ്വപ്നങ്ങളെയും വീണ്ടും വീണ്ടും ജീവിപ്പിക്കാനാണ്.</p>
+<p>പന്ത് ആകാശത്തേക്ക് ഉയരുമ്പോൾ അവരുടെ ഓർമ്മകളും കൂടെ ഉയരുന്നു. ഓരോ സർവീസിലും, ഓരോ പാസിലും, ഓരോ സ്മാഷിലും ഒരു കാലഘട്ടത്തിന്റെ കഥകൾ ഒളിഞ്ഞിരിക്കുന്നു. ജീവിതത്തിന്റെ സായാഹ്നത്തിലും അവർ കളിക്കുന്നത് വിജയത്തിനുവേണ്ടിയല്ല; ഒരിക്കലും നഷ്ടപ്പെടരുതെന്ന് ആഗ്രഹിക്കുന്ന ആ മനോഹരമായ കാലത്തെ ഹൃദയത്തോട് ചേർത്തുപിടിക്കാനാണ്.</p>
+<p>അതുകൊണ്ടാണ് ചമ്മന്നൂരിന്റെ വോളിബോൾ കോർട്ട് ഒരു കളിസ്ഥലം മാത്രമല്ലാത്തത്; തലമുറകളെ ബന്ധിപ്പിക്കുന്ന ഓർമ്മകളുടെ ഒരിക്കലും വറ്റാത്ത ഉറവിടം കൂടിയായത്.</p>
+<hr>
+<p>അന്ന് ഞാൻ ചമ്മന്നൂർ സ്കൂളിൽ മൂന്നാം ക്ലാസിൽ പഠിക്കുന്ന ഒരു ചെറിയ കുട്ടിയായിരുന്നു.</p>
+<p>സ്കൂൾ വിട്ട് വീട്ടിലേക്ക് മടങ്ങുന്ന ആ വഴികളായിരുന്നു എന്റെ ലോകം. കൈയിൽ അലുമിനിയം പുസ്തകപ്പെട്ടി, മനസ്സിൽ വീട്ടിലെത്താനുള്ള ചിന്ത. പക്ഷേ സ്റ്റുഡന്റ്സ് ക്ലബ്ബിന്റെ വോളിബോൾ കോർട്ടിനടുത്തെത്തിയാൽ എല്ലാ തീരുമാനങ്ങളും മാറിപ്പോകും. വീട്ടിലേക്കുള്ള യാത്ര അവിടെ ഒരു താൽക്കാലിക വിരാമമിടും.</p>
+<p>പുസ്തകപ്പെട്ടിയുമായി ഞാനും കൂട്ടുകാരും കോർട്ടിനരികിലേക്ക് ഓടിച്ചെല്ലും. അവിടെ നാട്ടിലെ യുവാക്കളും ചേട്ടന്മാരും വിയർപ്പൊഴുക്കി കളിച്ചുകൊണ്ടിരിക്കും.</p>
+<p>പൊടിപാറുന്ന ചുവന്ന മണ്ണിൽ അവരുടെ ഓരോ ചാട്ടവും ഓരോ സ്മാഷും ഞങ്ങൾക്ക് അത്ഭുതക്കാഴ്ചകളായിരുന്നു.</p>
+<p>പന്ത് ആകാശത്തേക്ക് ഉയരുമ്പോൾ ഞങ്ങളുടെ കണ്ണുകളും അതിനൊപ്പം ഉയരും.</p>
+<p>സർവീസ് വരുമ്പോൾ ശ്വാസമടക്കി നോക്കും.</p>
+<p>ഒരു ശക്തമായ സ്മാഷ് മണ്ണിൽ പതിക്കുമ്പോൾ ഞങ്ങളുടെ ഹൃദയവും ഒന്ന് പിടയും.</p>
+<p>കളിക്കാരെക്കാൾ ആവേശം ചിലപ്പോൾ കോർട്ടിന് പുറത്തുനിന്ന് കളി കണ്ടിരുന്ന ഞങ്ങൾക്കായിരുന്നു. പന്തിനൊപ്പം മനസ്സും പറന്നുയരും. കോർട്ടിലെ കളിക്കനുസരിച്ച് അറിയാതെ ഞങ്ങളുടെ കൈകാലുകളും ചലിക്കും.</p>
+<p>അങ്ങനെ കളിയിൽ ലയിച്ചുനിൽക്കുമ്പോഴായിരിക്കും പന്ത് കോർട്ടിന് പുറത്തേക്ക് തെറിച്ചുവരിക.</p>
+<p>അതായിരുന്നു ഞങ്ങളുടെ സമയം.</p>
+<p>കോർട്ടിൽ കളിക്കാനുള്ള പ്രായമോ കഴിവോ ഞങ്ങൾക്കുണ്ടായിരുന്നില്ല.</p>
+<p>പക്ഷേ പുറത്തേക്ക് പോയ പന്ത് ആദ്യം പിടിച്ചുകൊണ്ടുവരുന്നതിൽ ഞങ്ങൾക്കിടയിൽ വലിയ മത്സരം ഉണ്ടായിരുന്നു.</p>
+<p>ആരാണ് ആദ്യം പന്ത് പിടിക്കുക?</p>
+<p>ആരാണ് അത് വേഗത്തിൽ കോർട്ടിലേക്ക് എറിഞ്ഞുകൊടുക്കുക?</p>
+<p>ആ ചെറിയ കാര്യത്തിനുപോലും ഹൃദയം ആവേശംകൊണ്ട് നിറയും.</p>
+<p>ഒരിക്കൽ പന്ത് കൈയിൽ കിട്ടി കോർട്ടിലേക്ക് എറിഞ്ഞുകൊടുത്താൽ അന്ന് എന്തോ വലിയൊരു കാര്യം ചെയ്തെന്ന അഭിമാനമായിരുന്നു. പന്ത് വീണ്ടും കളിക്കാരുടെ കൈകളിലെത്തുമ്പോൾ മുഖത്ത് വിരിയുന്ന ആ ചെറിയ വിജയച്ചിരി ഇന്നും മനസ്സിൽ തെളിഞ്ഞുനിൽക്കുന്നു.</p>
+<p>അന്ന് വോളിബോളിന്റെ നിയമങ്ങൾ പോലും ഞങ്ങൾക്ക് അറിയില്ലായിരുന്നു. പോയിന്റ് എങ്ങനെ കിട്ടുന്നു എന്നറിയേണ്ടതില്ലായിരുന്നു.</p>
+<p>ആരാണ് ജയിച്ചതെന്നോ തോറ്റതെന്നോ അറിയാൻ താൽപര്യവുമുണ്ടായിരുന്നില്ല.</p>
+<p>പ്രധാനമായിരുന്നത് ആ കോർട്ടിനരികിൽ നിൽക്കുക,</p>
+<p>പന്ത് വായുവിലൂടെ പായുന്നത് നോക്കുക,</p>
+<p>അതിന്റെ ശബ്ദം കേൾക്കുക,</p>
+<p>പിന്നെ പുറത്തേക്ക് തെറിച്ചുവരുന്ന പന്തിന്റെ പിന്നാലെ ഓടുക എന്നതായിരുന്നു.</p>
+<p>ഇന്ന് വർഷങ്ങൾക്കിപ്പുറം ആ ദിവസങ്ങളെ ഓർക്കുമ്പോൾ മനസ്സിലാകുന്നു —</p>
+<p>എന്റെ ബാല്യത്തിലെ ഏറ്റവും മനോഹരമായ സന്തോഷങ്ങളിൽ ഒന്നായിരുന്നു ആ കോർട്ടിനരികിൽ ചെലവഴിച്ച ആ സായാഹ്നങ്ങൾ.</p>
+<hr>
+<p>ചമ്മന്നൂർ സ്റ്റുഡന്റ്സ് ആർട്സ് ആൻഡ് സ്പോർട്സ് ക്ലബ്ബിന്റെ നാൾവഴികൾ പറയുമ്പോൾ വോളിബോളിനെ ഒഴിവാക്കാനാവില്ല.</p>
+<p>ആദ്യകാലം മുതൽ തന്നെ വോളിബോൾ ക്ലബ്ബിന്റെ ഹൃദയമിടിപ്പായിരുന്നു. ഫുട്ബോളിനൊപ്പമോ അതിനേക്കാൾ കൂടുതലോ ജനഹൃദയങ്ങളിൽ ഇടം നേടിയ കളിയായിരുന്നു വോളിബോൾ.</p>
+<p>ക്രിക്കറ്റ് നമ്മുടെ നാട്ടിൽ എത്തുന്നതിന് വളരെ മുമ്പേ തന്നെ വോളിബോൾ ചമ്മന്നൂരിന്റെ സായാഹ്നങ്ങളെ സ്വന്തമാക്കിയിരുന്നു.</p>
+<p>എന്റെ ഓർമ്മയിലെ ആദ്യത്തെ കോർട്ട് ബിക്കിരിക്കയുടെ വീടിന്റെയും എ.പി. അബു മാസ്റ്ററുടെ വീടിന്റെയും പിൻവശത്തായിരുന്നു.</p>
+<p>ഇന്ന് കാണുന്ന പല വീടുകളും അന്ന് അവിടെയുണ്ടായിരുന്നില്ല. ഒരു ചെറിയ ഡിസ്പെൻസറി കെട്ടിടം പോലെയുള്ള എന്തോ ഒന്നായിരുന്നു ആ പ്രദേശത്തിന്റെ അടയാളമായി ഓർമ്മയിൽ ബാക്കിയുള്ളത്.</p>
+<p>വൈകുന്നേരമാകുമ്പോൾ ആ സ്ഥലം പതിയെ ഉണരും</p>
+<p>കളിക്കാർ എത്തും. കുട്ടികൾ ഓടിയെത്തും.</p>
+<p>നാട്ടുകാർ ചുറ്റും കൂടും. സംസാരങ്ങളും ചിരികളും ആരവങ്ങളും നിറയും.</p>
+<p>അങ്ങനെ ഒരു സാധാരണ മണ്ണിൻതുണ്ട് കുറച്ചുസമയത്തിനുള്ളിൽ ഒരു ഉത്സവവേദിയായി മാറും.</p>
+<p>അവിടെ ഒരു നാടിന്റെ കൂട്ടായ്മയുണ്ടായിരുന്നു. പ്രായഭേദമില്ലാതെ ആളുകളെ ഒരുമിച്ചുകൂട്ടുന്ന ഒരു ശക്തിയുണ്ടായിരുന്നു.</p>
+<p>സായാഹ്നങ്ങളുടെ സന്തോഷം ആ കോർട്ടിലും ആ കളിയിലും ആ കൂട്ടായ്മയിലുമായിരുന്നു.</p>
+<p>വർഷങ്ങൾ പിന്നിട്ടിട്ടും ആ മണ്ണിന്റെ മണവും,</p>
+<p>പന്ത് കൈയിൽ തട്ടുന്ന ശബ്ദവും,</p>
+<p>വിജയത്തിന്റെ ആവേശത്തിൽ ഉയർന്ന ആരവങ്ങളും മനസ്സിൽ മായാതെ നിൽക്കുന്നു.</p>
+<p>കാലങ്ങൾക്ക് ശേഷം കോർട്ട് പള്ളിക്കു സമീപത്തേക്ക് മാറി. ഇന്ന് അസീസ് മാസ്റ്ററുടെ വീട് നിൽക്കുന്ന പ്രദേശം അന്ന് ചമ്മന്നൂരിന്റെ കായികഹൃദയമായിരുന്നു.</p>
+<p>അവിടെ നടന്ന ടൂർണമെന്റുകൾ ഇന്നും മനസ്സിൽ തെളിഞ്ഞുനിൽക്കുന്നു.</p>
+<p>അറക്കൽ കുഞ്ഞുമൊയ്തുക്ക റഫറിയായി കളി നിയന്ത്രിക്കും.</p>
+<p>പുന്നയൂർക്കുളം യൂത്ത്‌സ്, കാട്ടകാമ്പാൽ ചലഞ്ചേഴ്‌സ്, സ്റ്റുഡന്റ്സ് ക്ലബ് തുടങ്ങിയ ടീമുകൾ തങ്ങളുടെ ജേഴ്സി അണിഞ്ഞ് കളിക്കളത്തിലിറങ്ങും.</p>
+<p>മത്സരം തുടങ്ങുന്നതിന് മണിക്കൂറുകൾ മുമ്പേ ആളുകൾ എത്തിത്തുടങ്ങും.</p>
+<p>മൈക്ക് സെറ്റ് മാധവേട്ടൻ തന്റെ റെക്കോർഡ് പ്ലെയറിൽ വലിയ കറുത്ത ഡിസ്ക് വെച്ച് പാട്ടുകൾ കേൾപ്പിക്കും.</p>
+<p>സമീപത്തെ തെങ്ങിൽ കെട്ടിയ കോളാമ്പിയിലൂടെ ഒഴുകിയെത്തുന്ന ആ ഗാനങ്ങൾ സായാഹ്നക്കാറ്റിനൊപ്പം ഗ്രാമമാകെ പടരും.</p>
+<p>കളി തുടങ്ങുന്നതിന് മുമ്പുള്ള ആ സംഗീതം ഇന്നും ചെവികളിൽ മുഴങ്ങുന്നതുപോലെ തോന്നുന്നു. ആ റെക്കോർഡ് പ്ലെയറിന്റെ അത്ഭുതം നോക്കി നിന്നിരുന്ന കുട്ടികളായിരുന്നു ഞങ്ങൾ.</p>
+<p>കളി തുടങ്ങിയാൽ പാട്ട് നിലക്കും. പിന്നെ കേൾക്കുക റഫറിയുടെ വിസിലും, കളിക്കളത്തിലെ ആരവവും, അനൗൺസ്മെന്റുകളും മാത്രം.</p>
+<p>ഇതേ സ്ഥലത്തായിരുന്നു സ്റ്റുഡന്റ്സ് ക്ലബ്ബ് "സമന്വയം" എന്ന നാടകം അരങ്ങിലെത്തിച്ചത്.</p>
+<p>ബീവി അസൂറയുടെ കഥാപ്രസംഗവും ചൈതന്യ ക്ലബ്ബിന്റെ "അപശ്രുതി" എന്ന നാടകവും ഈ മണ്ണ് കണ്ടിട്ടുണ്ട്.</p>
+<p>അത് ഒരു കോർട്ട് മാത്രമായിരുന്നില്ല. ഒരു തലമുറയുടെ സാംസ്കാരിക വേദിയായിരുന്നു.</p>
+<p>സ്റ്റുഡന്റ്സ് ക്ലബ്ബിന്റെ ആദ്യകാല ടീമിനെ ഓർക്കുമ്പോൾ മനസ്സിലേക്ക് ആദ്യം കടന്നുവരുന്നത് ചില മുഖങ്ങളാണ്.</p>
+<p>ഊക്കയിൽ ഫാറൂക്ക്ക്ക, കാദർക്ക, സൈനുദ്ധീൻക്ക, മൊട്ടിക്ക, ഉമ്മർക്ക, ടി.കെ. സലീമിക്ക, വലിയകത്ത് ജമാൽക്ക, ഹക്കീമിക്ക, നാസർക്ക, മാലിക്ക, പോലീസ് ജമാൽക്ക, പ്രതാപൻ, മനോജ്, ഹമ്മദ്ക്ക, മുഹമ്മദാലിക്ക, ഹുസൈനിക്ക, ലിയാക്കത്തലിക്ക, മുസ്തഫ, റഷീദ്, വാപൂസ്, ലത്തീഫ്ക്ക, അഷ്റഫ്ക്ക...ബഷീർ</p>
+<p>ക്ലബ്ബിന്റെ ജേഴ്സി അണിഞ്ഞ് ചമ്മന്നൂരിനുവേണ്ടി വിയർപ്പൊഴുക്കിയ അനേകം കളിക്കാർ വേറെയുമുണ്ടായിരുന്നു.</p>
+<p>അവർ ദൂരദേശങ്ങളിൽ ക്ലബ്ബിനുവേണ്ടി മൈമറന്ന് കളിച്ചു. സ്റ്റുഡന്റ്സ് ക്ലബ്ബിന്റെ അകത്തളങ്ങൾ ട്രോഫികൾ കൊണ്ട് നിറച്ചു.</p>
+<p>എല്ലാവരുടെയും പേരുകൾ ഓർമ്മയിൽ ഇല്ലെങ്കിലും അവർ നേടിയ വിജയങ്ങളും അവർ പകർന്ന ആത്മവിശ്വാസവും ഇന്നും ചമ്മന്നൂരിന്റെ ഓർമ്മകളിൽ ജീവിക്കുന്നു.</p>
+<p>കാലം മുന്നോട്ടുപോയി. കളിക്കാരും മാറി. മദ്റസയുടെ പിന്നിലേക്കും പിന്നീട് ചമ്മന്നൂർ സെന്ററിലേക്കും കോർട്ടുകൾ സ്ഥലംമാറി. എന്നാൽ ചമ്മന്നൂരിന്റെ വോളിബോളിനോടുള്ള സ്നേഹം മാത്രം ഒരിക്കലും മാറിയില്ല.</p>
+<p>അര നൂറ്റാണ്ടിനു മുമ്പ് വിതച്ച ആ വിത്ത് ഇന്നും പച്ചപിടിച്ചു നിൽക്കുന്നു.</p>
+<p>അമൽ സ്കൂളിന്റെ ഗ്രൗണ്ടിൽ ഇന്നും അതിന്റെ തുടർച്ചയുടെ ഹൃദയമിടിപ്പ് കേൾക്കാം.</p>
+<p>കാലം നമ്മോടും കളിച്ചു.</p>
+<p>കളിക്കളത്തിലെ പലരും നമ്മോടു വിടപറഞ്ഞു. ഇന്ന് പലരും നമ്മോടൊപ്പമില്ല.</p>
+<p>എന്നാൽ അവർ കളിച്ച മണ്ണ് ഇന്നുമുണ്ട്.</p>
+<p>അവർ ഉയർത്തിയ പന്തുകളുടെ ഓർമ്മ ഇന്നുമുണ്ട്.</p>
+<p>അവർ പങ്കുവെച്ച സൗഹൃദം ഇന്നുമുണ്ട്.</p>
+<p>അതുകൊണ്ടുതന്നെ വോളിബോൾ ഇന്നും ചമ്മന്നൂരിൽ ഒരു കളി മാത്രമല്ല.</p>
+<p>ഒരു വികാരമാണ്.</p>
+<p>ഒരു പാരമ്പര്യമാണ്.</p>
+<p>ഒരു തലമുറ മറ്റൊരു തലമുറയ്ക്ക് കൈമാറിയ സ്നേഹത്തിന്റെ അടയാളമാണ്.</p>
+<p>പ്രിയപ്പെട്ട "പോലീസ് ജമാൽക്ക"യുടെ സ്മരണ നിലനിർത്തി വർഷംതോറും നമ്മുടെ നാട് സംഘടിപ്പിക്കുന്ന ടൂർണമെന്റ്, നമ്മുടെ പാരമ്പര്യത്തിന്റെയും സൗഹൃദത്തിന്റെയും കൂട്ടായ്മയുടെയും തുടർച്ചയാണ്.</p>
+<p>കളിക്കാർ മാറാം...</p>
+<p>കാലം മാറാം...</p>
+<p>പക്ഷേ നമ്മുടെ നാടിന്റെ ഹൃദയത്തിൽ ഇടം നേടിയ വോളിബോൾ ഒരിക്കലും അവസാനിക്കില്ല.</p>
+<p>ചമ്മന്നൂരിന്റെ മണ്ണിൽ ഇന്നും അതിന്റെ ഹൃദയമിടിപ്പ് കേൾക്കാം.</p>
+<p>നമ്മുടെ എല്ലാവരുടെയും സ്നേഹവും ആദരവും നേടിയ, ക്ലബ്ബിന്റെയും നാടിന്റെയും അഭിമാനവും ആവേശവുമായിരുന്ന</p>
+<p>പ്രിയപ്പെട്ട "പോലീസ് ജമാൽക്ക"യുടെ സ്മരണയ്ക്കു മുന്നിൽ</p>
+<p>ഈ ഓർമ്മക്കുറിപ്പ് വിനയപൂർവ്വം സമർപ്പിക്കുന്നു</p>
+      </template>
+    </article>
+
+    <!-- ===== STORY 3: മണ്ടൻ പട്ടവുമായി തുടങ്ങിയ നഴ്സറി കാലം ===== -->
+    <article class="vb-card">
+      <div class="vb-pic">
+        <svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="st3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd0dd"/><stop offset="1" stop-color="#fdf0c8"/></linearGradient></defs><rect width="200" height="240" fill="url(#st3)"/><rect y="180" width="200" height="60" fill="#c99455"/><path d="M22 96L100 48L178 96Z" fill="#a4472d"/><rect x="36" y="94" width="128" height="88" fill="#f3e6c8"/><rect x="84" y="124" width="32" height="58" fill="#5b3720"/><path d="M48 116h24v26H48zM128 116h24v26h-24z" fill="#4a3020"/><g transform="translate(52 188)"><rect width="62" height="42" rx="4" fill="#2f2f33" stroke="#a9773f" stroke-width="6"/><text x="31" y="29" text-anchor="middle" font-size="22" fill="#fff">അ ആ</text></g><circle cx="150" cy="190" r="12" fill="#a86d47"/><path d="M138 187Q140 173 154 176Q164 180 162 188Q150 180 138 187Z" fill="#1d130c"/><path d="M136 230L140 204Q150 198 160 204L164 230Z" fill="#2f5aa0"/></svg>
+        <!-- THUMBNAIL 3: put your photo's file name in src -->
+        <img src="story3.jpg" alt="മണ്ടൻ പട്ടവുമായി തുടങ്ങിയ നഴ്സറി കാലം" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="vb-info">
+        <span class="vb-tag">ബാല്യം</span>
+        <h3>മണ്ടൻ പട്ടവുമായി തുടങ്ങിയ നഴ്സറി കാലം</h3>
+        <button type="button" class="vb-more" aria-expanded="false">കൂടുതൽ വായിക്കൂ</button>
+      </div>
+      <!-- STORY 3 TEXT: one <p>...</p> for each paragraph -->
+      <template>
+<p>ഈ കഥ ഉടൻ ഇവിടെ ചേർക്കും.</p>
+      </template>
+    </article>
+
+    <!-- ===== STORY 4: ജയ സൈക്കിൾ വർക്സ് ===== -->
+    <article class="vb-card">
+      <div class="vb-pic">
+        <svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="st4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c98b"/><stop offset="1" stop-color="#fdeccc"/></linearGradient></defs><rect width="200" height="240" fill="url(#st4)"/><rect y="184" width="200" height="56" fill="#b97a45"/><rect x="18" y="70" width="164" height="114" fill="#cfe0e3"/><path d="M8 72L30 40H170L192 72Z" fill="#9c5434"/><rect x="28" y="78" width="144" height="28" rx="3" fill="#2f6b52"/><text x="100" y="97" text-anchor="middle" font-size="14" font-weight="800" fill="#fff6dc">ജയ സൈക്കിൾ വർക്സ്</text><rect x="38" y="116" width="124" height="68" fill="#4a3020"/><g fill="none" stroke="#1f1a16" stroke-width="5"><circle cx="58" cy="196" r="28"/><circle cx="142" cy="196" r="28"/></g><path d="M58 196L88 160H130L142 196M88 160L104 196H58M104 196L130 160L124 146H138M88 160L84 150H96" fill="none" stroke="#b3271c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <!-- THUMBNAIL 4: put your photo's file name in src -->
+        <img src="story4.jpg" alt="ജയ സൈക്കിൾ വർക്സ്" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="vb-info">
+        <span class="vb-tag">നാട്ടുകട</span>
+        <h3>ജയ സൈക്കിൾ വർക്സ്</h3>
+        <button type="button" class="vb-more" aria-expanded="false">കൂടുതൽ വായിക്കൂ</button>
+      </div>
+      <!-- STORY 4 TEXT: one <p>...</p> for each paragraph -->
+      <template>
+<p>ഈ കഥ ഉടൻ ഇവിടെ ചേർക്കും.</p>
+      </template>
+    </article>
+
+    <!-- ===== STORY 5: ചമ്മന്നൂർ അങ്ങാടിയുടെ പഴയ മുഖം ===== -->
+    <article class="vb-card">
+      <div class="vb-pic">
+        <svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="st5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9cfe0"/><stop offset="1" stop-color="#f7e5bd"/></linearGradient></defs><rect width="200" height="240" fill="url(#st5)"/><circle cx="160" cy="40" r="18" fill="#ffd76a"/><rect y="184" width="200" height="56" fill="#b97a45"/><g transform="translate(4 0)"><rect y="112" width="60" height="72" fill="#f3e6c8"/><path d="M-4 114L8 86H52L64 114Z" fill="#a4472d"/><rect x="8" y="132" width="44" height="34" fill="#4a3020"/><rect x="4" y="164" width="52" height="7" fill="#7b4b2a"/><g fill="#e2b93b"><circle cx="18" cy="158" r="5"/><circle cx="30" cy="158" r="5"/><circle cx="42" cy="158" r="5"/></g></g><g transform="translate(70 0)"><rect y="112" width="60" height="72" fill="#d9e3c5"/><path d="M-4 114L8 86H52L64 114Z" fill="#8a5a2a"/><rect x="8" y="132" width="44" height="34" fill="#4a3020"/><rect x="4" y="164" width="52" height="7" fill="#7b4b2a"/><g fill="#e2b93b"><circle cx="18" cy="158" r="5"/><circle cx="30" cy="158" r="5"/><circle cx="42" cy="158" r="5"/></g></g><g transform="translate(136 0)"><rect y="112" width="60" height="72" fill="#f0d3c0"/><path d="M-4 114L8 86H52L64 114Z" fill="#9c3f28"/><rect x="8" y="132" width="44" height="34" fill="#4a3020"/><rect x="4" y="164" width="52" height="7" fill="#7b4b2a"/><g fill="#e2b93b"><circle cx="18" cy="158" r="5"/><circle cx="30" cy="158" r="5"/><circle cx="42" cy="158" r="5"/></g></g><g fill="#6b4a2b"><circle cx="66" cy="196" r="9"/><path d="M55 232L58 210Q66 204 74 210L77 232Z"/><circle cx="130" cy="202" r="8"/><path d="M120 234L123 214Q130 209 137 214L140 234Z"/></g></svg>
+        <!-- THUMBNAIL 5: put your photo's file name in src -->
+        <img src="story5.jpg" alt="ചമ്മന്നൂർ അങ്ങാടിയുടെ പഴയ മുഖം" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="vb-info">
+        <span class="vb-tag">അങ്ങാടി</span>
+        <h3>ചമ്മന്നൂർ അങ്ങാടിയുടെ പഴയ മുഖം</h3>
+        <button type="button" class="vb-more" aria-expanded="false">കൂടുതൽ വായിക്കൂ</button>
+      </div>
+      <!-- STORY 5 TEXT: one <p>...</p> for each paragraph -->
+      <template>
+<p>ഈ കഥ ഉടൻ ഇവിടെ ചേർക്കും.</p>
+      </template>
+    </article>
+
+      <div class="vb-panel" id="vbPanel" hidden>
+        <div class="vb-panel-head"><h3 id="vbPanelTitle" tabindex="-1"></h3><button type="button" id="vbClose" aria-label="അടയ്ക്കുക">×</button></div>
+        <div class="vb-text" id="vbText"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#volleyball{padding:80px 3vw;background:linear-gradient(180deg,#fff,#fbf5ea)}
+.vb-inner{max-width:1240px;margin:0 auto;text-align:center}
+.vb-kicker{color:#b24e2c;font-weight:700;font-size:.9rem}
+#volleyball h2{margin:0 auto 34px;font-size:clamp(1.6rem,4vw,2.8rem)}
+#volleyball h2 span{color:#b24e2c}
+.vb-grid{--gap:18px;--cols:5;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap);text-align:left}
+.vb-card{flex:0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));min-width:0;display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;cursor:pointer;box-shadow:0 8px 28px rgba(60,40,20,.1);border:2px solid transparent;transition:transform .3s,box-shadow .3s,border-color .3s}
+.vb-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(60,40,20,.18)}
+.vb-card.open{border-color:#b24e2c}
+.vb-pic{position:relative;aspect-ratio:5/6;overflow:hidden}
+.vb-pic svg,.vb-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.vb-card:hover .vb-pic svg,.vb-card:hover .vb-pic img{transform:scale(1.06)}
+.vb-info{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px}
+.vb-tag{font-size:.72rem;font-weight:700;color:#2f8f6b}
+.vb-card h3{font-family:'Noto Serif Malayalam',serif;font-size:1.05rem;line-height:1.5;font-weight:700;overflow-wrap:anywhere}
+.vb-more{margin-top:auto;border:0;border-radius:99px;padding:6px 14px;background:#201d17;color:#fff;font:700 .78rem/1.5 'Noto Sans Malayalam',sans-serif;cursor:pointer}
+.vb-card.open .vb-more{background:#b24e2c}
+.vb-panel{flex:0 0 100%;min-width:0;background:#fff;border-radius:22px;border-top:5px solid #b24e2c;box-shadow:0 14px 40px rgba(60,40,20,.14);padding:26px clamp(18px,4vw,48px) 34px;scroll-margin-top:90px;animation:vbIn .35s ease both}
+.vb-panel[hidden]{display:none}
+.vb-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.vb-panel h3{font-family:'Noto Serif Malayalam',serif;font-size:clamp(1.25rem,3vw,1.7rem);line-height:1.5;outline:none}
+#vbClose{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid #eee8d6;background:#fff;font-size:1.3rem;line-height:1;cursor:pointer;color:#201d17}
+.vb-text{max-width:68ch;color:#3f3a2e;font-size:1rem;line-height:1.95}
+.vb-text p+p{margin-top:10px}
+.vb-text hr{border:0;border-top:2px solid #eee8d6;margin:22px 0}
+@keyframes vbIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@media (max-width:1100px){.vb-grid{--gap:12px}.vb-info{padding:10px}.vb-card h3{font-size:.9rem}}
+/* phones: 3 in a row */
+@media (max-width:768px){
+  #volleyball{padding:54px 10px}
+  .vb-grid{--gap:8px;--cols:3}
+  .vb-card{border-radius:14px}
+  .vb-info{padding:8px 7px 10px;gap:3px;align-items:stretch}
+  .vb-tag{font-size:.62rem}
+  .vb-card h3{font-size:.75rem;line-height:1.55}
+  .vb-more{padding:5px 2px;font-size:.62rem}
+}
+</style>
+
+<script>
+(() => {
+  const grid = document.getElementById('vbGrid');
+  if (!grid) return;
+  const cards = [...grid.querySelectorAll('.vb-card')];
+  const panel = document.getElementById('vbPanel');
+  const title = document.getElementById('vbPanelTitle');
+  const text = document.getElementById('vbText');
+  let current = -1;
+
+  // put the story panel under the row that holds the chosen card
+  function place() {
+    if (current < 0) return;
+    const cols = parseInt(getComputedStyle(grid).getPropertyValue('--cols'), 10) || 5;
+    const end = Math.min(cards.length, (Math.floor(current / cols) + 1) * cols) - 1;
+    if (cards[end].nextElementSibling !== panel) cards[end].after(panel);
+  }
+  function mark() {
+    cards.forEach((c, i) => {
+      const open = i === current, b = c.querySelector('.vb-more');
+      c.classList.toggle('open', open);
+      b.setAttribute('aria-expanded', open);
+      b.textContent = open ? 'അടയ്ക്കൂ' : 'കൂടുതൽ വായിക്കൂ';
+    });
+  }
+  function close() {
+    const card = cards[current];
+    current = -1; panel.hidden = true; mark();
+    if (card) card.querySelector('.vb-more').focus({ preventScroll: true });
+  }
+  cards.forEach((card, i) => card.addEventListener('click', () => {
+    if (current === i) return close();
+    current = i;
+    title.textContent = card.querySelector('h3').textContent;
+    text.replaceChildren(card.querySelector('template').content.cloneNode(true));
+    panel.hidden = false;
+    place(); mark();
+    title.focus({ preventScroll: true });
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }));
+  document.getElementById('vbClose').addEventListener('click', close);
+  addEventListener('resize', place);
+})();
+</script>
+<!-- ============ END OLD MEMORIES ============ -->
+
+<!-- ============ MEC7 ============ -->
 <!-- Photo: save mec7.jpg beside this page to replace the drawing. The button opens mec7.html. -->
 <section id="mec7" aria-labelledby="mc-title">
   <div class="mc-card">
@@ -1374,6 +1543,1001 @@
 }
 </style>
 <!-- ============ END MEC7 ============ -->
+
+<!-- STORIES -->
+<section id="writing">
+  <div class="inner">
+    <div class="head">
+      <div class="reveal left"><p class="tag">നാട്ടുകാരിൽ നിന്ന്</p><h2>ചമ്മന്നൂരിന്റെ <span class="grad">കഥകൾ</span></h2></div>
+      <span class="note reveal">ശബ്ദങ്ങൾ · ഓർമ്മകൾ · കവിതകൾ</span>
+    </div>
+
+    <div class="story-grid">
+      <article class="story-card featured reveal" style="--c:#b24e2c">
+        <div class="story-meta"><span class="story-type">ഓർമ്മ</span><span class="story-year">2026</span></div>
+        <h3>പൂരം പുലർച്ചെ തുടങ്ങിയ കാലം</h3>
+        <p class="story-by"><strong>രാമൻ നായർ</strong><span>·</span>ചമ്മന്നൂർ</p>
+        <div class="story-content">
+          <p>ഘോഷയാത്ര കാണുന്നതിനും മുമ്പേ ചെണ്ടയുടെ ശബ്ദം ഞാൻ കേൾക്കുമായിരുന്നു. അക്കാലത്ത് ഗ്രാമം മുഴുവൻ ഒരുമിച്ചാണ് ഉണർന്നിരുന്നത്. ചെറിയ വിളക്കുകളുമേന്തി എല്ലാ ദിക്കിൽ നിന്നും ആളുകൾ നടന്നെത്തും, അന്നത്തെ ആഘോഷങ്ങളെക്കുറിച്ച് വർത്തമാനം പറഞ്ഞുകൊണ്ട്...</p>
+          <div class="story-extra"><div>
+            <p>പഴയ കുളക്കരയിലായിരുന്നു എല്ലാവരും ഒത്തുകൂടിയിരുന്നത്. കുട്ടികൾ തിരക്കിനു മുകളിലൂടെ കാണാൻ കരയുടെ അരികിൽ ഇടം പിടിക്കും; മുതിർന്നവർ മരച്ചുവട്ടിലെ പതിവ് സ്ഥലങ്ങളിലും.</p>
+            <p>വാഹനങ്ങൾ കുറവായിരുന്നു, ഉച്ചഭാഷിണികളും കുറവ്, ഒരുപക്ഷേ ശ്രദ്ധ തെറ്റിക്കുന്ന കാര്യങ്ങളും കുറവ്. എങ്കിലും ആ പ്രഭാതത്തിന് എന്തോ ഒരു വലിപ്പമുണ്ടായിരുന്നു.</p>
+            <p>ഇന്നും ദൂരെ നിന്ന് ആദ്യത്തെ ചെണ്ടമേളം കേൾക്കുമ്പോൾ ഞാൻ ആ പ്രഭാതങ്ങളിലേക്ക് മടങ്ങിപ്പോകും. ഗ്രാമം മാറി, പക്ഷേ ആ ശബ്ദം മാറിയിട്ടില്ല.</p>
+          </div></div>
+        </div>
+        <button class="expand-story" type="button" aria-expanded="false"><span>പൂർണ്ണ കഥ വായിക്കൂ</span><span class="expand-icon">+</span></button>
+      </article>
+
+      <article class="story-card reveal" style="--c:#2f8f6b">
+        <div class="story-meta"><span class="story-type">ഗ്രാമകഥ</span><span class="story-year">2026</span></div>
+        <h3>വീടിനടുത്തെ അവസാനത്തെ നെൽപ്പാടം</h3>
+        <p class="story-by"><strong>ലീല കൃഷ്ണൻ</strong><span>·</span>ചമ്മന്നൂർ</p>
+        <div class="story-content">
+          <p>ആദ്യമഴ പെയ്താൽ എല്ലായിടത്തും വെള്ളം നിറയുമായിരുന്നു. പാടം എപ്പോൾ ഒരുങ്ങുമെന്ന് എന്റെ അമ്മയ്ക്ക് കൃത്യമായി അറിയാമായിരുന്നു; മണ്ണിന്റെ നിറം നോക്കി ആ വർഷം വിളവ് നന്നാകുമോ എന്ന് അച്ഛനും പറയുമായിരുന്നു.</p>
+          <div class="story-extra"><div>
+            <p>ഇന്ന് ആ പാടത്തിന്റെ ഭൂരിഭാഗവും വീടുകളായി മാറി. വീടിനു പിന്നിൽ ഒരു ചെറിയ കണ്ടം ഇപ്പോഴും ഞങ്ങൾക്കുണ്ട്, എല്ലാ വർഷവും അതിൽ കൃഷിയിറക്കാൻ ഞങ്ങൾ ശ്രമിക്കും.</p>
+            <p>അധികമൊന്നുമില്ല, പക്ഷേ പച്ചനാമ്പുകൾ തലനീട്ടുമ്പോൾ ഞാൻ ഓർക്കുന്ന ചമ്മന്നൂരായി ആ സ്ഥലം തോന്നും.</p>
+          </div></div>
+        </div>
+        <button class="expand-story" type="button" aria-expanded="false"><span>പൂർണ്ണ കഥ വായിക്കൂ</span><span class="expand-icon">+</span></button>
+      </article>
+
+      <article class="story-card poem-card reveal" style="--c:#7c5cff">
+        <div class="story-meta"><span class="story-type">കവിത</span><span class="story-year">2026</span></div>
+        <h3>മഴയ്ക്കു ശേഷം എന്റെ ഗ്രാമം</h3>
+        <p class="story-by"><strong>അനിത മേനോൻ</strong><span>·</span>ചമ്മന്നൂർ</p>
+        <div class="poem">
+          <p>മഴയ്ക്കു ശേഷം<br>തോട് ആകാശത്തെ ഓർത്തെടുക്കുന്നു.<br>തെങ്ങോലകൾ മന്ത്രിക്കുന്നു<br>ശാന്തമായ വഴിക്കു മുകളിൽ.</p>
+          <div class="story-extra"><div>
+            <p>എവിടെയോ ഒരു സൈക്കിൾ കടന്നുപോകുന്നു,<br>ഒരു കെറ്റിൽ പാടിത്തുടങ്ങുന്നു,<br>ഗ്രാമം പതുക്കെ<br>നനഞ്ഞ പച്ചക്കണ്ണുകൾ തുറക്കുന്നു.</p>
+          </div></div>
+        </div>
+        <button class="expand-story" type="button" aria-expanded="false"><span>പൂർണ്ണ കവിത വായിക്കൂ</span><span class="expand-icon">+</span></button>
+      </article>
+
+      <article class="story-card reveal" style="--c:#00a6b8">
+        <div class="story-meta"><span class="story-type">ഓർമ്മ</span><span class="story-year">2025</span></div>
+        <h3>ഓടിട്ട മേൽക്കൂരയ്ക്കു കീഴിലെ സ്കൂൾ</h3>
+        <p class="story-by"><strong>ജോസഫ് മാത്യു</strong><span>·</span>ചമ്മന്നൂർ</p>
+        <div class="story-content">
+          <p>ഞങ്ങളുടെ ക്ലാസ്സ്മുറിയിൽ രണ്ടു ജനലുകളും മൂന്ന് നീണ്ട ബെഞ്ചുകളും, ഒരിക്കലും പൂർണ്ണമായി കറുക്കാത്ത ഒരു ബ്ലാക്ക്ബോർഡും ഉണ്ടായിരുന്നു. അന്ന് ചൂടിനെക്കുറിച്ച് ഞങ്ങൾ പരാതി പറഞ്ഞു. ഇപ്പോൾ, വിചിത്രമെന്നു പറയട്ടെ, എനിക്കതിനെ മിസ്സ് ചെയ്യുന്നു.</p>
+          <div class="story-extra"><div>
+            <p>ഓരോ തലമുറയും ആ പഴയ കെട്ടിടത്തിൽ എന്തെങ്കിലുമൊന്ന് അവശേഷിപ്പിക്കുന്നതായി തോന്നും. ബെഞ്ചുകളിൽ കോറിയിട്ട പേരുകൾ, ചുവരുകളിലെ ഫോട്ടോകൾ, പഴയ കൂട്ടുകാർ കണ്ടുമുട്ടുമ്പോഴെല്ലാം തിരികെയെത്തുന്ന ഓർമ്മകൾ.</p>
+          </div></div>
+        </div>
+        <button class="expand-story" type="button" aria-expanded="false"><span>പൂർണ്ണ കഥ വായിക്കൂ</span><span class="expand-icon">+</span></button>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- VOICES -->
+<section id="voices">
+  <div class="inner">
+    <div class="head">
+      <div class="reveal right"><p class="tag">വാമൊഴി ചരിത്രം</p><h2>നമ്മുടെ <span class="grad">മുതിർന്നവർ</span> പറയുന്നു</h2></div>
+    </div>
+    <div class="voice reveal">
+      <span class="qm">“</span>
+      <div>
+        <blockquote>ഞങ്ങളുടെ കാലത്ത് വൈകുന്നേരം വൈകുംവരെ വൈദ്യുതി ഇല്ലായിരുന്നു. മണ്ണെണ്ണ വിളക്കിന്റെ വെളിച്ചത്തിലാണ് ഞങ്ങൾ പഠിച്ചത്, എന്നിട്ടും ഞങ്ങളുടെ വീട്ടിൽ ആരും പരീക്ഷയിൽ തോറ്റിട്ടില്ല.</blockquote>
+        <cite><b>കുഞ്ഞുകൃഷ്ണൻ നായർ</b>, 82 — കർഷകൻ, ചമ്മന്നൂർ</cite>
+      </div>
+    </div>
+    <div class="voice reveal">
+      <span class="qm">“</span>
+      <div>
+        <blockquote>ക്ഷേത്രത്തിനടുത്തെ കുളം ഏറ്റവും കടുത്ത വേനലിലും വറ്റിയിരുന്നില്ല. ആ മണ്ണിനെത്തന്നെ ദേവി അനുഗ്രഹിച്ചിട്ടുണ്ടെന്ന് എന്റെ മുത്തശ്ശി പറയുമായിരുന്നു.</blockquote>
+        <cite><b>ദേവകി അമ്മ</b>, 76 — വീട്ടമ്മ, പുന്നയൂർക്കുളം</cite>
+      </div>
+    </div>
+    <div class="voice reveal">
+      <span class="qm">“</span>
+      <div>
+        <blockquote>അടുത്തുള്ള സ്കൂളിലെത്താൻ ഞങ്ങൾ നാലു മൈൽ നടന്നു. ആരും പരാതി പറഞ്ഞില്ല — അതായിരുന്നു അന്നത്തെ രീതി, പോകാൻ കഴിഞ്ഞതിൽ ഞങ്ങൾ സന്തോഷിക്കുകയും ചെയ്തു.</blockquote>
+        <cite><b>രാഘവൻ മാസ്റ്റർ</b>, 79 — റിട്ട. അധ്യാപകൻ</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBMIT -->
+<section id="submit">
+  <div class="inner">
+    <div class="head">
+      <div class="reveal left"><p class="tag">വാട്സാപ്പ് വഴി അയക്കാം</p><h2>ലേഖനം <span class="grad">അയക്കൂ</span></h2></div>
+    </div>
+    <p class="reveal" style="color:var(--muted);max-width:56ch">പങ്കിടാൻ ഒരു കഥയോ ഓർമ്മയോ നാട്ടുവാർത്തയോ ഉണ്ടോ? ഇത് പൂരിപ്പിച്ചാൽ അയയ്ക്കാൻ തയ്യാറായ സന്ദേശവുമായി വാട്സാപ്പ് തുറക്കും.</p>
+    <form class="form reveal" id="articleForm">
+      <div class="field"><label for="authorName">നിങ്ങളുടെ പേര്</label><input type="text" id="authorName" placeholder="ഉദാ. സുരേഷ്, ചമ്മന്നൂർ" required></div>
+      <div class="field"><label for="articleTitle">ലേഖനത്തിന്റെ തലക്കെട്ട്</label><input type="text" id="articleTitle" placeholder="ഉദാ. ഈ മഴക്കാലത്തെ ക്ഷേത്രക്കുളം" required></div>
+      <div class="field"><label for="articleBody">നിങ്ങളുടെ ലേഖനം</label><textarea id="articleBody" placeholder="ഇവിടെ നിങ്ങളുടെ കഥ എഴുതൂ..." required></textarea></div>
+      <button type="submit" class="wa-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2z"/></svg>
+        വാട്സാപ്പിൽ അയക്കൂ
+      </button>
+      <span class="form-note">സന്ദേശം തയ്യാറാക്കിയ നിലയിൽ വാട്സാപ്പ് തുറക്കും — അവിടെ നിന്ന് അയച്ചാൽ മതി.</span>
+    </form>
+  </div>
+</section>
+
+<section class="community-initiatives" id="community-initiatives">
+
+  <div class="initiative-heading reveal">
+    <span class="initiative-tag">TOGETHER FOR CHAMMANUR</span>
+    <h2>Our Community <span>Initiatives</span></h2>
+    <p>
+      Small actions, shared ideas and caring hearts can create
+      a stronger and happier community.
+    </p>
+  </div>
+
+  <div class="initiative-grid">
+
+    <!-- CARD 1 -->
+   <article class="initiative-card clay reveal"
+         onclick="location.href='clubs.html'"
+         style="cursor:pointer">
+      <div class="initiative-top">
+        <div class="initiative-icon">🏆</div>
+        <span class="initiative-number">01</span>
+      </div>
+
+      <h3>Clubs & Achievements</h3>
+
+      <p class="initiative-description">
+        Celebrate local talent, recognise achievements and bring
+        together clubs, youth groups and community organisations.
+      </p>
+
+      <div class="initiative-extra">
+        <p>
+          Showcase local clubs, sports teams, arts groups, cultural
+          activities, awards and inspiring achievements of
+          Chammanur residents.
+        </p>
+      </div>
+
+      <button class="initiative-btn" type="button"
+        aria-expanded="false" onclick="toggleInitiative(this)">
+        <span class="btn-label">Discover more</span>
+        <span class="btn-arrow">↗</span>
+      </button>
+
+      <div class="initiative-decoration">✦</div>
+    </article>
+
+    <!-- CARD 2 -->
+    <article class="initiative-card mustard reveal">
+      <div class="initiative-top">
+        <div class="initiative-icon">📚</div>
+        <span class="initiative-number">02</span>
+      </div>
+
+      <h3>Share Books & Resources</h3>
+
+      <p class="initiative-description">
+        Give useful things a second life. Share books, study materials,
+        clothes and unused items with people who need them.
+      </p>
+
+      <div class="initiative-extra">
+        <p>
+          Connect people who wish to donate with those looking for
+          books, educational materials, furniture, household items
+          and other reusable resources.
+        </p>
+      </div>
+
+      <button class="initiative-btn" type="button"
+        aria-expanded="false" onclick="toggleInitiative(this)">
+        <span class="btn-label">Discover more</span>
+        <span class="btn-arrow">↗</span>
+      </button>
+
+      <div class="initiative-decoration">✦</div>
+    </article>
+
+    <!-- CARD 3 -->
+    <article class="initiative-card green reveal">
+      <div class="initiative-top">
+        <div class="initiative-icon">💚</div>
+        <span class="initiative-number">03</span>
+      </div>
+
+      <h3>Pain & Palliative Care</h3>
+
+      <p class="initiative-description">
+        Support patients and families through compassion,
+        care and community participation.
+      </p>
+
+      <div class="initiative-extra">
+        <p>
+          Encourage community support for people requiring
+          palliative care, including volunteer participation,
+          caregiver support and help connecting with local services.
+        </p>
+      </div>
+
+      <button class="initiative-btn" type="button"
+        aria-expanded="false" onclick="toggleInitiative(this)">
+        <span class="btn-label">Discover more</span>
+        <span class="btn-arrow">↗</span>
+      </button>
+
+      <div class="initiative-decoration">✦</div>
+    </article>
+
+    <!-- CARD 4 -->
+    <article class="initiative-card violet reveal">
+      <div class="initiative-top">
+        <div class="initiative-icon">🌱</div>
+        <span class="initiative-number">04</span>
+      </div>
+
+      <h3>Farmer Connect</h3>
+
+      <p class="initiative-description">
+        Bring local farmers, customers and agriculture enthusiasts
+        together to support local farming.
+      </p>
+
+      <div class="initiative-extra">
+        <p>
+          Help local farmers share their produce, farming knowledge,
+          cultivation practices and seasonal updates with the community.
+        </p>
+      </div>
+
+      <button class="initiative-btn" type="button"
+        aria-expanded="false" onclick="toggleInitiative(this)">
+        <span class="btn-label">Discover more</span>
+        <span class="btn-arrow">↗</span>
+      </button>
+
+      <div class="initiative-decoration">✦</div>
+    </article>
+
+  </div>
+
+  <div class="initiative-footer reveal">
+    <span>🤝</span>
+    <p>One community. Many ways to make a difference.</p>
+  </div>
+
+</section>
+
+<style>
+/* =================================
+   COMMUNITY INITIATIVES SECTION
+================================= */
+
+.community-initiatives {
+  --ink: #201d17;
+  --muted: #6b6250;
+  --clay: #b24e2c;
+  --gold: #c28b13;
+  --green: #2f8f6b;
+  --violet: #7c5cff;
+  --cream: #fffaf1;
+  --line: #eee8d6;
+
+  position: relative;
+  overflow: hidden;
+  padding: 95px 7%;
+  background:
+    radial-gradient(circle at 5% 10%,
+      rgba(224,168,46,.10), transparent 25%),
+    radial-gradient(circle at 95% 90%,
+      rgba(47,143,107,.09), transparent 25%),
+    var(--cream);
+
+  font-family: 'Noto Sans Malayalam', sans-serif;
+}
+
+/* Heading */
+
+.initiative-heading {
+  max-width: 720px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.initiative-tag {
+  display: inline-block;
+  padding: 9px 17px;
+  border: 1px solid rgba(178,78,44,.2);
+  border-radius: 50px;
+  color: var(--clay);
+  background: rgba(178,78,44,.07);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.initiative-heading h2 {
+  margin: 18px 0 13px;
+  color: var(--ink);
+  font-family: 'Noto Serif Malayalam', serif;
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.3;
+}
+
+.initiative-heading h2 span {
+  color: var(--clay);
+}
+
+.initiative-heading > p {
+  max-width: 570px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Equal height card grid */
+
+.initiative-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  gap: 22px;
+  max-width: 1300px;
+  margin: auto;
+}
+
+/* Individual cards */
+
+.initiative-card {
+  --accent: var(--clay);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  min-height: 390px;
+  padding: 28px 24px 24px;
+
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 25px;
+  background: #fff;
+
+  box-shadow: 0 12px 35px rgba(32,29,23,.055);
+
+  transition:
+    transform .4s ease,
+    box-shadow .4s ease,
+    border-color .4s ease;
+}
+
+.initiative-card.clay {
+  --accent: var(--clay);
+}
+
+.initiative-card.mustard {
+  --accent: var(--gold);
+}
+
+.initiative-card.green {
+  --accent: var(--green);
+}
+
+.initiative-card.violet {
+  --accent: var(--violet);
+}
+
+.initiative-card:hover {
+  transform: translateY(-9px);
+  border-color: var(--accent);
+  box-shadow: 0 22px 45px rgba(32,29,23,.12);
+}
+
+/* Card top */
+
+.initiative-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.initiative-icon {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+  border-radius: 20px;
+  background: rgba(178,78,44,.10);
+  font-size: 30px;
+  transition: transform .4s ease;
+}
+
+.mustard .initiative-icon {
+  background: rgba(224,168,46,.16);
+}
+
+.green .initiative-icon {
+  background: rgba(47,143,107,.12);
+}
+
+.violet .initiative-icon {
+  background: rgba(124,92,255,.10);
+}
+
+.initiative-card:hover .initiative-icon {
+  transform: rotate(-9deg) scale(1.1);
+}
+
+.initiative-number {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* Card content */
+
+.initiative-card h3 {
+  margin: 0 0 13px;
+  color: var(--ink);
+  font-family: 'Noto Serif Malayalam', serif;
+  font-size: 19px;
+  line-height: 1.5;
+  min-height: 57px;
+}
+
+.initiative-description {
+  margin: 0;
+  min-height: 112px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+/* Expandable information */
+
+.initiative-extra {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows .4s ease,
+    opacity .3s ease;
+}
+
+.initiative-extra p {
+  overflow: hidden;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.initiative-card.expanded .initiative-extra {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.initiative-card.expanded .initiative-extra p {
+  padding-top: 14px;
+}
+
+/* Button aligned at bottom */
+
+.initiative-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+  padding: 17px 0 0;
+
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+
+.btn-arrow {
+  font-size: 21px;
+  transition: transform .3s ease;
+}
+
+.initiative-btn:hover .btn-arrow {
+  transform: translate(4px, -4px);
+}
+
+.initiative-card.expanded .btn-arrow {
+  transform: rotate(45deg);
+}
+
+/* Decorative symbol */
+
+.initiative-decoration {
+  position: absolute;
+  right: -12px;
+  bottom: -35px;
+  color: var(--accent);
+  font-size: 105px;
+  opacity: .055;
+  pointer-events: none;
+}
+
+/* Footer */
+
+.initiative-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 48px;
+  color: var(--ink);
+  font-family: 'Noto Serif Malayalam', serif;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.initiative-footer span {
+  font-size: 25px;
+}
+
+/* Scroll reveal */
+
+.community-initiatives .reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity .7s ease,
+    transform .7s ease;
+}
+
+.community-initiatives .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.initiative-grid .initiative-card:nth-child(2) {
+  transition-delay: .1s;
+}
+
+.initiative-grid .initiative-card:nth-child(3) {
+  transition-delay: .2s;
+}
+
+.initiative-grid .initiative-card:nth-child(4) {
+  transition-delay: .3s;
+}
+
+/* Tablet */
+
+@media (max-width: 1050px) {
+  .initiative-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .initiative-card {
+    min-height: 390px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .community-initiatives {
+    padding: 65px 5%;
+  }
+
+  .initiative-heading {
+    margin-bottom: 35px;
+  }
+
+  .initiative-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .initiative-card {
+    min-height: 365px;
+    padding: 25px 22px;
+  }
+
+  .initiative-card h3 {
+    min-height: auto;
+  }
+
+  .initiative-description {
+    min-height: 90px;
+  }
+
+  .initiative-footer {
+    font-size: 14px;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .community-initiatives *,
+  .community-initiatives *::before,
+  .community-initiatives *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .community-initiatives .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+
+<script>
+/* Expand and collapse card descriptions */
+
+function toggleInitiative(button) {
+  const card = button.closest('.initiative-card');
+  const expanded = card.classList.toggle('expanded');
+
+  button.setAttribute('aria-expanded', String(expanded));
+
+  button.querySelector('.btn-label').textContent =
+    expanded ? 'Show less' : 'Discover more';
+
+  button.querySelector('.btn-arrow').textContent =
+    expanded ? '×' : '↗';
+}
+
+/* Scroll reveal animation */
+
+(function () {
+  const items = document.querySelectorAll(
+    '.community-initiatives .reveal'
+  );
+
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(item => item.classList.add('visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12
+  });
+
+  items.forEach(item => observer.observe(item));
+})();
+</script>
+
+<section class="fundraising-section" id="fundraising">
+
+  <div class="fundraising-heading reveal">
+    <span class="fundraising-tag">❤️ CHAMMANUR CARES</span>
+    <h2>A Community That <span>Comes Together</span></h2>
+    <p>
+      Every family deserves support. Every patient deserves hope.
+      Let's come together to raise funds and help people in our locality
+      during their most difficult times.
+    </p>
+  </div>
+
+  <div class="fundraising-intro reveal">
+    <div class="fundraising-intro-content">
+      <span class="small-label">A HELPING HAND FOR EVERYONE</span>
+      <h3>Someones Need Can Become <span>Our Community's Mission.</span></h3>
+      <p>
+        Do you know a family struggling financially or a patient
+        who needs help with medical expenses? This is a dedicated
+        space to bring their needs to the community and raise funds
+        together.
+      </p>
+      <a href="fund.html" class="start-fundraiser-btn">
+        ❤️ Start a Fundraiser
+      </a>
+    </div>
+
+    <div class="fundraising-intro-art">
+      <div class="art-circle">🤝</div>
+      <span class="art-heart heart-one">❤️</span>
+      <span class="art-heart heart-two">💛</span>
+      <div class="art-message">
+        Small Contributions.<br>
+        <strong>Big Differences.</strong>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<style>
+.fundraising-section {
+  --ink: #201d17;
+  --muted: #6b6250;
+  --clay: #b24e2c;
+  --gold: #e0a82e;
+  --green: #2f8f6b;
+  --cream: #fffaf1;
+  --line: #eee8d6;
+
+  padding: 90px 7%;
+  background:
+    radial-gradient(circle at 5% 10%, rgba(224,168,46,.12), transparent 25%),
+    radial-gradient(circle at 95% 90%, rgba(47,143,107,.09), transparent 25%),
+    var(--cream);
+  font-family: 'Noto Sans Malayalam', sans-serif;
+  overflow: hidden;
+}
+
+.fundraising-section * {
+  box-sizing: border-box;
+}
+
+.fundraising-heading {
+  max-width: 750px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.fundraising-tag {
+  display: inline-block;
+  padding: 9px 17px;
+  border-radius: 50px;
+  background: rgba(178,78,44,.08);
+  border: 1px solid rgba(178,78,44,.2);
+  color: var(--clay);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.fundraising-heading h2 {
+  margin: 18px 0 12px;
+  color: var(--ink);
+  font-family: 'Noto Serif Malayalam', serif;
+  font-size: clamp(30px,4vw,44px);
+  line-height: 1.4;
+}
+
+.fundraising-heading h2 span {
+  color: var(--clay);
+}
+
+.fundraising-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* INTRO */
+
+.fundraising-intro {
+  max-width: 1120px;
+  min-height: 340px;
+  margin: auto;
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  align-items: center;
+  gap: 30px;
+  border-radius: 28px;
+  background: linear-gradient(120deg,#f1e7d8,#fff7e9);
+  border: 1px solid #e8dac5;
+  overflow: hidden;
+}
+
+.small-label {
+  color: var(--clay);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.fundraising-intro-content h3 {
+  max-width: 570px;
+  margin: 15px 0;
+  color: var(--ink);
+  font-family: 'Noto Serif Malayalam',serif;
+  font-size: clamp(25px,3vw,34px);
+  line-height: 1.5;
+}
+
+.fundraising-intro-content h3 span {
+  color: var(--clay);
+}
+
+.fundraising-intro-content p {
+  max-width: 560px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.start-fundraiser-btn {
+  display: inline-flex;
+  margin-top: 18px;
+  padding: 15px 23px;
+  border-radius: 12px;
+  background: var(--clay);
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  transition: .3s ease;
+}
+
+.start-fundraiser-btn:hover {
+  background: #913c21;
+  transform: translateY(-4px);
+}
+
+.fundraising-intro-art {
+  min-height: 240px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.art-circle {
+  width: 175px;
+  height: 175px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,.8);
+  box-shadow: 0 15px 40px rgba(140,109,70,.15);
+  font-size: 78px;
+  animation: fundFloat 4s ease-in-out infinite;
+}
+
+.art-heart {
+  position: absolute;
+  font-size: 28px;
+  animation: fundFloat 3s ease-in-out infinite;
+}
+
+.heart-one {
+  top: 15px;
+  right: 20px;
+}
+
+.heart-two {
+  bottom: 45px;
+  left: 10px;
+}
+
+.art-message {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 13px 18px;
+  border-radius: 12px;
+  background: white;
+  color: var(--muted);
+  font-size: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.07);
+}
+
+.art-message strong {
+  color: var(--clay);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+/* ANIMATIONS */
+
+@keyframes fundFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.fundraising-section .reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.fundraising-section .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  .fundraising-section {
+    padding: 70px 5%;
+  }
+
+  .fundraising-intro {
+    grid-template-columns: 1fr;
+    padding: 35px;
+  }
+
+  .fundraising-intro-art {
+    min-height: 220px;
+  }
+}
+
+@media(max-width:600px) {
+  .fundraising-section {
+    padding: 55px 5%;
+  }
+
+  .fundraising-intro {
+    padding: 25px 20px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .fundraising-intro-art {
+    min-height: 210px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .fundraising-section *,
+  .fundraising-section *::before,
+  .fundraising-section *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .fundraising-section .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+
+<script>
+/* SCROLL REVEAL */
+
+(function() {
+  const items = document.querySelectorAll(
+    '.fundraising-section .reveal'
+  );
+
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(item => item.classList.add('visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  items.forEach(item => observer.observe(item));
+})();
+
+</script>
+
 <!-- ============ SCHOOLS SECTION ============ -->
 <section class="schools-section" id="schools">
   <div class="schools-inner">
@@ -1857,114 +3021,6 @@ document.querySelectorAll('.school-card').forEach(card => {
 });
 </script>
 
-<!--
-=====================================================================
- WARD MEMBERS SECTION - separate drop-in code
- Paste the 4 blocks into chammanur.html:
-
- [1] NAV LINK  -> inside <nav id="siteNav"> <ul>, after the ഡയറക്ടറി item
- [2] CSS       -> at the end of your style block, just before it closes
- [3] HTML      -> where you want the section (e.g. right after the directory section)
- [4] JS        -> at the end of the page, just before the closing body tag
-                  (it is self-contained, so it can be its own script block)
-
- Photos: save as ward1.jpg, ward2.jpg, ward3.jpg in the same folder as the page.
- Edit only the WARD_MEMBERS list in block [4]. Remove sample:true when real.
-=====================================================================
--->
-
-
-<!-- ============ [1] NAV LINK ============ -->
-<li><a href="#ward"></a></li>
-
-
-<!-- ============ [2] CSS ============ -->
-<style>
-  /* ward members: row of 3 boxes (photo, name, about) */
-  .ward-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .ward-card{border-radius:28px;border:2px solid var(--line);background:#fff;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
-  .ward-card:hover{transform:translateY(-8px);box-shadow:0 28px 55px rgba(0,0,0,.1);border-color:var(--c)}
-  .ward-photo{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,var(--c),var(--c2));display:grid;place-items:center;font-size:3.4rem;color:#fff;overflow:hidden}
-  .ward-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
-  .ward-card:hover .ward-photo img{transform:scale(1.06)}
-  .ward-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:4px;flex:1}
-  .ward-no{font-size:.78rem;font-weight:700;color:var(--c)}
-  .ward-body h3{font-family:var(--serif);font-size:1.3rem;line-height:1.5;font-weight:700}
-  .ward-role{font-size:.85rem;font-weight:600;color:var(--muted)}
-  .ward-body p{color:#4b4636;font-size:.95rem;line-height:1.85;margin-top:6px}
-  .ward-body .dir-sample{margin-top:10px}
-  .ward-body .dir-actions{margin-top:auto;padding-top:14px}
-  @media(max-width:1000px){.ward-grid{gap:16px}.ward-body{padding:16px 16px 20px}.ward-body h3{font-size:1.15rem}.ward-body p{font-size:.9rem}}
-  @media(max-width:640px){
-    .ward-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -6vw;padding:2px 6vw 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-    .ward-grid::-webkit-scrollbar{display:none}
-    .ward-card{flex:0 0 80%;scroll-snap-align:center}
-  }
-
-  /* only needed if your page does not already have these (the directory CSS defines them) */
-  .dir-sample{align-self:flex-start;font-size:.7rem;font-weight:700;padding:2px 10px;border-radius:99px;background:#fff3d1;color:#8a6410}
-  .dir-actions{display:flex;gap:8px;flex-wrap:wrap}
-  .dir-actions a{padding:7px 16px;border-radius:99px;font-size:.85rem;font-weight:700;border:2px solid var(--c);color:var(--c);transition:background .2s,color .2s}
-  .dir-actions a:hover{background:var(--c);color:#fff}
-</style>
-
-
-<!-- ============ [3] HTML ============ -->
-<!-- WARD MEMBERS -->
-<section id="ward">
-  <div class="inner">
-    <div class="head">
-      <div class="reveal left"><p class="tag">നാടിന്റെ പ്രതിനിധികൾ</p><h2>വാർഡ് <span class="grad">മെമ്പർമാർ</span></h2></div>
-      <span class="note reveal">നമ്മുടെ ജനപ്രതിനിധികളെ പരിചയപ്പെടൂ</span>
-    </div>
-    <div class="ward-grid" id="ward-root"></div>
-  </div>
-</section>
-
-
-<!-- ============ [4] JAVASCRIPT ============ -->
-<script>
-/* Ward members (3 boxes).
-   photo: file name in the same folder as the page.
-   phone: country code + number, e.g. '919xxxxxxxxx' (optional - shows Call + WhatsApp buttons).
-   Remove sample:true once the details are real. */
-const WARD_MEMBERS = [
-  {c:'#b24e2c', c2:'#e0a82e', ward:'വാർഡ് നമ്പർ', name:'വാർഡ് മെമ്പറുടെ പേര്', role:'ഗ്രാമപഞ്ചായത്ത് അംഗം', photo:'ward1.jpg', phone:'', sample:true,
-   about:'ഇവിടെ വാർഡ് മെമ്പറെക്കുറിച്ചുള്ള ചെറിയ വിവരണം ചേർക്കുക: വിദ്യാഭ്യാസം, പൊതുപ്രവർത്തന പരിചയം, വാർഡിൽ ചെയ്ത പ്രധാന പ്രവർത്തനങ്ങൾ.'},
-  {c:'#2f8f6b', c2:'#00a6b8', ward:'വാർഡ് നമ്പർ', name:'വാർഡ് മെമ്പറുടെ പേര്', role:'ഗ്രാമപഞ്ചായത്ത് അംഗം', photo:'ward2.jpg', phone:'', sample:true,
-   about:'ഇവിടെ വാർഡ് മെമ്പറെക്കുറിച്ചുള്ള ചെറിയ വിവരണം ചേർക്കുക: വിദ്യാഭ്യാസം, പൊതുപ്രവർത്തന പരിചയം, വാർഡിൽ ചെയ്ത പ്രധാന പ്രവർത്തനങ്ങൾ.'},
-  {c:'#7c5cff', c2:'#ff4d6d', ward:'വാർഡ് നമ്പർ', name:'വാർഡ് മെമ്പറുടെ പേര്', role:'ഗ്രാമപഞ്ചായത്ത് അംഗം', photo:'ward3.jpg', phone:'', sample:true,
-   about:'ഇവിടെ വാർഡ് മെമ്പറെക്കുറിച്ചുള്ള ചെറിയ വിവരണം ചേർക്കുക: വിദ്യാഭ്യാസം, പൊതുപ്രവർത്തന പരിചയം, വാർഡിൽ ചെയ്ത പ്രധാന പ്രവർത്തനങ്ങൾ.'}
-];
-
-(function(){
-  const root = document.getElementById('ward-root');
-  if (!root) return;
-  root.innerHTML = WARD_MEMBERS.map(m => {
-    const digits = (m.phone || '').replace(/[^\d]/g,'');
-    return `
-    <article class="ward-card" style="--c:${m.c};--c2:${m.c2}">
-      <div class="ward-photo">👤${m.photo ? `<img src="${m.photo}" alt="${m.name}" loading="lazy" onerror="this.style.display='none'">` : ''}</div>
-      <div class="ward-body">
-        <span class="ward-no">${m.ward}</span>
-        <h3>${m.name}</h3>
-        <span class="ward-role">${m.role}</span>
-        <p>${m.about}</p>
-        ${m.sample ? '<span class="dir-sample">ഉദാഹരണം · മാറ്റി ചേർക്കുക</span>' : ''}
-        ${digits ? `<div class="dir-actions"><a href="tel:+${digits}">📞 വിളിക്കൂ</a><a href="https://wa.me/${digits}" target="_blank" rel="noopener">വാട്സാപ്പ്</a></div>` : ''}
-      </div>
-    </article>`;
-  }).join('');
-
-  /* big cursor on the cards (only if your page has the #cursor element) */
-  const cur = document.getElementById('cursor');
-  if (cur) root.querySelectorAll('.ward-card').forEach(el => {
-    el.addEventListener('mouseenter', () => cur.classList.add('big'));
-    el.addEventListener('mouseleave', () => cur.classList.remove('big'));
-  });
-})();
-</script>
-
 <section class="location-section" id="location">
   <div class="location-heading">
     <span>EXPLORE OUR HOMETOWN</span>
@@ -2211,56 +3267,10 @@ const WARD_MEMBERS = [
   .report-cta { align-self: stretch; text-align: center; }
 }
 
-/* ---- shared form styles (also used by the fundraising form on this page) ---- */
-.form-group {
-  margin-bottom: 18px;
-}
-
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 14px;
-}
-
-.form-group label {
-  display: block;
-  color: #3a2f22;
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 13px 14px;
-  border: 1px solid #e3d3bb;
-  border-radius: 10px;
-  background: #fff;
-  color: #3a2f22;
-  font-family: 'Poppins', sans-serif;
-  font-size: 13px;
-  outline: none;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-  border-color: #8c6d46;
-  box-shadow: 0 0 0 3px rgba(140,109,70,.10);
-}
-
-.form-group textarea {
-  resize: vertical;
-}
-
-.form-group small {
-  display: block;
-  color: #8b7d6b;
-  font-size: 11px;
-  margin-top: 6px;
 }
 
 @media (max-width: 500px) {
@@ -2272,7 +3282,7 @@ const WARD_MEMBERS = [
 </style>
 <footer>
   <span>© 2026 ചമ്മന്നൂർ, പുന്നയൂർക്കുളം</span>
-  <span>Developed by Risheen Dilshad ,Chammanur</span>
+  <span>Developed by Risheen Dilshad </span>
 </footer>
 
 <div class="sheet-bg" id="sheetBg" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
@@ -2393,21 +3403,16 @@ const WARD_MEMBERS = [
   });
 </script>
 
-<!-- ============ Spotlight + Directory ============ -->
+<!-- ============ Spotlight + business call box ============ -->
 <script>
 /* ---------- DATA: edit here only. "sample:true" shows an "ഉദാഹരണം" badge. ---------- */
 const SPOTLIGHT = [
   {type:'ഇവന്റ്', c:'#b24e2c', date:'ജനുവരി 16, 2027 · ശനി', title:'ചമ്മന്നൂർ ഫെസ്റ്റ് 2027', desc:'ഗ്രാമത്തിന്റെ ആഘോഷം — വിശദാംശങ്ങൾ ഉടൻ ഇവിടെ പ്രഖ്യാപിക്കും.'},
-  //{type:'നേട്ടം', c:'#2f8f6b', date:'2026', title:'ഉന്നത വിജയം നേടിയ വിദ്യാർത്ഥികൾ', desc:'SSLC / പ്ലസ് ടു / ഡിഗ്രി പരീക്ഷകളിൽ തിളങ്ങിയ നമ്മുടെ കുട്ടികൾ.', sample:true},
- // {type:'ഇവന്റ്', c:'#7c5cff', date:'തീയതി ചേർക്കുക', title:'ക്ലബ് / ക്ഷേത്ര / പള്ളി പരിപാടി', desc:'നാട്ടിൽ നടക്കുന്ന പരിപാടികളുടെ വിവരങ്ങൾ ഇവിടെ ചേർക്കാം.', sample:true}
 ];
 
 const WA_PROMPT = {
   spotlight:'ചമ്മന്നൂർ സ്പോട്ട്‌ലൈറ്റിലേക്ക് ചേർക്കാൻ:\n\nപരിപാടി / നേട്ടം:\nതീയതി:\nവിവരണം:\nഅയച്ചത്:'
 };
-
-/* placeholder list for worker categories (replace with real names + numbers) */
-const PH = () => [{name:'',phone:''},{name:'',phone:''}];
 
 /* "ചമ്മന്നൂരിൽ നിർമ്മിച്ചത്" business cards: each opens a call box.
    Add real entries like {name:'അമീന', phone:'919xxxxxxxxx'} (country code + number) */
@@ -2425,144 +3430,14 @@ const BUSINESSES = {
   {name:'Cute Cart', phone:'8086797099'},
   {name:'arte.stryy', phone:'7356923846'}
 ]},
-  makeup: {i:'💄', c:'#7c5cff', name:'മേക്കപ്പ് ആർട്ടിസ്റ്റുകൾ', people:PH()}
+  makeup: {i:'💄', c:'#7c5cff', name:'മേക്കപ്പ് ആർട്ടിസ്റ്റുകൾ', people:[]}
 };
-
-/* First entry = tab that opens by default */
-const SECTIONS = [
-  
-  { id:'workers', tab:'👷 തൊഴിലാളികൾ', title:'പ്രാദേശിക', grad:'തൊഴിലാളികൾ', note:'ഇലക്ട്രീഷ്യൻ · പ്ലംബർ · ഫോട്ടോഗ്രാഫർ · ട്യൂട്ടർ',
-    type:'tiles', noAdd:true,
-    cards:[
-      /* people: add real entries like {name:'സുരേഷ്', phone:'919xxxxxxxxx'} (country code + number) */
-      {i:'📐',c:'#b24e2c',name:'എഞ്ചിനീയർ / കോൺട്രാക്ടർ',people:PH()},
-      {i:'⚡',c:'#e0a82e',name:'ഇലക്ട്രീഷ്യൻ',people:PH()},
-      {i:'🚰',c:'#00a6b8',name:'പ്ലംബർ',people:PH()},
-      {i:'🪚',c:'#2f8f6b',name:'കാർപെന്റർ',people:PH()},
-      {i:'🎨',c:'#7c5cff',name:'പെയിന്റർ',people:PH()},
-      {i:'📷',c:'#ff4d6d',name:'ഫോട്ടോഗ്രാഫർ',people:PH()},
-      {i:'💻',c:'#2f6fed',name:'ഓൺലൈൻ ട്യൂട്ടർമാർ',people:PH()}
-    ]},
-  { id:'autos', tab:'🛺 ഓട്ടോ', title:'ഓട്ടോ', grad:'ഡ്രൈവർമാർ', note:'ഒറ്റ ക്ലിക്കിൽ വിളിക്കാം',
-    type:'calls', noAdd:true,
-    /* add real entries like: {i:'🛺',c:'#e0a82e',name:'സുരേഷ്',phone:'919xxxxxxxxx'} */
-    cards:[
-      {i:'🛺',c:'#e0a82e',name:'ഡ്രൈവറുടെ പേര്',phone:''},
-      {i:'🛺',c:'#00a6b8',name:'ഡ്രൈവറുടെ പേര്',phone:''},
-      {i:'🛺',c:'#7c5cff',name:'ഡ്രൈവറുടെ പേര്',phone:''}
-    ]},
-    { id:'emergency', tab:'🚨 അടിയന്തരം', title:'അടിയന്തര', grad:'നമ്പറുകൾ', note:'തൊട്ടാൽ വിളിക്കാം',
-    type:'emergency', noAdd:true,
-    cards:[
-      {n:'112',c:'#d62839',name:'എമർജൻസി (എല്ലാ സേവനങ്ങൾക്കും)',desc:'പോലീസ്, ഫയർ, ആംബുലൻസ് — ഒറ്റ നമ്പർ.'},
-      {n:'100',c:'#2f6fed',name:'പോലീസ്',desc:'അടിയന്തര പോലീസ് സഹായം.'},
-      {n:'108',c:'#2f8f6b',name:'ആംബുലൻസ്',desc:'അടിയന്തര മെഡിക്കൽ സഹായം.'},
-      {n:'101',c:'#e07a1f',name:'ഫയർ ഫോഴ്സ്',desc:'തീപിടുത്തം, രക്ഷാപ്രവർത്തനം.'},
-      {n:'1098',c:'#7c5cff',name:'ചൈൽഡ് ലൈൻ',desc:'കുട്ടികൾക്കുള്ള സഹായം.'},
-      {n:'181',c:'#ff4d6d',name:'വനിതാ ഹെൽപ്പ്‌ലൈൻ',desc:'സ്ത്രീകളുടെ സുരക്ഷയ്ക്കും സഹായത്തിനും.'}
-    ],
-    local:[
-      {i:'🚓',c:'#2f6fed',cat:'പോലീസ്',name:'പോലീസ് സ്റ്റേഷൻ',desc:'നമ്പർ ചേർക്കുക.',sample:true},
-      {i:'💡',c:'#e0a82e',cat:'KSEB',name:'ഇലക്ട്രിസിറ്റി ഓഫീസ്',desc:'നമ്പർ ചേർക്കുക.',sample:true},
-      {i:'🏥',c:'#2f8f6b',cat:'ആശുപത്രി',name:'അടുത്തുള്ള ആശുപത്രി',desc:'നമ്പർ ചേർക്കുക.',sample:true}
-    ]},
-  { id:'foods', tab:'🍛 ഭക്ഷണം', title:'നാടൻ', grad:'ഭക്ഷണം', note:'ഹോട്ടൽ · തട്ടുകട · കാറ്ററിംഗ്',
-    add:'ഭക്ഷണ സംരംഭം നടത്തുന്നുണ്ടോ? ചേർക്കൂ.',
-    cards:[
-      {i:'🍽️',c:'#b24e2c',cat:'ഹോട്ടൽ',name:'ഹോട്ടലിന്റെ പേര്',desc:'പ്രത്യേക വിഭവങ്ങൾ, സമയം.',sample:true},
-      {i:'☕',c:'#e0a82e',cat:'ചായക്കട / തട്ടുകട',name:'കടയുടെ പേര്',desc:'വൈകുന്നേര പലഹാരങ്ങൾ.',sample:true},
-      {i:'🥘',c:'#2f8f6b',cat:'കാറ്ററിംഗ്',name:'യൂണിറ്റിന്റെ പേര്',desc:'കല്യാണം, സദ്യ, പാർട്ടി ഓർഡറുകൾ.',sample:true}
-    ]},
-  { id:'shops', tab:'🛍️ കടകൾ', title:'നമ്മുടെ', grad:'കടകൾ', note:'പലചരക്ക് · മെഡിക്കൽ · ഹാർഡ്‌വെയർ',
-    add:'കട നടത്തുന്നുണ്ടോ? നിങ്ങളുടെ കട ചേർക്കൂ.',
-    cards:[
-      {i:'🛒',c:'#2f8f6b',cat:'പലചരക്ക് / സൂപ്പർമാർക്കറ്റ്',name:'കടയുടെ പേര്',desc:'സമയം, ഹോം ഡെലിവറി.',sample:true},
-      {i:'💊',c:'#ff4d6d',cat:'മെഡിക്കൽ ഷോപ്പ്',name:'ഷോപ്പിന്റെ പേര്',desc:'പ്രവർത്തന സമയം.',sample:true},
-      {i:'🔧',c:'#00a6b8',cat:'ഹാർഡ്‌വെയർ / ഇലക്ട്രിക്കൽ',name:'കടയുടെ പേര്',desc:'സാധനങ്ങളുടെ വിവരം.',sample:true},
-      {i:'👕',c:'#7c5cff',cat:'തുണിക്കട / ടെയ്‌ലർ',name:'കടയുടെ പേര്',desc:'വസ്ത്രങ്ങൾ, തയ്യൽ.',sample:true}
-    ]},
-  { id:'education', tab:'🎓 വിദ്യാഭ്യാസം', title:'വിദ്യാഭ്യാസ', grad:'സ്ഥാപനങ്ങൾ', note:'സ്കൂൾ · ട്യൂഷൻ · കോളേജ്',
-    add:'വിദ്യാഭ്യാസ സ്ഥാപനം ചേർക്കാൻ അയക്കൂ.',
-    cards:[
-      {i:'🏫',c:'#00a6b8',cat:'സ്കൂൾ',name:'സ്കൂളിന്റെ പേര്',desc:'ക്ലാസുകൾ, ഫോൺ നമ്പർ.',sample:true},
-      {i:'✏️',c:'#e0a82e',cat:'ട്യൂഷൻ / കോച്ചിംഗ്',name:'സെന്ററിന്റെ പേര്',desc:'വിഷയങ്ങൾ, ബാച്ച് സമയം.',sample:true},
-      {i:'🎓',c:'#7c5cff',cat:'കോളേജ് / ഐടിഐ',name:'സ്ഥാപനത്തിന്റെ പേര്',desc:'കോഴ്സുകൾ.',sample:true}
-    ]},
-  { id:'festivals', tab:'🪔 ഉത്സവങ്ങൾ', title:'ഉത്സവങ്ങൾ &', grad:'ആഘോഷങ്ങൾ', note:'ക്ഷേത്രം · പള്ളി · നേർച്ച · ഓണം · പെരുന്നാൾ',
-    add:'ഉത്സവത്തിന്റെ തീയതിയും വിവരങ്ങളും ചേർക്കൂ.',
-    cards:[
-      {i:'🥁',c:'#b24e2c',cat:'ക്ഷേത്രോത്സവം',name:'ചമ്മന്നൂർ പൂരം',desc:'തീയതി, പരിപാടികൾ ചേർക്കുക.',sample:true},
-      {i:'🌙',c:'#2f8f6b',cat:'നേർച്ച / പെരുന്നാൾ',name:'ആഘോഷത്തിന്റെ പേര്',desc:'തീയതി, വിവരങ്ങൾ.',sample:true},
-      {i:'🌼',c:'#e0a82e',cat:'ഓണം / വിഷു / ക്രിസ്മസ്',name:'കൂട്ടായ്മ ആഘോഷങ്ങൾ',desc:'ഗ്രാമത്തിലെ പൊതു പരിപാടികൾ.',sample:true}
-    ]},
-  { id:'social', tab:'📱 സോഷ്യൽ', title:'സോഷ്യൽ', grad:'മീഡിയ', note:'വാട്സാപ്പ് · ഇൻസ്റ്റഗ്രാം · ഫേസ്ബുക്ക് · യൂട്യൂബ്',
-    add:'നിങ്ങളുടെ ഗ്രൂപ്പോ പേജോ ഇവിടെ ചേർക്കണോ?',
-    cards:[
-      {i:'💬',c:'#25a85a',cat:'വാട്സാപ്പ്',name:'ചമ്മന്നൂർ ഗ്രൂപ്പ് / ചാനൽ',desc:'നാട്ടുവാർത്തകൾ അറിയാൻ.',link:'https://wa.me/918086797099',linkText:'ബന്ധപ്പെടൂ'},
-      {i:'📷',c:'#ff4d6d',cat:'ഇൻസ്റ്റഗ്രാം',name:'ഇൻസ്റ്റഗ്രാം പേജ്',desc:'ലിങ്ക് ചേർക്കുക.',sample:true},
-      {i:'👍',c:'#2f6fed',cat:'ഫേസ്ബുക്ക്',name:'ഫേസ്ബുക്ക് പേജ്',desc:'ലിങ്ക് ചേർക്കുക.',sample:true},
-      {i:'▶️',c:'#d62839',cat:'യൂട്യൂബ്',name:'യൂട്യൂബ് ചാനൽ',desc:'ലിങ്ക് ചേർക്കുക.',sample:true}
-    ]},
-  { id:'schemes', tab:'🏛️ പഞ്ചായത്ത് · PHC', title:'പഞ്ചായത്ത് · അങ്കണവാടി ·', grad:'PHC പദ്ധതികൾ', note:'പദ്ധതികൾ · സേവനങ്ങൾ · ക്ലിനിക്ക് സമയം',
-    intro:'വിവരങ്ങൾ ഔദ്യോഗിക ഓഫീസിൽ നിന്ന് ഉറപ്പാക്കി ചേർക്കുക.',
-    add:'പദ്ധതികളുടെ വിവരങ്ങൾ ചേർക്കാനോ തിരുത്താനോ അയക്കൂ.',
-    cards:[
-      {i:'🏛️',c:'#b24e2c',cat:'പഞ്ചായത്ത്',name:'ഗ്രാമപഞ്ചായത്ത് ഓഫീസ്',desc:'സർട്ടിഫിക്കറ്റുകൾ, ക്ഷേമ പെൻഷൻ, ലൈസൻസ്, അപേക്ഷകൾ. ഓഫീസ് സമയം / നമ്പർ ചേർക്കുക.',sample:true},
-      {i:'🧒',c:'#ff4d6d',cat:'അങ്കണവാടി',name:'അങ്കണവാടി കേന്ദ്രം',desc:'കുട്ടികൾക്കും ഗർഭിണികൾക്കും പോഷകാഹാരം, പ്രീ-സ്കൂൾ. വാർഡ് / ടീച്ചറുടെ നമ്പർ ചേർക്കുക.',sample:true},
-      {i:'🩺',c:'#2f8f6b',cat:'PHC / ആരോഗ്യ കേന്ദ്രം',name:'പ്രാഥമികാരോഗ്യ കേന്ദ്രം',desc:'OP സമയം, വാക്സിനേഷൻ ദിനങ്ങൾ, ക്ലിനിക്കുകൾ ചേർക്കുക.',sample:true},
-      {i:'📄',c:'#00a6b8',cat:'വില്ലേജ് ഓഫീസ്',name:'വില്ലേജ് ഓഫീസ്',desc:'സർട്ടിഫിക്കറ്റുകൾ, നികുതി. നമ്പർ ചേർക്കുക.',sample:true},
-      {i:'🌾',c:'#e0a82e',cat:'കൃഷിഭവൻ',name:'കൃഷിഭവൻ',desc:'കാർഷിക പദ്ധതികൾ, സബ്സിഡി, വിത്ത് വിതരണം.',sample:true},
-      {i:'🤝',c:'#7c5cff',cat:'കുടുംബശ്രീ',name:'കുടുംബശ്രീ യൂണിറ്റുകൾ',desc:'സ്ത്രീ സംരംഭങ്ങൾ, ലോൺ, പരിശീലനം.',sample:true}
-    ]},
-  { id:'clubs', tab:'⚽ ക്ലബ്ബുകൾ', title:'ക്ലബ്ബുകൾ &', grad:'കൂട്ടായ്മകൾ', note:'സ്പോർട്സ് · ആർട്സ് · ലൈബ്രറി',
-    add:'നിങ്ങളുടെ ക്ലബ്ബ് ചേർക്കാൻ അയക്കൂ.',
-    cards:[
-      {i:'⚽',c:'#2f8f6b',cat:'സ്പോർട്സ് ക്ലബ്',name:'ക്ലബ്ബിന്റെ പേര്',desc:'ഫുട്ബോൾ, ക്രിക്കറ്റ്, വോളിബോൾ.',sample:true},
-      {i:'🎭',c:'#7c5cff',cat:'ആർട്സ് ക്ലബ്',name:'ക്ലബ്ബിന്റെ പേര്',desc:'കല, സംഗീതം, നാടകം.',sample:true},
-      {i:'📚',c:'#e0a82e',cat:'വായനശാല',name:'വായനശാലയുടെ പേര്',desc:'പുസ്തകങ്ങൾ, പ്രവർത്തന സമയം.',sample:true},
-      {i:'🤲',c:'#ff4d6d',cat:'ചാരിറ്റി / സേവന കൂട്ടായ്മ',name:'കൂട്ടായ്മയുടെ പേര്',desc:'സന്നദ്ധ പ്രവർത്തനങ്ങൾ.',sample:true}
-    ]},
-  { id:'jobs', tab:'💼 ജോലി', title:'ജോബ്', grad:'പോർട്ടൽ', note:'നാട്ടിൽ · പരിസരത്ത് · ഓൺലൈൻ',
-    intro:'ജോലി നൽകാനുള്ളവർക്കും ജോലി അന്വേഷിക്കുന്നവർക്കും വാട്സാപ്പ് വഴി ബന്ധപ്പെടാം.',
-    add:'ഒഴിവുണ്ടോ? അല്ലെങ്കിൽ ജോലി അന്വേഷിക്കുന്നുണ്ടോ? അറിയിക്കൂ.',
-    cards:[
-      {i:'📢',c:'#b24e2c',cat:'ഫുൾ ടൈം',name:'ജോലി ഒഴിവ് — തസ്തികയുടെ പേര്',desc:'സ്ഥാപനം, ശമ്പളം, യോഗ്യത, ബന്ധപ്പെടേണ്ട നമ്പർ.',sample:true},
-      {i:'🕒',c:'#00a6b8',cat:'പാർട്ട് ടൈം',name:'പാർട്ട് ടൈം ഒഴിവ്',desc:'സമയം, ജോലിയുടെ സ്വഭാവം.',sample:true},
-      {i:'💻',c:'#7c5cff',cat:'റിമോട്ട് / ഫ്രീലാൻസ്',name:'വർക്ക് ഫ്രം ഹോം',desc:'ഓൺലൈൻ ജോലികൾ.',sample:true},
-      {i:'🙋',c:'#2f8f6b',cat:'ജോലി തേടുന്നവർ',name:'ഉദ്യോഗാർത്ഥിയുടെ വിവരം',desc:'യോഗ്യത, പരിചയം, ബന്ധപ്പെടാനുള്ള നമ്പർ.',sample:true}
-    ]}
-];
 
 /* ---------- RENDER ---------- */
 (function(){
   const waNum = (typeof WHATSAPP_NUMBER !== 'undefined') ? WHATSAPP_NUMBER : '918086797099';
   const wa = t => 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(t);
   const WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2z"/></svg>';
-
-  const cardHTML = d => `
-    <article class="dir-card" style="--c:${d.c}">
-      <span class="dir-icon">${d.i}</span>
-      <span class="dir-cat">${d.cat}</span>
-      <h3>${d.name}</h3>
-      <p>${d.desc}</p>
-      ${d.sample ? '<span class="dir-sample">ഉദാഹരണം · മാറ്റി ചേർക്കുക</span>' : ''}
-      ${(d.phone || d.link) ? `<div class="dir-actions">
-        ${d.phone ? `<a href="tel:${d.phone}">📞 വിളിക്കൂ</a><a href="https://wa.me/${d.phone.replace(/\D/g,'')}" target="_blank" rel="noopener">വാട്സാപ്പ്</a>` : ''}
-        ${d.link ? `<a href="${d.link}" target="_blank" rel="noopener">${d.linkText || 'തുറക്കൂ'} →</a>` : ''}
-      </div>` : ''}
-    </article>`;
-
-  const emergHTML = d => `
-    <a class="emerg-card" href="tel:${d.n}" style="--c:${d.c}">
-      <span class="emerg-num">${d.n}</span>
-      <div><h3>${d.name}</h3><p>${d.desc}</p></div>
-    </a>`;
-
-  const tileHTML = (d, sid, k) => `
-    <button type="button" class="tile" data-sec="${sid}" data-idx="${k}" style="--c:${d.c}">
-      <span class="dir-icon">${d.i}</span>
-      <h3>${d.name}</h3>
-    </button>`;
 
   const callHTML = d => {
     const digits = (d.phone || '').replace(/[^\d+]/g,'');
@@ -2573,11 +3448,6 @@ const SECTIONS = [
       ? `<a class="call-card" href="tel:${digits.startsWith('+') ? digits : '+' + digits}" style="--c:${d.c}">${inner}</a>`
       : `<div class="call-card" style="--c:${d.c}">${inner}</div>`;
   };
-
-  const addBar = (text, msg) => `
-    <div class="dir-add"><p>${text}</p>
-      <a class="wa-btn" href="${wa(msg)}" target="_blank" rel="noopener">${WA_SVG} വാട്സാപ്പിൽ അയക്കൂ</a>
-    </div>`;
 
   /* spotlight */
   const sp = document.getElementById('spotlight-root');
@@ -2593,48 +3463,7 @@ const SECTIONS = [
        <a class="wa-btn" href="${wa(WA_PROMPT.spotlight)}" target="_blank" rel="noopener">${WA_SVG} വാട്സാപ്പിൽ അയക്കൂ</a>`;
   }
 
-  /* tabbed directory */
-  const tabsEl = document.getElementById('tabs');
-  const panelsEl = document.getElementById('panels');
-  if (tabsEl && panelsEl) {
-    tabsEl.innerHTML = SECTIONS.map(s =>
-      `<button class="tab" type="button" role="tab" id="tab-${s.id}" data-id="${s.id}" aria-selected="false" aria-controls="panel-${s.id}"><span class="te">${s.tab.split(' ')[0]}</span><span>${s.tab.split(' ').slice(1).join(' ')}</span></button>`).join('');
-
-    panelsEl.innerHTML = SECTIONS.map(s => {
-      const body = s.type === 'emergency'
-        ? `<div class="emerg-grid">${s.cards.map(emergHTML).join('')}</div>
-           <div class="dir-grid">${s.local.map(cardHTML).join('')}</div>`
-        : s.type === 'tiles'
-        ? `<div class="tile-grid">${s.cards.map((d,k) => tileHTML(d, s.id, k)).join('')}</div>`
-        : s.type === 'calls'
-        ? `<div class="call-grid">${s.cards.map(callHTML).join('')}</div>`
-        : `<div class="dir-grid">${s.cards.map(cardHTML).join('')}</div>`;
-      const msg = `ചമ്മന്നൂർ ഡയറക്ടറിയിലേക്ക് ചേർക്കാൻ (${s.tab}):\n\nപേര്:\nവിവരങ്ങൾ:\nഫോൺ / വാട്സാപ്പ്:\nസ്ഥലം:`;
-      return `
-      <div class="panel" id="panel-${s.id}" role="tabpanel" aria-labelledby="tab-${s.id}" hidden>
-        <div class="panel-head"><h3>${s.title} <span class="grad">${s.grad}</span></h3>${s.intro ? `<p>${s.intro}</p>` : ''}</div>
-        ${body}
-        ${s.noAdd ? '' : addBar(s.add || 'ഈ പട്ടികയിൽ ചേർക്കാൻ വാട്സാപ്പിൽ അയക്കൂ.', msg)}
-      </div>`;
-    }).join('');
-
-    const tabs = [...tabsEl.querySelectorAll('.tab')];
-    const panels = [...panelsEl.querySelectorAll('.panel')];
-    const activate = (id, center = true) => {
-      if (!SECTIONS.some(s => s.id === id)) id = SECTIONS[0].id;
-      tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.id === id));
-      panels.forEach(p => p.hidden = p.id !== 'panel-' + id);
-    };
-    tabs.forEach(t => t.addEventListener('click', () => activate(t.dataset.id)));
-
-    /* nav links like "അടിയന്തരം" open their tab */
-    document.querySelectorAll('a[data-tab]').forEach(a =>
-      a.addEventListener('click', () => activate(a.dataset.tab)));
-
-    activate(SECTIONS.some(s => '#' + s.id === location.hash) ? location.hash.slice(1) : SECTIONS[0].id, false);
-  }
-
-  /* call sheet: tapping a worker category lists its people */
+  /* call sheet: tapping a business card lists its people */
   const sheetBg = document.getElementById('sheetBg');
   const sheetTitle = document.getElementById('sheetTitle');
   const sheetList = document.getElementById('sheetList');
@@ -2648,10 +3477,6 @@ const SECTIONS = [
     sheetBg.classList.add('open');
     document.body.style.overflow = 'hidden';
   };
-  document.querySelectorAll('.tile[data-sec]').forEach(t => t.addEventListener('click', () => {
-    const sec = SECTIONS.find(s => s.id === t.dataset.sec);
-    openSheet(sec.cards[+t.dataset.idx]);
-  }));
   document.querySelectorAll('[data-biz]').forEach(b => b.addEventListener('click', () => {
     if (BUSINESSES[b.dataset.biz]) openSheet(BUSINESSES[b.dataset.biz]);
   }));
@@ -2661,7 +3486,7 @@ const SECTIONS = [
 
   /* big cursor on the new interactive cards */
   const c2 = document.getElementById('cursor');
-  if (c2) document.querySelectorAll('.dir-card,.spot-card,.emerg-card,.tab,.tile,a.call-card').forEach(el => {
+  if (c2) document.querySelectorAll('.spot-card').forEach(el => {
     el.addEventListener('mouseenter', () => c2.classList.add('big'));
     el.addEventListener('mouseleave', () => c2.classList.remove('big'));
   });
@@ -2868,7 +3693,6 @@ const SECTIONS = [
       quick: [
         ["Community services", "services"],
         ["Report a problem", "report"],
-        ["Ward information", "ward"],
         ["Jobs", "jobs"],
         ["Education", "education"],
         ["Emergency help", "emergency"]
@@ -2876,7 +3700,6 @@ const SECTIONS = [
       answers: {
         services: "Our community website aims to connect residents with local services, announcements, community support and useful information.",
         report: "You can report a local issue using the Report a Problem form on this website. Fill in all the details and upload a photograph.",
-        ward: "Please select your ward in the Report a Problem form. For official ward details, check with the local Panchayat office.",
         jobs: "Check the Local Jobs section of our website for job opportunities and employment information.",
         education: "Visit the Education section for scholarship information, learning resources and educational updates.",
         emergency: "For immediate danger or urgent emergencies, contact the appropriate official emergency service. In India, call 112 for emergency assistance.",
@@ -2889,7 +3712,6 @@ const SECTIONS = [
       quick: [
         ["സാമൂഹിക സേവനങ്ങൾ", "services"],
         ["പ്രശ്നം റിപ്പോർട്ട് ചെയ്യുക", "report"],
-        ["വാർഡ് വിവരങ്ങൾ", "ward"],
         ["ജോലി വിവരങ്ങൾ", "jobs"],
         ["വിദ്യാഭ്യാസം", "education"],
         ["അടിയന്തര സഹായം", "emergency"]
@@ -2897,7 +3719,6 @@ const SECTIONS = [
       answers: {
         services: "പ്രാദേശിക സേവനങ്ങൾ, അറിയിപ്പുകൾ, സാമൂഹിക സഹായങ്ങൾ, മറ്റ് പ്രധാന വിവരങ്ങൾ എന്നിവ അറിയാൻ വെബ്സൈറ്റിലെ ബന്ധപ്പെട്ട വിഭാഗങ്ങൾ സന്ദർശിക്കുക.",
         report: "ഈ വെബ്സൈറ്റിലെ 'പ്രാദേശിക പ്രശ്നം റിപ്പോർട്ട് ചെയ്യുക' എന്ന ഫോം ഉപയോഗിച്ച് പ്രശ്നം അറിയിക്കാം. എല്ലാ വിവരങ്ങളും നൽകി ഫോട്ടോയും അപ്‌ലോഡ് ചെയ്യുക.",
-        ward: "പ്രശ്നം റിപ്പോർട്ട് ചെയ്യുന്ന ഫോമിൽ നിങ്ങളുടെ വാർഡ് തിരഞ്ഞെടുക്കാം. ഔദ്യോഗിക വാർഡ് വിവരങ്ങൾക്ക് പഞ്ചായത്ത് ഓഫീസുമായി ബന്ധപ്പെടുക.",
         jobs: "ജോലി അവസരങ്ങൾ അറിയാൻ വെബ്സൈറ്റിലെ ജോലി വിവരങ്ങൾ എന്ന വിഭാഗം സന്ദർശിക്കുക.",
         education: "സ്കോളർഷിപ്പുകൾ, പഠനസഹായങ്ങൾ, വിദ്യാഭ്യാസ അറിയിപ്പുകൾ എന്നിവയ്ക്ക് വിദ്യാഭ്യാസ വിഭാഗം സന്ദർശിക്കുക.",
         emergency: "അടിയന്തര സാഹചര്യങ്ങളിൽ ബന്ധപ്പെട്ട ഔദ്യോഗിക സേവനങ്ങളെ ബന്ധപ്പെടുക. ഇന്ത്യയിലെ അടിയന്തര സഹായ നമ്പർ 112 ആണ്.",
@@ -2937,7 +3758,6 @@ const SECTIONS = [
     const patterns = {
       services: /service|സേവന|സഹായം|സേവനം/,
       report: /report|problem|complaint|പ്രശ്ന|പരാതി/,
-      ward: /ward|വാർഡ്/,
       jobs: /job|work|career|ജോലി|തൊഴിൽ/,
       education: /education|scholarship|study|വിദ്യാഭ്യാസ|സ്കോളർഷിപ്പ്|പഠനം/,
       emergency: /emergency|ambulance|police|അടിയന്തര|ആംബുലൻസ്|പോലീസ്/
@@ -2988,8 +3808,6 @@ const SECTIONS = [
 })();
 </script>
 
-
-
 <!-- FINAL RESPONSIVE OVERRIDES: desktop, tablet and mobile -->
 <style id="responsive-overrides">
 :root { scroll-padding-top: 88px; }
@@ -3022,18 +3840,14 @@ nav.site a { white-space: normal; }
 
 /* Flexible content grids */
 .story-grid, .gallery-grid, .business-grid,
-.spot-grid, .dir-grid, .emerg-grid, .call-grid,
-.tile-grid, .schools-grid, .ward-grid,
-.fundraising-types, .fund-steps, .initiative-grid {
+.spot-grid, .schools-grid, .initiative-grid {
   min-width: 0;
 }
-.story-card, .gallery-card, .business-card, .spot-card,
-.dir-card, .emerg-card, .call-card, .tile-card,
-.school-card, .ward-card, .initiative-card,
-.fundraising-type, .fund-step, .report-info-card,
-.fundraising-intro, .fundraiser-request { min-width: 0; }
+.story-card, .gallery-card, .business-card, .spot-card, .call-card,
+.school-card, .initiative-card, .report-info-card,
+.fundraising-intro { min-width: 0; }
 .story-card img, .gallery-card img, .business-card img,
-.school-card img, .ward-card img, .report-image { max-width: 100%; }
+.school-card img, .report-image { max-width: 100%; }
 
 /* Tablet */
 @media (max-width: 980px) {
@@ -3041,13 +3855,8 @@ nav.site a { white-space: normal; }
   .hero-inner { width: 100%; }
   .spot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .spot-card:first-child { grid-column: span 2; }
-  .dir-grid, .emerg-grid, .call-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .schools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ward-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fund-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fundraising-intro { grid-template-columns: 1fr; }
-  .fundraiser-request { grid-template-columns: 1fr; }
   .report-container { grid-template-columns: 1fr; }
   .business-cta { padding: clamp(26px, 5vw, 44px); }
 }
@@ -3071,9 +3880,7 @@ nav.site a { white-space: normal; }
   h2 { font-size: clamp(1.7rem, 8vw, 2.5rem); line-height: 1.4; }
   .note { font-size: .8rem; }
   .story-grid, .gallery-grid, .business-grid,
-  .spot-grid, .dir-grid, .emerg-grid, .call-grid,
-  .tile-grid, .schools-grid, .ward-grid,
-  .fundraising-types, .fund-steps, .initiative-grid {
+  .spot-grid, .schools-grid, .initiative-grid {
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 16px;
   }
@@ -3093,18 +3900,15 @@ nav.site a { white-space: normal; }
   .wa-btn { width: 100%; justify-content: center; }
   .cta { margin: 0 14px 42px; padding: 64px 20px; border-radius: 28px; }
   footer { padding: 0 20px 30px; flex-direction: column; font-size: .8rem; }
-  .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tabs button, .tab-button { min-width: 0; white-space: normal; }
   .map-container iframe { height: 320px !important; }
   .location-section { padding: 60px 18px; }
   .location-heading h2 { font-size: clamp(1.6rem, 7vw, 2.2rem); }
   .report-section, .schools-section { padding-left: 18px; padding-right: 18px; }
   .report-container { gap: 18px; }
   .report-info-card { width: 100%; }
-  .report-form, .fundraiser-request form { width: 100%; min-width: 0; }
   .fundraising-section { padding-left: 18px; padding-right: 18px; }
   .fundraising-heading h2 { font-size: clamp(1.7rem, 8vw, 2.5rem); }
-  .fundraising-intro, .fundraiser-request { border-radius: 22px; }
+  .fundraising-intro { border-radius: 22px; }
   .initiative-card { min-height: 0 !important; padding: 24px 20px; }
   .initiative-description { min-height: 0; }
   .school-card { height: 390px; }
@@ -3120,7 +3924,6 @@ nav.site a { white-space: normal; }
   .hero h1 { font-size: 1.9rem; }
   section { padding-left: 15px; padding-right: 15px; }
   .story-card, .business-card, .initiative-card { padding-left: 16px; padding-right: 16px; }
-  .tabs { grid-template-columns: 1fr; }
 }
 
 /* Touch devices: avoid hover-only motion and preserve readable content */
@@ -3132,6 +3935,13 @@ nav.site a { white-space: normal; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1 !important; transform: none !important; }
+}
+
+/* keep the longer menu on one line on laptop screens */
+@media (min-width:1101px) and (max-width:1500px){
+  header.site{padding-left:24px;padding-right:24px}
+  nav.site ul{gap:13px;flex-wrap:nowrap}
+  nav.site a{font-size:.8rem;white-space:nowrap}
 }
 </style>
 <!-- PAGE ANIMATIONS -->
@@ -3157,8 +3967,8 @@ nav.site a { white-space: normal; }
 
   const position = el => [...el.parentElement.children].indexOf(el);
 
-  /* 1. Sections rise and pop (directory excluded) */
-  const sections = document.querySelectorAll('section:not(#directory)');
+  /* 1. Sections rise and pop */
+  const sections = document.querySelectorAll('section');
   sections.forEach(s => s.style.opacity = '0');
   onView(sections, (el, passed) => {
     el.style.opacity = '';
@@ -3172,7 +3982,7 @@ nav.site a { white-space: normal; }
   /* 2. Cards bounce in one after another, with a slight tilt */
   const cards = document.querySelectorAll(
     '.spot-card,.gallery-card,.business-card,.story-card,.voice,' +
-    '.initiative-card,.school-card,.ward-card,.map-container,.dir-add'
+    '.initiative-card,.school-card,.map-container,.dir-add'
   );
   cards.forEach(el => {
     if (el.classList.contains('reveal')) return;
